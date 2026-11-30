@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "realcraft:gold_hoe_head",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:golden_hoe",
+    "count": 1
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:paper",
+      "count": 8
+    },
+    {
+      "item": "minecraft:compass",
+      "count": 1
+    }
+  ],
+  "action": "assemble",
+  "work": 6.2,
+  "result": {
+    "id": "minecraft:map",
+    "count": 1
+  },
+  "category": "vanilla"
+}

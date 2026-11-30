@@ -1,0 +1,17 @@
+{
+  "type": "realcraft:working",
+  "station": "pottery_wheel",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 4
+    }
+  ],
+  "action": "shape",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:clay",
+    "count": 1
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "realcraft:bone_needle",
+    "realcraft:bow_drill",
+    "realcraft:diamond_chisel",
+    "realcraft:diamond_drill",
+    "realcraft:diamond_hammer",
+    "realcraft:diamond_knife",
+    "realcraft:diamond_plane",
+    "realcraft:diamond_saw",
+    "realcraft:flint_chisel",
+    "realcraft:flint_hatchet",
+    "realcraft:flint_knife",
+    "realcraft:iron_chisel",
+    "realcraft:iron_drill",
+    "realcraft:iron_hammer",
+    "realcraft:iron_knife",
+    "realcraft:iron_needle",
+    "realcraft:iron_pincers",
+    "realcraft:iron_plane",
+    "realcraft:iron_saw",
+    "realcraft:paint_brush",
+    "realcraft:rolling_pin",
+    "realcraft:smithing_tongs",
+    "realcraft:stone_hammer",
+    "realcraft:stone_pestle"
+  ]
+}

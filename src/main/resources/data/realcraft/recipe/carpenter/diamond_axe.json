@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "realcraft:cut_diamond",
+      "count": 3
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 6.0,
+  "result": {
+    "id": "minecraft:diamond_axe",
+    "count": 1
+  }
+}

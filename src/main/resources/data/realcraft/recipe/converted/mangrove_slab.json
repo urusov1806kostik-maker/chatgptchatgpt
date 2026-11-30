@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "sawmill",
+  "ingredients": [
+    {
+      "item": "minecraft:mangrove_planks",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/saws"
+  },
+  "action": "saw",
+  "work": 3.2,
+  "result": {
+    "id": "minecraft:mangrove_slab",
+    "count": 6
+  },
+  "category": "vanilla"
+}

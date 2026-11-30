@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:chain",
+      "count": 2
+    },
+    {
+      "item": "minecraft:stripped_bamboo_block",
+      "count": 6
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "carve",
+  "work": 6.4,
+  "result": {
+    "id": "minecraft:bamboo_hanging_sign",
+    "count": 6
+  },
+  "category": "vanilla"
+}

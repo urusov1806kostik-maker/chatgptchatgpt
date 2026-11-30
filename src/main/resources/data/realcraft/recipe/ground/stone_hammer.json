@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "tag": "c:cobblestones",
+      "count": 1
+    },
+    {
+      "item": "realcraft:cordage",
+      "count": 1
+    }
+  ],
+  "action": "bind",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:stone_hammer",
+    "count": 1
+  }
+}

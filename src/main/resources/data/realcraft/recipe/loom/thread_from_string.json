@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "weaving_loom",
+  "ingredients": [
+    {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  ],
+  "action": "spin",
+  "work": 2.0,
+  "result": {
+    "id": "realcraft:thread",
+    "count": 1
+  }
+}

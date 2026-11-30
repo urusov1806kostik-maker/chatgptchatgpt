@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "sewing_table",
+  "ingredients": [
+    {
+      "item": "minecraft:rabbit_hide",
+      "count": 4
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/needles"
+  },
+  "action": "sew",
+  "work": 5.2,
+  "result": {
+    "id": "minecraft:leather",
+    "count": 1
+  },
+  "category": "vanilla"
+}

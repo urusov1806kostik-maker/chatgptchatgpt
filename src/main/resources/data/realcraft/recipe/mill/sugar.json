@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "millstone",
+  "ingredients": [
+    {
+      "item": "minecraft:sugar_cane",
+      "count": 1
+    }
+  ],
+  "action": "mill",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:sugar",
+    "count": 2
+  }
+}

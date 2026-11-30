@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "millstone",
+  "ingredients": [
+    {
+      "item": "minecraft:bone",
+      "count": 1
+    }
+  ],
+  "action": "mill",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 4
+  }
+}

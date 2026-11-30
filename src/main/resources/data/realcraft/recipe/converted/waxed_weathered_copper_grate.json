@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:waxed_weathered_copper",
+      "count": 4
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 3.6,
+  "result": {
+    "id": "minecraft:waxed_weathered_copper_grate",
+    "count": 4
+  },
+  "category": "vanilla"
+}

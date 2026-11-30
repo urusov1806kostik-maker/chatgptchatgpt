@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "smithing_anvil",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "hammer",
+  "work": 4.0,
+  "heat": 450,
+  "result": {
+    "id": "realcraft:gold_plate",
+    "count": 1
+  },
+  "category": "forging"
+}

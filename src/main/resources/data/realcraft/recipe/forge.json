@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "CKC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "K": {
+      "tag": "minecraft:coals"
+    }
+  },
+  "result": {
+    "id": "realcraft:forge",
+    "count": 1
+  }
+}

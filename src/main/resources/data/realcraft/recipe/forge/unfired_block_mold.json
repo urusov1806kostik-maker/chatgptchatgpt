@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "realcraft:unfired_block_mold",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 80,
+  "heat": 600,
+  "result": {
+    "id": "realcraft:block_mold",
+    "count": 1
+  },
+  "category": "heating"
+}

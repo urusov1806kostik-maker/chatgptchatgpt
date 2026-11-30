@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "mechanism_table",
+  "ingredients": [
+    {
+      "item": "minecraft:chiseled_stone_bricks",
+      "count": 8
+    },
+    {
+      "item": "minecraft:netherite_ingot",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 6.6,
+  "result": {
+    "id": "minecraft:lodestone",
+    "count": 1
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "chopping_stump",
+  "ingredients": [
+    {
+      "tag": "minecraft:mangrove_logs",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "minecraft:axes"
+  },
+  "action": "chop",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:mangrove_planks",
+    "count": 4
+  },
+  "category": "vanilla"
+}

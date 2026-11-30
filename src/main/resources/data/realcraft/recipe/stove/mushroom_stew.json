@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_stove",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl",
+      "count": 1
+    },
+    {
+      "item": "minecraft:red_mushroom",
+      "count": 1
+    },
+    {
+      "item": "minecraft:brown_mushroom",
+      "count": 1
+    }
+  ],
+  "action": "cook",
+  "time": 100,
+  "result": {
+    "id": "minecraft:mushroom_stew",
+    "count": 1
+  }
+}

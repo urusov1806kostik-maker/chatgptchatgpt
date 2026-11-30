@@ -1,0 +1,27 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "ingredient": [
+        {
+          "item": "minecraft:purpur_block"
+        },
+        {
+          "item": "minecraft:purpur_pillar"
+        }
+      ],
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 3.2,
+  "result": {
+    "id": "minecraft:purpur_slab",
+    "count": 6
+  },
+  "category": "vanilla"
+}

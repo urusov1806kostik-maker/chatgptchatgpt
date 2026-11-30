@@ -1,0 +1,17 @@
+{
+  "type": "realcraft:working",
+  "station": "weaving_loom",
+  "ingredients": [
+    {
+      "item": "minecraft:string",
+      "count": 4
+    }
+  ],
+  "action": "weave",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:white_wool",
+    "count": 1
+  },
+  "category": "vanilla"
+}

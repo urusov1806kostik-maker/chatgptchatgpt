@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "realcraft:paper_pulp",
+      "count": 3
+    }
+  ],
+  "action": "press",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:paper",
+    "count": 4
+  }
+}

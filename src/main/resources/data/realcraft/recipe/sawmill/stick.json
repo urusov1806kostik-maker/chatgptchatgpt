@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "sawmill",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/saws"
+  },
+  "action": "saw",
+  "work": 2.0,
+  "result": {
+    "id": "minecraft:stick",
+    "count": 3
+  }
+}

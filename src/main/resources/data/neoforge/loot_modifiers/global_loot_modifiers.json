@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "entries": [
+    "realcraft:plant_fiber_short_grass",
+    "realcraft:plant_fiber_tall_grass",
+    "realcraft:plant_fiber_fern"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "type": "realcraft:working",
+  "station": "casting_table",
+  "ingredients": [
+    {
+      "item": "realcraft:block_mold",
+      "count": 1
+    },
+    {
+      "item": "realcraft:molten_glass",
+      "count": 1
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 2
+    }
+  ],
+  "action": "cast",
+  "time": 70,
+  "heat": 700,
+  "result": {
+    "id": "minecraft:tinted_glass",
+    "count": 1
+  }
+}

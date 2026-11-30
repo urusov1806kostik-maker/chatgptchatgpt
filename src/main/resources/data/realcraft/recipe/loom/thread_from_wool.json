@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "weaving_loom",
+  "ingredients": [
+    {
+      "item": "minecraft:white_wool",
+      "count": 1
+    }
+  ],
+  "action": "spin",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:thread",
+    "count": 4
+  }
+}

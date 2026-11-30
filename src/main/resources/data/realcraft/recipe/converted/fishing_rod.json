@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 3
+    },
+    {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  ],
+  "action": "bind",
+  "work": 4.8,
+  "result": {
+    "id": "minecraft:fishing_rod",
+    "count": 1
+  },
+  "category": "vanilla"
+}

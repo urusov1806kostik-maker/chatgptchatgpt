@@ -1,0 +1,43 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "realcraft:block/saw_blade",
+    "blade": "realcraft:block/saw_blade"
+  },
+  "elements": [
+    {
+      "from": [
+        7.75,
+        0,
+        0
+      ],
+      "to": [
+        8.25,
+        16,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#blade"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#blade"
+        }
+      },
+      "name": "blade"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 6
+    },
+    {
+      "item": "minecraft:book",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 6.2,
+  "result": {
+    "id": "minecraft:bookshelf",
+    "count": 1
+  },
+  "category": "vanilla"
+}

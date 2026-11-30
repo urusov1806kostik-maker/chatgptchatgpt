@@ -1,0 +1,31 @@
+{
+  "type": "realcraft:working",
+  "station": "mechanism_table",
+  "ingredients": [
+    {
+      "item": "minecraft:gunpowder",
+      "count": 5
+    },
+    {
+      "ingredient": [
+        {
+          "item": "minecraft:sand"
+        },
+        {
+          "item": "minecraft:red_sand"
+        }
+      ],
+      "count": 4
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 6.6,
+  "result": {
+    "id": "minecraft:tnt",
+    "count": 1
+  },
+  "category": "vanilla"
+}

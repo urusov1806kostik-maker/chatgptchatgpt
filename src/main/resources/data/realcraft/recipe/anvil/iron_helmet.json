@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "smithing_anvil",
+  "ingredients": [
+    {
+      "item": "realcraft:iron_plate",
+      "count": 5
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 8.0,
+  "result": {
+    "id": "minecraft:iron_helmet",
+    "count": 1
+  },
+  "category": "forging"
+}

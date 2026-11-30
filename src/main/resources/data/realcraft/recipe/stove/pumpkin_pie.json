@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_stove",
+  "ingredients": [
+    {
+      "item": "realcraft:raw_pumpkin_pie",
+      "count": 1
+    }
+  ],
+  "action": "cook",
+  "time": 120,
+  "result": {
+    "id": "minecraft:pumpkin_pie",
+    "count": 1
+  }
+}

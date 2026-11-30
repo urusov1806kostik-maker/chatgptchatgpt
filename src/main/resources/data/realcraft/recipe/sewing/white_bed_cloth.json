@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "sewing_table",
+  "ingredients": [
+    {
+      "item": "realcraft:cloth",
+      "count": 3
+    },
+    {
+      "tag": "minecraft:planks",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/needles"
+  },
+  "action": "sew",
+  "work": 6.0,
+  "result": {
+    "id": "minecraft:white_bed",
+    "count": 1
+  }
+}

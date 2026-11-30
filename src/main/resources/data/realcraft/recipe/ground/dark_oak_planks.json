@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "tag": "minecraft:dark_oak_logs",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "minecraft:axes"
+  },
+  "action": "chop",
+  "work": 5.0,
+  "result": {
+    "id": "minecraft:dark_oak_planks",
+    "count": 2
+  }
+}

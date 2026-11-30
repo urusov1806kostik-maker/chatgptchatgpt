@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "smithing_anvil",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "hammer",
+  "work": 5.0,
+  "heat": 650,
+  "result": {
+    "id": "realcraft:iron_shears_blade",
+    "count": 2
+  }
+}

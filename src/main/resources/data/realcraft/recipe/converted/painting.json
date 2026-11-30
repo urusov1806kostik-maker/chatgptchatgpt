@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 8
+    },
+    {
+      "tag": "minecraft:wool",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/paint_brushes"
+  },
+  "action": "paint",
+  "work": 6.2,
+  "result": {
+    "id": "minecraft:painting",
+    "count": 1
+  },
+  "category": "vanilla"
+}

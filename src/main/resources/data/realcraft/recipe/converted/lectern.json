@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "tag": "minecraft:wooden_slabs",
+      "count": 4
+    },
+    {
+      "item": "minecraft:bookshelf",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 4.8,
+  "result": {
+    "id": "minecraft:lectern",
+    "count": 1
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs_that_burn",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 120,
+  "heat": 500,
+  "result": {
+    "id": "minecraft:charcoal",
+    "count": 1
+  },
+  "category": "heating"
+}

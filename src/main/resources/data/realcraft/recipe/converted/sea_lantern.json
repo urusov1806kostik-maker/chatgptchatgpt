@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:prismarine_shard",
+      "count": 4
+    },
+    {
+      "item": "minecraft:prismarine_crystals",
+      "count": 5
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 5.6,
+  "result": {
+    "id": "minecraft:sea_lantern",
+    "count": 1
+  },
+  "category": "vanilla"
+}

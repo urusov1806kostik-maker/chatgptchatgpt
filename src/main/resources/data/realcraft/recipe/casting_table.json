@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "AAA",
+    "C C",
+    "CCC"
+  ],
+  "key": {
+    "A": {
+      "tag": "minecraft:sand"
+    },
+    "C": {
+      "tag": "c:cobblestones"
+    }
+  },
+  "result": {
+    "id": "realcraft:casting_table",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "item": "minecraft:bone",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "carve",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:bone_needle",
+    "count": 1
+  }
+}

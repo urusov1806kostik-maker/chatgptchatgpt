@@ -1,0 +1,17 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "minecraft:dried_kelp",
+      "count": 9
+    }
+  ],
+  "action": "mix",
+  "work": 4.7,
+  "result": {
+    "id": "minecraft:dried_kelp_block",
+    "count": 1
+  },
+  "category": "vanilla"
+}

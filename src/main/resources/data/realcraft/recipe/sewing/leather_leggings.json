@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "sewing_table",
+  "ingredients": [
+    {
+      "item": "realcraft:leather_panel",
+      "count": 7
+    },
+    {
+      "item": "realcraft:thread",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/needles"
+  },
+  "action": "sew",
+  "work": 10.0,
+  "result": {
+    "id": "minecraft:leather_leggings",
+    "count": 1
+  }
+}

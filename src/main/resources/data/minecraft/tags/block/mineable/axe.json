@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "realcraft:chopping_stump",
+    "realcraft:carpenter_table",
+    "realcraft:sawmill",
+    "realcraft:quench_tub",
+    "realcraft:kitchen_table",
+    "realcraft:weaving_loom",
+    "realcraft:sewing_table",
+    "realcraft:pottery_wheel",
+    "realcraft:alchemy_table",
+    "realcraft:assembly_workbench",
+    "realcraft:mechanism_table"
+  ]
+}

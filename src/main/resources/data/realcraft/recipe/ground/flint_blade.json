@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "item": "minecraft:flint",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knapping"
+  },
+  "action": "knap",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:flint_blade",
+    "count": 1
+  }
+}

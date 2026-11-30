@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "P P",
+    "P P"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:cobblestones"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "realcraft:stonemason_table",
+    "count": 1
+  }
+}

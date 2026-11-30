@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:flint",
+    "realcraft:flint_blade",
+    "minecraft:stick",
+    "realcraft:plant_fiber",
+    "realcraft:cordage",
+    "minecraft:string",
+    "minecraft:bone",
+    "minecraft:coal",
+    "minecraft:charcoal",
+    "minecraft:feather"
+  ]
+}

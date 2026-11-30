@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "mechanism_table",
+  "ingredients": [
+    {
+      "item": "minecraft:stone",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 3.8,
+  "result": {
+    "id": "minecraft:stone_pressure_plate",
+    "count": 1
+  },
+  "category": "vanilla"
+}

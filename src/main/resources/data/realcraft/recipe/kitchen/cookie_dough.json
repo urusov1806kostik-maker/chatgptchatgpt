@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "realcraft:dough",
+      "count": 2
+    },
+    {
+      "item": "minecraft:cocoa_beans",
+      "count": 1
+    }
+  ],
+  "action": "knead",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:cookie_dough",
+    "count": 1
+  }
+}

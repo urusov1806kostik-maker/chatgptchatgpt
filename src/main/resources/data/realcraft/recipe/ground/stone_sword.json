@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "item": "realcraft:stone_sword_blade",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    },
+    {
+      "item": "realcraft:cordage",
+      "count": 1
+    }
+  ],
+  "action": "bind",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:stone_sword",
+    "count": 1
+  }
+}

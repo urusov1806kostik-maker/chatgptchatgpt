@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "realcraft:item/smithing_tongs"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "realcraft:loaded": 0.5
+      },
+      "model": "realcraft:item/smithing_tongs_loaded_cold"
+    },
+    {
+      "predicate": {
+        "realcraft:loaded": 1
+      },
+      "model": "realcraft:item/smithing_tongs_loaded_hot"
+    }
+  ]
+}

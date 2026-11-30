@@ -1,0 +1,28 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "realcraft:flour",
+      "count": 2
+    },
+    {
+      "item": "minecraft:sugar",
+      "count": 2
+    },
+    {
+      "tag": "c:eggs",
+      "count": 1
+    },
+    {
+      "item": "minecraft:milk_bucket",
+      "count": 1
+    }
+  ],
+  "action": "mix",
+  "work": 8.0,
+  "result": {
+    "id": "realcraft:cake_batter",
+    "count": 1
+  }
+}

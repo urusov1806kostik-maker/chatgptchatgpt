@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    },
+    {
+      "item": "realcraft:flint_blade",
+      "count": 1
+    }
+  ],
+  "action": "bind",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:flint_knife",
+    "count": 1
+  }
+}

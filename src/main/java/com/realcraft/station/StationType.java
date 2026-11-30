@@ -1,0 +1,98 @@
+package com.realcraft.station;
+
+import com.mojang.serialization.Codec;
+import net.minecraft.util.StringRepresentable;
+
+import java.util.Locale;
+
+/**
+ * Every physical work station. One generic block entity drives all of them;
+ * the type decides slot count, layout, behaviour and rendering.
+ */
+public enum StationType implements StringRepresentable {
+    GROUND_SPOT(4, Kind.MANUAL, 0.0f, 4),
+    CHOPPING_STUMP(2, Kind.MANUAL, 0.75f, 4),
+    CARPENTER_TABLE(6, Kind.MANUAL, 0.875f, 2),
+    SAWMILL(1, Kind.MANUAL, 0.875f, 8),
+    FORGE(4, Kind.FORGE, 0.625f, 1),
+    SMITHING_ANVIL(4, Kind.MANUAL, 1.0f, 1),
+    QUENCH_TUB(1, Kind.TUB, 0.375f, 1),
+    STONEMASON_TABLE(4, Kind.MANUAL, 0.875f, 8),
+    KITCHEN_TABLE(6, Kind.MANUAL, 0.875f, 4),
+    KITCHEN_STOVE(6, Kind.STOVE, 0.9375f, 1),
+    MILLSTONE(1, Kind.MANUAL, 0.75f, 16),
+    WEAVING_LOOM(4, Kind.MANUAL, 0.5f, 4),
+    SEWING_TABLE(6, Kind.MANUAL, 0.875f, 2),
+    POTTERY_WHEEL(1, Kind.MANUAL, 0.625f, 4),
+    ALCHEMY_TABLE(4, Kind.BREWER, 0.875f, 1),
+    MECHANISM_TABLE(9, Kind.GRID, 0.875f, 1),
+    ASSEMBLY_WORKBENCH(9, Kind.GRID, 0.875f, 1),
+    MORTAR(2, Kind.MANUAL, 0.1875f, 16),
+    CASTING_TABLE(3, Kind.CASTING, 0.75f, 1);
+
+    public static final Codec<StationType> CODEC = StringRepresentable.fromEnum(StationType::values);
+
+    public enum Kind { MANUAL, GRID, FORGE, STOVE, BREWER, TUB, CASTING }
+
+    public final int slots;
+    public final Kind kind;
+    /** Height of the work surface in block units. */
+    public final float surface;
+    /** Max number of recipe repetitions done in one go (bulk processing). */
+    public final int maxBatch;
+
+    StationType(int slots, Kind kind, float surface, int maxBatch) {
+        this.slots = slots;
+        this.kind = kind;
+        this.surface = surface;
+        this.maxBatch = maxBatch;
+    }
+
+    public String id() { return name().toLowerCase(Locale.ROOT); }
+
+    @Override
+    public String getSerializedName() { return id(); }
+
+    public boolean isGrid() { return kind == Kind.GRID; }
+
+    /** Needs a block entity ticker (heat, cooking, brewing, cooling). */
+    public boolean ticks() {
+        return kind == Kind.FORGE || kind == Kind.STOVE || kind == Kind.BREWER || kind == Kind.TUB
+                || kind == Kind.CASTING || this == SMITHING_ANVIL;
+    }
+
+    /** Stations that may hold hot metal / molten material. */
+    public boolean acceptsHot() {
+        return this == FORGE || this == SMITHING_ANVIL || this == QUENCH_TUB || this == CASTING_TABLE;
+    }
+
+    public boolean usesFuel() { return kind == Kind.FORGE || kind == Kind.STOVE || kind == Kind.BREWER; }
+
+    /** Slot position relative to block centre, in local (facing = north) space: {x, z}. */
+    public float[] slotOffset(int i) {
+        if (isGrid()) {
+            int cx = i % 3, cz = i / 3;
+            return new float[]{(cx - 1) * 0.26f, (cz - 1) * 0.26f};
+        }
+        if (this == ALCHEMY_TABLE) {
+            // three flasks in a row at the back, ingredient bowl in front
+            if (i < 3) return new float[]{(i - 1) * 0.27f, -0.12f};
+            return new float[]{0.0f, 0.22f};
+        }
+        if (this == CASTING_TABLE) {
+            return new float[]{(i - 1) * 0.25f, 0f};
+        }
+        switch (slots) {
+            case 1: return new float[]{0f, 0f};
+            case 2: return new float[]{(i == 0 ? -0.17f : 0.17f), 0f};
+            case 4: return new float[]{(i % 2 == 0 ? -0.2f : 0.2f), (i < 2 ? -0.18f : 0.18f)};
+            case 6: return new float[]{((i % 3) - 1) * 0.27f, (i < 3 ? -0.17f : 0.17f)};
+            default: return new float[]{0f, 0f};
+        }
+    }
+
+    public static StationType byId(String id) {
+        for (StationType t : values()) if (t.id().equals(id)) return t;
+        return null;
+    }
+}

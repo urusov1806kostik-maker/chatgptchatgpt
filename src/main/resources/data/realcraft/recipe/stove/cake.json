@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_stove",
+  "ingredients": [
+    {
+      "item": "realcraft:cake_batter",
+      "count": 1
+    }
+  ],
+  "action": "cook",
+  "time": 160,
+  "result": {
+    "id": "minecraft:cake",
+    "count": 1
+  }
+}

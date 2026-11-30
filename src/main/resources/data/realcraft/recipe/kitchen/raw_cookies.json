@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "realcraft:cookie_dough",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "cut",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:raw_cookies",
+    "count": 1
+  }
+}

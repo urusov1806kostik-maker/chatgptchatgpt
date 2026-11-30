@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:polished_blackstone",
+      "count": 4
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 3.6,
+  "result": {
+    "id": "minecraft:polished_blackstone_bricks",
+    "count": 4
+  },
+  "category": "vanilla"
+}

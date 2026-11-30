@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "sewing_table",
+  "ingredients": [
+    {
+      "item": "minecraft:gray_wool",
+      "count": 3
+    },
+    {
+      "tag": "minecraft:planks",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/needles"
+  },
+  "action": "sew",
+  "work": 6.0,
+  "result": {
+    "id": "minecraft:gray_bed",
+    "count": 1
+  },
+  "category": "vanilla"
+}

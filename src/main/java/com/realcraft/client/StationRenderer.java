@@ -1,0 +1,448 @@
+package com.realcraft.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.SheetedDecalTextureGenerator;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import com.realcraft.RealCraft;
+import com.realcraft.station.*;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.block.BlockRenderDispatcher;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.resources.model.ModelBakery;
+import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.neoforged.neoforge.client.model.data.ModelData;
+import org.joml.Matrix4f;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/**
+ * Renders the workpieces lying on a station as real 3D objects and animates them while they are worked:
+ * logs split apart, hot billets glow and flatten under the hammer, parts slide together when joined,
+ * clay rises on the spinning wheel, potions change colour while brewing.
+ */
+public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> {
+    public static final ModelResourceLocation WHEEL_HEAD = ModelResourceLocation.standalone(RealCraft.id("block/pottery_wheel_head"));
+    public static final ModelResourceLocation MILL_RUNNER = ModelResourceLocation.standalone(RealCraft.id("block/millstone_runner"));
+    public static final ModelResourceLocation SAW_BLADE = ModelResourceLocation.standalone(RealCraft.id("block/sawmill_blade"));
+
+    private static final Map<Item, Boolean> FULL_BLOCK = new HashMap<>();
+    private final ItemRenderer items;
+    private final BlockRenderDispatcher blocks;
+    private final Font font;
+
+    public StationRenderer(BlockEntityRendererProvider.Context ctx) {
+        this.items = ctx.getItemRenderer();
+        this.blocks = ctx.getBlockRenderDispatcher();
+        this.font = ctx.getFont();
+    }
+
+    @Override
+    public int getViewDistance() { return 48; }
+
+    @Override
+    public void render(StationBlockEntity be, float partial, PoseStack pose, MultiBufferSource buf, int packedLight, int overlay) {
+        Level level = be.getLevel();
+        if (level == null) return;
+        BlockState state = be.getBlockState();
+        Direction facing = state.getValue(StationBlock.FACING);
+        StationType type = be.type;
+        int light = LevelRenderer.getLightColor(level, be.getBlockPos().above());
+        float time = level.getGameTime() + partial;
+        float strikeAge = time - be.strikeTime;
+        float impact = strikeAge < 6 ? 1f - strikeAge / 6f : 0f;
+        impact = impact * impact;
+        float popAge = time - be.completeTime;
+        float pop = popAge < 8 ? 1f - popAge / 8f : 0f;
+
+        WorkPlan plan = be.currentPlan();
+        float prog = be.progressFraction();
+        WorkAction.Anim anim = plan != null && prog > 0 ? plan.action().anim : WorkAction.Anim.NONE;
+
+        pose.pushPose();
+        pose.translate(0.5, 0, 0.5);
+        pose.mulPose(Axis.YP.rotationDegrees(180f - facing.toYRot()));
+
+        // ---- animated station parts
+        float spin = Mth.lerp(partial, be.spinO, be.spin);
+        if (type == StationType.POTTERY_WHEEL) renderPart(WHEEL_HEAD, pose, buf, light, overlay, spin, 0f);
+        if (type == StationType.MILLSTONE) renderPart(MILL_RUNNER, pose, buf, light, overlay, spin * 0.5f, 0f);
+        if (type == StationType.SAWMILL) {
+            float bladeSpin = (plan != null && prog > 0) ? time * 25f : 0f;
+            renderSawBlade(pose, buf, light, overlay, bladeSpin, impact);
+        }
+        if (type == StationType.QUENCH_TUB && be.getWater() > 0) renderWater(pose, buf, light, be.getWater(), time, Heat.isHot(be.getSlot(0)));
+
+        // ---- workpieces
+        int n = type.slots;
+        for (int i = 0; i < n; i++) {
+            ItemStack s = be.getSlot(i);
+            if (s.isEmpty()) continue;
+            float[] off = type.slotOffset(i);
+            pose.pushPose();
+            float y = type.surface;
+            float ox = off[0], oz = off[1];
+            if (anim == WorkAction.Anim.CONVERGE) {
+                float k = type.isGrid() ? 0.3f : 0.65f;
+                ox *= 1f - prog * k;
+                oz *= 1f - prog * k;
+            }
+            pose.translate(ox, y + impact * 0.03f, oz);
+            if (type == StationType.ALCHEMY_TABLE && i < 3) {
+                renderBottle(be, s, i, pose, buf, light, overlay, level);
+            } else if (type == StationType.POTTERY_WHEEL && s.is(Items.CLAY_BALL)) {
+                renderClay(s, pose, buf, light, overlay, spin, prog);
+            } else {
+                renderWorkpiece(be, s, i, pose, buf, light, overlay, anim, prog, impact, time, level);
+            }
+            pose.popPose();
+        }
+
+        // ---- finished product
+        ItemStack out = be.getOutput();
+        if (!out.isEmpty()) {
+            pose.pushPose();
+            float bob = Mth.sin(time * 0.08f) * 0.015f;
+            pose.translate(0, type.surface + 0.12f + bob + pop * 0.15f, type == StationType.GROUND_SPOT ? 0 : 0.0f);
+            pose.mulPose(Axis.YP.rotationDegrees(time * 2f % 360));
+            float sc = 0.42f + pop * 0.15f;
+            pose.scale(sc, sc, sc);
+            renderStackGlow(out, ItemDisplayContext.FIXED, pose, buf, light, overlay, level, be.getBlockPos());
+            pose.popPose();
+        }
+        pose.popPose();
+
+        // ---- label & ghost preview when the player looks at the station
+        if (isLookedAt(be)) renderInfo(be, plan, prog, pose, buf, time, light);
+    }
+
+    private static boolean isLookedAt(StationBlockEntity be) {
+        Minecraft mc = Minecraft.getInstance();
+        HitResult hr = mc.hitResult;
+        return hr instanceof BlockHitResult bh && hr.getType() == HitResult.Type.BLOCK && bh.getBlockPos().equals(be.getBlockPos());
+    }
+
+    // =============================================================================================
+
+    private void renderWorkpiece(StationBlockEntity be, ItemStack s, int slot, PoseStack pose, MultiBufferSource buf, int light, int overlay,
+                                 WorkAction.Anim anim, float p, float impact, float time, Level level) {
+        boolean block = isFullBlock(s, level);
+        int copies = Math.min(4, 1 + (s.getCount() - 1) / 8);
+        StationType type = be.type;
+        float baseScale = type.isGrid() ? 0.24f : type == StationType.MORTAR ? 0.22f : (block ? 0.36f : 0.42f);
+        if (type == StationType.GROUND_SPOT) baseScale = block ? 0.3f : 0.38f;
+        for (int c = 0; c < copies; c++) {
+            pose.pushPose();
+            float h = block ? baseScale : 0.03f;
+            pose.translate(0, c * h * (block ? 1f : 1f), 0);
+            pose.mulPose(Axis.YP.rotationDegrees((slot * 37 + c * 23) % 40 - 20));
+            switch (anim) {
+                case SPLIT -> {
+                    renderHalves(s, block, baseScale, p, impact, pose, buf, light, overlay, level, be, true);
+                    pose.popPose();
+                    continue;
+                }
+                case SAW -> {
+                    pose.translate(Mth.sin(time * 1.3f) * 0.012f * (impact > 0 ? 1 : 0), 0, 0);
+                    renderHalves(s, block, baseScale, p * 0.6f, 0, pose, buf, light, overlay, level, be, false);
+                    pose.popPose();
+                    continue;
+                }
+                case FORGE -> {
+                    float sq = 1f - 0.42f * p - impact * 0.08f;
+                    pose.scale(1f + 0.38f * p + impact * 0.05f, Math.max(0.35f, sq), 1f + 0.1f * p);
+                }
+                case SQUASH -> pose.scale(1f + 0.3f * p, Math.max(0.4f, 1f - 0.5f * p - impact * 0.1f), 1f + 0.3f * p);
+                case GRIND -> {
+                    pose.mulPose(Axis.YP.rotationDegrees(Mth.lerp(0f, be.spinO, be.spin) * 2f));
+                    float k = 1f - 0.3f * p;
+                    pose.scale(k, k, k);
+                }
+                case CARVE -> {
+                    float k = 1f - 0.12f * p;
+                    pose.scale(k, k, k);
+                    pose.translate((impact) * 0.01f * Mth.sin(time * 3f), 0, 0);
+                }
+                case CONVERGE -> {
+                    float k = 1f - 0.15f * p;
+                    pose.scale(k, k, k);
+                }
+                default -> {}
+            }
+            if (block) {
+                renderBlockItem(s, baseScale, pose, buf, light, overlay, level, be.getBlockPos(), anim == WorkAction.Anim.CARVE ? p : 0f);
+            } else {
+                pose.mulPose(Axis.XP.rotationDegrees(90));
+                pose.scale(baseScale, baseScale, baseScale);
+                renderStackGlow(s, ItemDisplayContext.FIXED, pose, buf, light, overlay, level, be.getBlockPos());
+            }
+            pose.popPose();
+        }
+    }
+
+    /** Renders a workpiece as two halves drifting apart: the log splitting under the axe. */
+    private void renderHalves(ItemStack s, boolean block, float scale, float p, float impact, PoseStack pose, MultiBufferSource buf,
+                              int light, int overlay, Level level, StationBlockEntity be, boolean tilt) {
+        if (p <= 0.001f) {
+            if (block) renderBlockItem(s, scale, pose, buf, light, overlay, level, be.getBlockPos(), 0);
+            else { pose.mulPose(Axis.XP.rotationDegrees(90)); pose.scale(scale, scale, scale); renderStackGlow(s, ItemDisplayContext.FIXED, pose, buf, light, overlay, level, be.getBlockPos()); }
+            return;
+        }
+        float gap = p * 0.11f + impact * 0.02f;
+        for (int side = -1; side <= 1; side += 2) {
+            pose.pushPose();
+            pose.translate(side * (scale * 0.25f + gap), 0, 0);
+            if (tilt) pose.mulPose(Axis.ZP.rotationDegrees(-side * p * 22f));
+            if (block) {
+                pose.scale(0.5f, 1f, 1f);
+                renderBlockItem(s, scale, pose, buf, light, overlay, level, be.getBlockPos(), p);
+            } else {
+                pose.mulPose(Axis.XP.rotationDegrees(90));
+                pose.scale(scale * 0.5f, scale, scale);
+                renderStackGlow(s, ItemDisplayContext.FIXED, pose, buf, light, overlay, level, be.getBlockPos());
+            }
+            pose.popPose();
+        }
+    }
+
+    private boolean isFullBlock(ItemStack s, Level level) {
+        return FULL_BLOCK.computeIfAbsent(s.getItem(), it -> {
+            if (!(it instanceof BlockItem bi)) return false;
+            BlockState st = bi.getBlock().defaultBlockState();
+            if (st.getRenderShape() != RenderShape.MODEL) return false;
+            try {
+                return Block.isShapeFullBlock(st.getShape(level, BlockPos.ZERO));
+            } catch (Exception e) {
+                return false;
+            }
+        });
+    }
+
+    /** Draws a block item as a small real block, with breaking cracks that grow with work progress. */
+    private void renderBlockItem(ItemStack s, float scale, PoseStack pose, MultiBufferSource buf, int light, int overlay, Level level, BlockPos pos, float crack) {
+        BlockState st = ((BlockItem) s.getItem()).getBlock().defaultBlockState();
+        pose.pushPose();
+        pose.scale(scale, scale, scale);
+        pose.translate(-0.5, 0, -0.5);
+        int heat = Heat.get(s);
+        int glow = Heat.glowColor(heat);
+        MultiBufferSource b = glow >= 0 ? TintedBuffers.tint(buf, glow, Heat.glowStrength(heat), true) : buf;
+        blocks.renderSingleBlock(st, pose, b, glow >= 0 ? 0xF000F0 : light, overlay, ModelData.EMPTY, null);
+        if (crack > 0.05f) {
+            int stage = Mth.clamp((int) (crack * 10f), 0, 9);
+            VertexConsumer vc = new SheetedDecalTextureGenerator(buf.getBuffer(ModelBakery.DESTROY_TYPES.get(stage)), pose.last(), 1.0f);
+            blocks.getModelRenderer().renderModel(pose.last(), vc, st, blocks.getBlockModel(st), 1f, 1f, 1f, light, overlay, ModelData.EMPTY, null);
+        }
+        pose.popPose();
+    }
+
+    private void renderStackGlow(ItemStack s, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buf, int light, int overlay, Level level, BlockPos pos) {
+        int heat = Heat.get(s);
+        int glow = Heat.glowColor(heat);
+        if (glow >= 0) {
+            items.renderStatic(s, ctx, 0xF000F0, overlay, pose, TintedBuffers.tint(buf, glow, Heat.glowStrength(heat), true), level, (int) pos.asLong());
+        } else {
+            items.renderStatic(s, ctx, light, overlay, pose, buf, level, (int) pos.asLong());
+        }
+    }
+
+    private void renderPart(ModelResourceLocation id, PoseStack pose, MultiBufferSource buf, int light, int overlay, float rotY, float dy) {
+        BakedModel model = Minecraft.getInstance().getModelManager().getModel(id);
+        if (model == Minecraft.getInstance().getModelManager().getMissingModel()) return;
+        pose.pushPose();
+        pose.translate(0, dy, 0);
+        pose.mulPose(Axis.YP.rotationDegrees(rotY));
+        pose.translate(-0.5, 0, -0.5);
+        blocks.getModelRenderer().renderModel(pose.last(), buf.getBuffer(RenderType.cutout()), null, model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, RenderType.cutout());
+        pose.popPose();
+    }
+
+    private void renderSawBlade(PoseStack pose, MultiBufferSource buf, int light, int overlay, float spin, float impact) {
+        BakedModel model = Minecraft.getInstance().getModelManager().getModel(SAW_BLADE);
+        if (model == Minecraft.getInstance().getModelManager().getMissingModel()) return;
+        pose.pushPose();
+        pose.translate(0, 0.8f, 0.0f);
+        pose.mulPose(Axis.XP.rotationDegrees(spin));
+        pose.scale(0.6f, 0.6f, 0.6f);
+        pose.translate(-0.5, -0.5, -0.5);
+        blocks.getModelRenderer().renderModel(pose.last(), buf.getBuffer(RenderType.cutout()), null, model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, RenderType.cutout());
+        pose.popPose();
+    }
+
+    private void renderWater(PoseStack pose, MultiBufferSource buf, int light, int level, float time, boolean boiling) {
+        TextureAtlasSprite sp = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ResourceLocation.withDefaultNamespace("block/water_still"));
+        VertexConsumer vc = buf.getBuffer(RenderType.translucent());
+        float y = 0.3125f + level * 0.11f + (boiling ? Mth.sin(time * 0.9f) * 0.004f : 0f);
+        float a = 0.8125f / 2f - 0.5f + 0.5f; // inner half-size
+        float min = -0.375f, max = 0.375f;
+        Matrix4f m = pose.last().pose();
+        int r = 0x3F, g = 0x76, b = 0xE4;
+        if (boiling) { r = 0x8A; g = 0xA8; b = 0xE8; }
+        float u0 = sp.getU0(), u1 = sp.getU1(), v0 = sp.getV0(), v1 = sp.getV1();
+        vc.addVertex(m, min, y, min).setColor(r, g, b, 200).setUv(u0, v0).setLight(light).setNormal(pose.last(), 0, 1, 0);
+        vc.addVertex(m, min, y, max).setColor(r, g, b, 200).setUv(u0, v1).setLight(light).setNormal(pose.last(), 0, 1, 0);
+        vc.addVertex(m, max, y, max).setColor(r, g, b, 200).setUv(u1, v1).setLight(light).setNormal(pose.last(), 0, 1, 0);
+        vc.addVertex(m, max, y, min).setColor(r, g, b, 200).setUv(u1, v0).setLight(light).setNormal(pose.last(), 0, 1, 0);
+    }
+
+    private void renderBottle(StationBlockEntity be, ItemStack s, int slot, PoseStack pose, MultiBufferSource buf, int light, int overlay, Level level) {
+        ItemStack show = s;
+        ItemStack ing = be.getSlot(3);
+        if (be.getBrew() > 0 && !ing.isEmpty() && s.has(DataComponents.POTION_CONTENTS) && level.potionBrewing().hasMix(s, ing)) {
+            ItemStack to = level.potionBrewing().mix(ing, s);
+            PotionContents a = s.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+            PotionContents b = to.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+            float f = Math.min(1f, be.getBrew() / (float) StationBlockEntity.BREW_TIME);
+            int col = lerpColor(a.getColor(), b.getColor(), f * f);
+            show = s.copy();
+            show.set(DataComponents.POTION_CONTENTS, new PotionContents(a.potion(), Optional.of(col), a.customEffects()));
+        }
+        pose.translate(0, 0.2f, 0);
+        pose.scale(0.42f, 0.42f, 0.42f);
+        items.renderStatic(show, ItemDisplayContext.FIXED, light, overlay, pose, buf, level, (int) be.getBlockPos().asLong() + slot);
+    }
+
+    private void renderClay(ItemStack s, PoseStack pose, MultiBufferSource buf, int light, int overlay, float spin, float p) {
+        BlockState clay = net.minecraft.world.level.block.Blocks.CLAY.defaultBlockState();
+        float amount = Math.min(1f, 0.6f + s.getCount() * 0.1f);
+        pose.mulPose(Axis.YP.rotationDegrees(spin));
+        float w = 0.32f * amount * (1f - 0.25f * p);
+        float h = 0.22f * amount * (1f + 0.9f * p);
+        pose.scale(w, h, w);
+        pose.translate(-0.5, 0, -0.5);
+        blocks.renderSingleBlock(clay, pose, buf, light, overlay, ModelData.EMPTY, null);
+    }
+
+    private static int lerpColor(int a, int b, float t) {
+        int r = (int) Mth.lerp(t, (a >> 16) & 255, (b >> 16) & 255);
+        int g = (int) Mth.lerp(t, (a >> 8) & 255, (b >> 8) & 255);
+        int bl = (int) Mth.lerp(t, a & 255, b & 255);
+        return (r << 16) | (g << 8) | bl;
+    }
+
+    // =============================================================================================
+
+    private void renderInfo(StationBlockEntity be, WorkPlan plan, float prog, PoseStack pose, MultiBufferSource buf, float time, int light) {
+        List<MutableComponent> lines = new java.util.ArrayList<>();
+        StationType type = be.type;
+        if (plan != null && be.getOutput().isEmpty()) {
+            MutableComponent l = Component.literal("→ ").withStyle(ChatFormatting.GRAY).append(plan.result().getHoverName().copy().withStyle(ChatFormatting.WHITE));
+            if (plan.result().getCount() > 1) l.append(Component.literal(" ×" + plan.result().getCount()).withStyle(ChatFormatting.YELLOW));
+            lines.add(l);
+            int size = be.getPlans().size();
+            if (size > 1) lines.add(Component.translatable("label.realcraft.choice", be.selectedIndex() + 1, size).withStyle(ChatFormatting.AQUA));
+            MutableComponent tool = Component.translatable("label.realcraft.tool").withStyle(ChatFormatting.GRAY);
+            if (plan.tool() == null) tool.append(Component.translatable("message.realcraft.bare_hands").withStyle(ChatFormatting.GOLD));
+            else {
+                ItemStack[] it = plan.tool().getItems();
+                if (it.length > 0) tool.append(it[(int) (time / 30) % it.length].getHoverName().copy().withStyle(ChatFormatting.GOLD));
+            }
+            lines.add(tool);
+            if (prog > 0) lines.add(bar(prog));
+            if (plan.minHeat() > 0) lines.add(Component.translatable("label.realcraft.needs_heat", plan.minHeat()).withStyle(ChatFormatting.RED));
+        }
+        if (!be.getOutput().isEmpty()) {
+            lines.add(Component.translatable("label.realcraft.ready", be.getOutput().getHoverName()).withStyle(ChatFormatting.GREEN));
+        }
+        switch (type) {
+            case FORGE -> {
+                lines.add(Component.translatable("label.realcraft.forge_temp", be.getTemperature()).withStyle(be.getTemperature() > 900 ? ChatFormatting.GOLD : ChatFormatting.RED));
+                if (be.getFuel() <= 0) lines.add(Component.translatable("label.realcraft.no_fuel").withStyle(ChatFormatting.DARK_GRAY));
+                for (ItemStack s : be.nonEmptyStacks()) {
+                    lines.add(Component.literal(s.getHoverName().getString() + ": " + Heat.get(s) + "°C").withStyle(ChatFormatting.YELLOW));
+                }
+            }
+            case KITCHEN_STOVE -> {
+                lines.add(Component.translatable("label.realcraft.stove_temp", be.getTemperature()).withStyle(ChatFormatting.GOLD));
+                if (be.getFuel() <= 0) lines.add(Component.translatable("label.realcraft.no_fuel").withStyle(ChatFormatting.DARK_GRAY));
+                if (be.getBrew() > 0) lines.add(Component.translatable("label.realcraft.pot_cooking").withStyle(ChatFormatting.YELLOW));
+            }
+            case ALCHEMY_TABLE -> {
+                lines.add(Component.translatable("label.realcraft.blaze", be.getFuel()).withStyle(ChatFormatting.GOLD));
+                ItemStack ing = be.getSlot(3);
+                if (!ing.isEmpty() && !ing.has(com.realcraft.registry.ModComponents.GROUND.get()))
+                    lines.add(Component.translatable("label.realcraft.grind_first").withStyle(ChatFormatting.RED));
+                if (be.getBrew() > 0) lines.add(bar(be.getBrew() / (float) StationBlockEntity.BREW_TIME));
+            }
+            case QUENCH_TUB -> {
+                lines.add(Component.translatable("label.realcraft.water", be.getWater()).withStyle(ChatFormatting.BLUE));
+                ItemStack s = be.getSlot(0);
+                if (!s.isEmpty() && Heat.get(s) > Heat.AMBIENT + 20) lines.add(Component.literal(Heat.get(s) + "°C").withStyle(ChatFormatting.YELLOW));
+            }
+            case CASTING_TABLE -> { if (be.getBrew() > 0) lines.add(bar(be.getBrew() / 60f)); }
+            case SMITHING_ANVIL -> {
+                for (ItemStack s : be.nonEmptyStacks()) if (Heat.get(s) > Heat.AMBIENT + 20)
+                    lines.add(Component.literal(Heat.get(s) + "°C").withStyle(Heat.get(s) >= 600 ? ChatFormatting.GOLD : ChatFormatting.DARK_RED));
+            }
+            default -> {}
+        }
+        if (lines.isEmpty()) return;
+
+        // ghost of the selected result
+        if (plan != null && be.getOutput().isEmpty() && type.kind != StationType.Kind.FORGE) {
+            pose.pushPose();
+            pose.translate(0.5, type.surface + 0.38 + Mth.sin(time * 0.1f) * 0.03, 0.5);
+            pose.mulPose(Axis.YP.rotationDegrees(time * 3 % 360));
+            pose.scale(0.3f, 0.3f, 0.3f);
+            items.renderStatic(plan.result(), ItemDisplayContext.FIXED, 0xF000F0, OverlayTexture.NO_OVERLAY, pose, buf, be.getLevel(), 0);
+            pose.popPose();
+        }
+
+        pose.pushPose();
+        pose.translate(0.5, type.surface + 0.5 + lines.size() * 0.11, 0.5);
+        pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+        pose.scale(0.011f, -0.011f, 0.011f);
+        Matrix4f m = pose.last().pose();
+        int bg = (int) (Minecraft.getInstance().options.getBackgroundOpacity(0.35f) * 255f) << 24;
+        float y = 0;
+        for (MutableComponent c : lines) {
+            float x = -font.width(c) / 2f;
+            font.drawInBatch(c, x, y, 0xFFFFFFFF, false, m, buf, Font.DisplayMode.SEE_THROUGH, bg, 0xF000F0);
+            y += 10;
+        }
+        pose.popPose();
+    }
+
+    private static MutableComponent bar(float f) {
+        int n = 12, full = Math.round(f * n);
+        StringBuilder a = new StringBuilder(), b = new StringBuilder();
+        for (int i = 0; i < n; i++) (i < full ? a : b).append('|');
+        return Component.literal(a.toString()).withStyle(ChatFormatting.GREEN)
+                .append(Component.literal(b.toString()).withStyle(ChatFormatting.DARK_GRAY))
+                .append(Component.literal(" " + Math.round(f * 100) + "%").withStyle(ChatFormatting.WHITE));
+    }
+}

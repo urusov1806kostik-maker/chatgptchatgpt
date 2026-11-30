@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "chopping_stump",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "minecraft:axes"
+  },
+  "action": "split",
+  "work": 2.0,
+  "result": {
+    "id": "minecraft:stick",
+    "count": 4
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "mechanism_table",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone",
+      "count": 7
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 6.2,
+  "result": {
+    "id": "minecraft:dropper",
+    "count": 1
+  },
+  "category": "vanilla"
+}

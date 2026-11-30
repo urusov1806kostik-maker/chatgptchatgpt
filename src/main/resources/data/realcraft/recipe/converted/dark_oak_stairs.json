@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "sawmill",
+  "ingredients": [
+    {
+      "item": "minecraft:dark_oak_planks",
+      "count": 6
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/saws"
+  },
+  "action": "saw",
+  "work": 4.4,
+  "result": {
+    "id": "minecraft:dark_oak_stairs",
+    "count": 4
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    }
+  ],
+  "action": "bind",
+  "work": 3.7,
+  "result": {
+    "id": "minecraft:redstone_torch",
+    "count": 1
+  },
+  "category": "vanilla"
+}

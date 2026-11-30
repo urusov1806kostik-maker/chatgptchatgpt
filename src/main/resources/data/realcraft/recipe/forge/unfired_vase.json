@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "realcraft:unfired_vase",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 100,
+  "heat": 650,
+  "result": {
+    "id": "realcraft:ceramic_vase",
+    "count": 1
+  },
+  "category": "heating"
+}

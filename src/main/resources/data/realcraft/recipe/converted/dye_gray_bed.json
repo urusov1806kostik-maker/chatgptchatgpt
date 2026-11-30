@@ -1,0 +1,70 @@
+{
+  "type": "realcraft:working",
+  "station": "sewing_table",
+  "ingredients": [
+    {
+      "item": "minecraft:gray_dye",
+      "count": 1
+    },
+    {
+      "ingredient": [
+        {
+          "item": "minecraft:black_bed"
+        },
+        {
+          "item": "minecraft:blue_bed"
+        },
+        {
+          "item": "minecraft:brown_bed"
+        },
+        {
+          "item": "minecraft:cyan_bed"
+        },
+        {
+          "item": "minecraft:green_bed"
+        },
+        {
+          "item": "minecraft:light_blue_bed"
+        },
+        {
+          "item": "minecraft:light_gray_bed"
+        },
+        {
+          "item": "minecraft:lime_bed"
+        },
+        {
+          "item": "minecraft:magenta_bed"
+        },
+        {
+          "item": "minecraft:orange_bed"
+        },
+        {
+          "item": "minecraft:pink_bed"
+        },
+        {
+          "item": "minecraft:purple_bed"
+        },
+        {
+          "item": "minecraft:red_bed"
+        },
+        {
+          "item": "minecraft:yellow_bed"
+        },
+        {
+          "item": "minecraft:white_bed"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/paint_brushes"
+  },
+  "action": "paint",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:gray_bed",
+    "count": 1
+  },
+  "category": "vanilla"
+}

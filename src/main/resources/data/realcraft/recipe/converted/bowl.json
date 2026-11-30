@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "carve",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:bowl",
+    "count": 4
+  },
+  "category": "vanilla"
+}

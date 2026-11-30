@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "smithing_anvil",
+  "ingredients": [
+    {
+      "item": "realcraft:gold_plate",
+      "count": 4
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 6.0,
+  "result": {
+    "id": "minecraft:golden_boots",
+    "count": 1
+  },
+  "category": "forging"
+}

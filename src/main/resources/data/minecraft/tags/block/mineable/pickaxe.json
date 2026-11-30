@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "realcraft:forge",
+    "realcraft:smithing_anvil",
+    "realcraft:stonemason_table",
+    "realcraft:kitchen_stove",
+    "realcraft:millstone",
+    "realcraft:mortar",
+    "realcraft:casting_table",
+    "realcraft:trip_hammer",
+    "realcraft:ceramic_vase"
+  ]
+}

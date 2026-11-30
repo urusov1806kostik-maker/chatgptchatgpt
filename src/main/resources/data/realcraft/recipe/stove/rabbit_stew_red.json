@@ -1,0 +1,32 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_stove",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cooked_rabbit",
+      "count": 1
+    },
+    {
+      "item": "minecraft:carrot",
+      "count": 1
+    },
+    {
+      "item": "minecraft:baked_potato",
+      "count": 1
+    },
+    {
+      "item": "minecraft:red_mushroom",
+      "count": 1
+    }
+  ],
+  "action": "cook",
+  "time": 140,
+  "result": {
+    "id": "minecraft:rabbit_stew",
+    "count": 1
+  }
+}

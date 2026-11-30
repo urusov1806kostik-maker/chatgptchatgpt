@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "sewing_table",
+  "ingredients": [
+    {
+      "item": "realcraft:leather_panel",
+      "count": 5
+    },
+    {
+      "item": "realcraft:thread",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/needles"
+  },
+  "action": "sew",
+  "work": 8.0,
+  "result": {
+    "id": "minecraft:leather_helmet",
+    "count": 1
+  }
+}

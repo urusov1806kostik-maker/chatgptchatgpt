@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "realcraft:gold_sword_blade",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:golden_sword",
+    "count": 1
+  }
+}

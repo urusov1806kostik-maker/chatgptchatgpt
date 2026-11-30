@@ -1,0 +1,28 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 3
+    },
+    {
+      "tag": "minecraft:soul_fire_base_blocks",
+      "count": 1
+    },
+    {
+      "tag": "minecraft:logs",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 5.4,
+  "result": {
+    "id": "minecraft:soul_campfire",
+    "count": 1
+  },
+  "category": "vanilla"
+}

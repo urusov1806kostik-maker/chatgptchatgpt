@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "tag": "minecraft:stone_crafting_materials",
+      "count": 8
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 5.2,
+  "result": {
+    "id": "minecraft:furnace",
+    "count": 1
+  },
+  "category": "vanilla"
+}

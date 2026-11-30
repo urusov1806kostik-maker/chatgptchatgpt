@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:cobbled_deepslate",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 3.2,
+  "result": {
+    "id": "minecraft:cobbled_deepslate_slab",
+    "count": 6
+  },
+  "category": "vanilla"
+}

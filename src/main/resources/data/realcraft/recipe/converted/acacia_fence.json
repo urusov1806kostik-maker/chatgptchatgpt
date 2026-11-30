@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:acacia_planks",
+      "count": 4
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/drills"
+  },
+  "action": "drill",
+  "work": 5.8,
+  "result": {
+    "id": "minecraft:acacia_fence",
+    "count": 3
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "realcraft:unfired_brick",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 60,
+  "heat": 600,
+  "result": {
+    "id": "minecraft:brick",
+    "count": 1
+  },
+  "category": "heating"
+}

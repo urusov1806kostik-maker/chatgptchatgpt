@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "mortar",
+  "ingredients": [
+    {
+      "item": "minecraft:breeze_rod",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pestles"
+  },
+  "action": "grind",
+  "work": 3.3,
+  "result": {
+    "id": "minecraft:wind_charge",
+    "count": 4
+  },
+  "category": "vanilla"
+}

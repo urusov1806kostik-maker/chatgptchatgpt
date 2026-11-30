@@ -1,0 +1,28 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:white_dye",
+      "count": 1
+    },
+    {
+      "item": "minecraft:sand",
+      "count": 4
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 4
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/paint_brushes"
+  },
+  "action": "paint",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:white_concrete_powder",
+    "count": 8
+  },
+  "category": "vanilla"
+}

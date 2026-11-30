@@ -1,0 +1,17 @@
+{
+  "type": "realcraft:working",
+  "station": "weaving_loom",
+  "ingredients": [
+    {
+      "item": "minecraft:green_wool",
+      "count": 2
+    }
+  ],
+  "action": "weave",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:green_carpet",
+    "count": 3
+  },
+  "category": "vanilla"
+}

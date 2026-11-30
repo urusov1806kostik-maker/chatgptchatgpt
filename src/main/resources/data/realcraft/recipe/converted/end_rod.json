@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:blaze_rod",
+      "count": 1
+    },
+    {
+      "item": "minecraft:popped_chorus_fruit",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 3.6,
+  "result": {
+    "id": "minecraft:end_rod",
+    "count": 4
+  },
+  "category": "vanilla"
+}

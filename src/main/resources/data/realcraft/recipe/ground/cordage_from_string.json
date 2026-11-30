@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  ],
+  "action": "bind",
+  "work": 2.0,
+  "result": {
+    "id": "realcraft:cordage",
+    "count": 1
+  }
+}

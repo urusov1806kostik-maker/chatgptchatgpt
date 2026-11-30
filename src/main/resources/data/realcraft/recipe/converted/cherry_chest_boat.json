@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:chest",
+      "count": 1
+    },
+    {
+      "item": "minecraft:cherry_boat",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:cherry_chest_boat",
+    "count": 1
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "minecraft:wet_sponge",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 60,
+  "heat": 300,
+  "result": {
+    "id": "minecraft:sponge",
+    "count": 1
+  },
+  "category": "heating"
+}

@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "minecraft:chorus_fruit",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 80,
+  "heat": 600,
+  "result": {
+    "id": "minecraft:popped_chorus_fruit",
+    "count": 1
+  },
+  "category": "heating"
+}

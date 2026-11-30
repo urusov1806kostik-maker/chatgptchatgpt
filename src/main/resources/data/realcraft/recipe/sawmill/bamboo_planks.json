@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "sawmill",
+  "ingredients": [
+    {
+      "tag": "minecraft:bamboo_blocks",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/saws"
+  },
+  "action": "saw",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:bamboo_planks",
+    "count": 3
+  }
+}

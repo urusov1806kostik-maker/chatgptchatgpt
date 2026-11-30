@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "minecraft:kelp",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 40,
+  "heat": 250,
+  "result": {
+    "id": "minecraft:dried_kelp",
+    "count": 1
+  },
+  "category": "heating"
+}

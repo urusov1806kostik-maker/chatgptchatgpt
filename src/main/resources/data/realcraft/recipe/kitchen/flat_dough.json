@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "realcraft:dough",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/rolling_pins"
+  },
+  "action": "roll",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:flat_dough",
+    "count": 1
+  }
+}

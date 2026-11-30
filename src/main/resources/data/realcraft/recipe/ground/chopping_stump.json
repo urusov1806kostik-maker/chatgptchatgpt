@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "minecraft:axes"
+  },
+  "action": "carve",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:chopping_stump",
+    "count": 1
+  }
+}

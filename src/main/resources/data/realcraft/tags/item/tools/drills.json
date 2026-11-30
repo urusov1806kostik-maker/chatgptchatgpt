@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "realcraft:bow_drill",
+    "realcraft:iron_drill",
+    "realcraft:diamond_drill"
+  ]
+}

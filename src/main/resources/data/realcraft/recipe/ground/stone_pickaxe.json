@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "item": "realcraft:stone_pickaxe_head",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "realcraft:cordage",
+      "count": 1
+    }
+  ],
+  "action": "bind",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:stone_pickaxe",
+    "count": 1
+  }
+}

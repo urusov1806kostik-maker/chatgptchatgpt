@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_trapdoor",
+      "count": 1
+    },
+    {
+      "item": "minecraft:honeycomb",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 2.8,
+  "result": {
+    "id": "minecraft:waxed_copper_trapdoor",
+    "count": 1
+  },
+  "category": "vanilla"
+}

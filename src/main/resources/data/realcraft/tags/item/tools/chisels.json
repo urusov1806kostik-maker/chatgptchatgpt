@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "realcraft:flint_chisel",
+    "realcraft:iron_chisel",
+    "realcraft:diamond_chisel"
+  ]
+}

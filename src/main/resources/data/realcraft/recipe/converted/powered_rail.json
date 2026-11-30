@@ -1,0 +1,28 @@
+{
+  "type": "realcraft:working",
+  "station": "mechanism_table",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 6
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 6.2,
+  "result": {
+    "id": "minecraft:powered_rail",
+    "count": 6
+  },
+  "category": "vanilla"
+}

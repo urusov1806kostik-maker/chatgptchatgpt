@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "tag": "c:cobblestones",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:stone_shovel_head",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "minecraft:ancient_debris",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 160,
+  "heat": 1300,
+  "result": {
+    "id": "minecraft:netherite_scrap",
+    "count": 1
+  },
+  "category": "heating"
+}

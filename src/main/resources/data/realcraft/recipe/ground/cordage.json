@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "item": "realcraft:plant_fiber",
+      "count": 3
+    }
+  ],
+  "action": "bind",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:cordage",
+    "count": 1
+  }
+}

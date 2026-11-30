@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "weaving_loom",
+  "ingredients": [
+    {
+      "item": "realcraft:thread",
+      "count": 4
+    }
+  ],
+  "action": "weave",
+  "work": 6.0,
+  "result": {
+    "id": "realcraft:cloth",
+    "count": 1
+  }
+}

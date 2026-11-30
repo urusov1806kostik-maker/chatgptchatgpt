@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:oxidized_cut_copper_slab",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 2.8,
+  "result": {
+    "id": "minecraft:oxidized_chiseled_copper",
+    "count": 1
+  },
+  "category": "vanilla"
+}

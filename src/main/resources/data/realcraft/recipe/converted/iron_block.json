@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "smithing_anvil",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 9
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 6.6,
+  "result": {
+    "id": "minecraft:iron_block",
+    "count": 1
+  },
+  "category": "vanilla"
+}

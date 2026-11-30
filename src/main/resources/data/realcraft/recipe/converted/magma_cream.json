@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:slime_ball",
+      "count": 1
+    }
+  ],
+  "action": "mix",
+  "work": 2.6,
+  "result": {
+    "id": "minecraft:magma_cream",
+    "count": 1
+  },
+  "category": "vanilla"
+}

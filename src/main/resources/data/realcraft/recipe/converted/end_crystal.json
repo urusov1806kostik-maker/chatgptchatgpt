@@ -1,0 +1,28 @@
+{
+  "type": "realcraft:working",
+  "station": "mechanism_table",
+  "ingredients": [
+    {
+      "item": "minecraft:glass",
+      "count": 7
+    },
+    {
+      "item": "minecraft:ender_eye",
+      "count": 1
+    },
+    {
+      "item": "minecraft:ghast_tear",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 6.6,
+  "result": {
+    "id": "minecraft:end_crystal",
+    "count": 1
+  },
+  "category": "vanilla"
+}

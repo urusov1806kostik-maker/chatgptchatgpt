@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "minecraft:red_sand",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 60,
+  "heat": 900,
+  "result": {
+    "id": "realcraft:molten_glass",
+    "count": 1
+  },
+  "category": "heating"
+}

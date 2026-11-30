@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "mechanism_table",
+  "ingredients": [
+    {
+      "item": "minecraft:hopper",
+      "count": 1
+    },
+    {
+      "item": "minecraft:minecart",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 3.8,
+  "result": {
+    "id": "minecraft:hopper_minecart",
+    "count": 1
+  },
+  "category": "vanilla"
+}

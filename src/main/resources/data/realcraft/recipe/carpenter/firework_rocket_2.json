@@ -1,0 +1,25 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:paper",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gunpowder",
+      "count": 2
+    }
+  ],
+  "action": "assemble",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:firework_rocket",
+    "count": 3,
+    "components": {
+      "minecraft:fireworks": {
+        "flight_duration": 2
+      }
+    }
+  }
+}

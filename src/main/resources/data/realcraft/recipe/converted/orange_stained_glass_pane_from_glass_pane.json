@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:glass_pane",
+      "count": 8
+    },
+    {
+      "item": "minecraft:orange_dye",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 5.7,
+  "result": {
+    "id": "minecraft:orange_stained_glass_pane",
+    "count": 8
+  },
+  "category": "vanilla"
+}

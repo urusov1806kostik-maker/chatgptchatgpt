@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "ground_spot",
+  "ingredients": [
+    {
+      "item": "realcraft:stone_shovel_head",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "item": "realcraft:cordage",
+      "count": 1
+    }
+  ],
+  "action": "bind",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:stone_shovel",
+    "count": 1
+  }
+}

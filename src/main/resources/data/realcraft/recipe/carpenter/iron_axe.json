@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "realcraft:iron_axe_head",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 4.0,
+  "result": {
+    "id": "minecraft:iron_axe",
+    "count": 1
+  }
+}

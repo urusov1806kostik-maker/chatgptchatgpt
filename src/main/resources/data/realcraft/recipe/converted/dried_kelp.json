@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "minecraft:dried_kelp_block",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "cut",
+  "work": 2.3,
+  "result": {
+    "id": "minecraft:dried_kelp",
+    "count": 9
+  },
+  "category": "vanilla"
+}

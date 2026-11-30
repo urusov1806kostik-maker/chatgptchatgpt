@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "minecraft:raw_iron",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 120,
+  "heat": 1000,
+  "result": {
+    "id": "minecraft:iron_ingot",
+    "count": 1
+  },
+  "category": "heating"
+}

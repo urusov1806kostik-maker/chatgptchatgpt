@@ -1,0 +1,28 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "realcraft:pumpkin_slice",
+      "count": 2
+    },
+    {
+      "item": "minecraft:sugar",
+      "count": 1
+    },
+    {
+      "tag": "c:eggs",
+      "count": 1
+    },
+    {
+      "item": "realcraft:flat_dough",
+      "count": 1
+    }
+  ],
+  "action": "assemble",
+  "work": 5.0,
+  "result": {
+    "id": "realcraft:raw_pumpkin_pie",
+    "count": 1
+  }
+}

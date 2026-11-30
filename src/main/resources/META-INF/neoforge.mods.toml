@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+issueTrackerURL="https://github.com/urusov1806kostik-maker/chatgptchatgpt/issues"
+
+[[mods]]
+modId="realcraft"
+version="1.0.0"
+displayName="RealCraft - Physical Crafting"
+logoFile="realcraft_logo.png"
+authors="RealCraft"
+description='''
+Replaces grid crafting with physical, in-world craftsmanship.
+Chop logs on a stump, forge red-hot metal on the anvil, quench it, chisel stone, knead dough,
+weave cloth, throw pots and brew potions by hand on 19 animated work stations.
+Every vanilla recipe stays obtainable: the Universal Assembly Workbench can assemble any crafting recipe physically.
+'''
+
+[[mixins]]
+config="realcraft.mixins.json"
+
+[[dependencies.realcraft]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.realcraft]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.realcraft]]
+modId="jei"
+type="optional"
+versionRange="[19.0,)"
+ordering="AFTER"
+side="BOTH"

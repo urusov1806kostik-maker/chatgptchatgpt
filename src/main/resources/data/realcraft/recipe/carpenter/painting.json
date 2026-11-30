@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "realcraft:cloth",
+      "count": 1
+    },
+    {
+      "item": "minecraft:stick",
+      "count": 4
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/paint_brushes"
+  },
+  "action": "paint",
+  "work": 6.0,
+  "result": {
+    "id": "minecraft:painting",
+    "count": 2
+  }
+}

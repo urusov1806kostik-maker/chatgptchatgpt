@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "mortar",
+  "ingredients": [
+    {
+      "item": "minecraft:ender_pearl",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pestles"
+  },
+  "action": "grind",
+  "work": 3.6,
+  "result": {
+    "id": "minecraft:ender_eye",
+    "count": 1
+  },
+  "category": "vanilla"
+}

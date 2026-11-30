@@ -1,0 +1,25 @@
+{
+  "type": "realcraft:working",
+  "station": "casting_table",
+  "ingredients": [
+    {
+      "item": "realcraft:pane_mold",
+      "count": 1
+    },
+    {
+      "item": "realcraft:molten_glass",
+      "count": 1
+    },
+    {
+      "item": "minecraft:purple_dye",
+      "count": 1
+    }
+  ],
+  "action": "cast",
+  "time": 60,
+  "heat": 700,
+  "result": {
+    "id": "minecraft:purple_stained_glass_pane",
+    "count": 6
+  }
+}

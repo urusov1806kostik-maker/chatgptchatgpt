@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:spruce_log",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/planes"
+  },
+  "action": "plane",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:stripped_spruce_log",
+    "count": 1
+  }
+}

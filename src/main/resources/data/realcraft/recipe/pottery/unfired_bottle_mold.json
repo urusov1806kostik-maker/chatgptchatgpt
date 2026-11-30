@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "pottery_wheel",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 2
+    }
+  ],
+  "action": "shape",
+  "work": 5.0,
+  "result": {
+    "id": "realcraft:unfired_bottle_mold",
+    "count": 1
+  }
+}

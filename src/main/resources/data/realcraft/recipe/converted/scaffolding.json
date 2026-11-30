@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:bamboo",
+      "count": 6
+    },
+    {
+      "item": "minecraft:string",
+      "count": 1
+    }
+  ],
+  "action": "bind",
+  "work": 5.4,
+  "result": {
+    "id": "minecraft:scaffolding",
+    "count": 6
+  },
+  "category": "vanilla"
+}

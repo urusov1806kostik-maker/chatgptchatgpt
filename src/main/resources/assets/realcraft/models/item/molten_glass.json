@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "realcraft:item/molten_glass"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "realcraft:hot": 1
+      },
+      "model": "realcraft:item/molten_glass_hot"
+    }
+  ]
+}

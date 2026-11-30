@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "realcraft:item/smithing_tongs_loaded_hot"
+  }
+}

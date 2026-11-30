@@ -1,0 +1,32 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "minecraft:gunpowder",
+      "count": 1
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 1
+    },
+    {
+      "ingredient": [
+        {
+          "item": "minecraft:coal"
+        },
+        {
+          "item": "minecraft:charcoal"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "action": "mix",
+  "work": 2.9,
+  "result": {
+    "id": "minecraft:fire_charge",
+    "count": 3
+  },
+  "category": "vanilla"
+}

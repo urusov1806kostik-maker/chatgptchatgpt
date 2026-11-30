@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P  ",
+    " S ",
+    "  D"
+  ],
+  "key": {
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "D": {
+      "item": "realcraft:cut_diamond"
+    }
+  },
+  "result": {
+    "id": "realcraft:diamond_drill",
+    "count": 1
+  }
+}

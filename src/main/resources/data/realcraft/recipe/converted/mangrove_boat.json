@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:mangrove_planks",
+      "count": 5
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "carve",
+  "work": 8.0,
+  "result": {
+    "id": "minecraft:mangrove_boat",
+    "count": 1
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:cobblestone",
+      "count": 6
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 4.4,
+  "result": {
+    "id": "minecraft:cobblestone_stairs",
+    "count": 4
+  },
+  "category": "vanilla"
+}

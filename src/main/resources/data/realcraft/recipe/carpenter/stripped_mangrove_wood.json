@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:mangrove_wood",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/planes"
+  },
+  "action": "plane",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:stripped_mangrove_wood",
+    "count": 1
+  }
+}

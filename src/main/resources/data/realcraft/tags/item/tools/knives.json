@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "realcraft:flint_knife",
+    "realcraft:iron_knife",
+    "realcraft:diamond_knife"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "sawmill",
+  "ingredients": [
+    {
+      "item": "minecraft:cherry_planks",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/saws"
+  },
+  "action": "saw",
+  "work": 2.8,
+  "result": {
+    "id": "minecraft:cherry_pressure_plate",
+    "count": 1
+  },
+  "category": "vanilla"
+}

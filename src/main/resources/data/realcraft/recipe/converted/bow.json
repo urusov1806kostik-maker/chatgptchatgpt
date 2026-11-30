@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 3
+    },
+    {
+      "item": "minecraft:string",
+      "count": 3
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "carve",
+  "work": 5.1,
+  "result": {
+    "id": "minecraft:bow",
+    "count": 1
+  },
+  "category": "vanilla"
+}

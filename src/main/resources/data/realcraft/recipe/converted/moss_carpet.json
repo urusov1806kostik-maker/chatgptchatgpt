@@ -1,0 +1,17 @@
+{
+  "type": "realcraft:working",
+  "station": "weaving_loom",
+  "ingredients": [
+    {
+      "item": "minecraft:moss_block",
+      "count": 2
+    }
+  ],
+  "action": "weave",
+  "work": 2.0,
+  "result": {
+    "id": "minecraft:moss_carpet",
+    "count": 3
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "mechanism_table",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone",
+      "count": 4
+    },
+    {
+      "item": "minecraft:hay_block",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 5.0,
+  "result": {
+    "id": "minecraft:target",
+    "count": 1
+  },
+  "category": "vanilla"
+}

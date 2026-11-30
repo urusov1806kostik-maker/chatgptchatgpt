@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_stove",
+  "ingredients": [
+    {
+      "item": "realcraft:raw_cookies",
+      "count": 1
+    }
+  ],
+  "action": "cook",
+  "time": 80,
+  "result": {
+    "id": "minecraft:cookie",
+    "count": 8
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "mortar",
+  "ingredients": [
+    {
+      "item": "minecraft:blue_dye",
+      "count": 1
+    },
+    {
+      "item": "minecraft:white_dye",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pestles"
+  },
+  "action": "grind",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:light_blue_dye",
+    "count": 2
+  },
+  "category": "vanilla"
+}

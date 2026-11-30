@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "sawmill",
+  "ingredients": [
+    {
+      "tag": "minecraft:warped_stems",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/saws"
+  },
+  "action": "saw",
+  "work": 5.0,
+  "result": {
+    "id": "minecraft:warped_planks",
+    "count": 6
+  }
+}

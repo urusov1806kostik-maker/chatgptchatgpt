@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "mortar",
+  "ingredients": [
+    {
+      "item": "minecraft:red_dye",
+      "count": 1
+    },
+    {
+      "item": "minecraft:yellow_dye",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pestles"
+  },
+  "action": "grind",
+  "work": 3.0,
+  "result": {
+    "id": "minecraft:orange_dye",
+    "count": 2
+  },
+  "category": "vanilla"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  S",
+    " DS",
+    "DD "
+  ],
+  "key": {
+    "D": {
+      "item": "realcraft:cut_diamond"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "realcraft:diamond_saw",
+    "count": 1
+  }
+}

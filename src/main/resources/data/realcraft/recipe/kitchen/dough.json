@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "realcraft:flour",
+      "count": 3
+    },
+    {
+      "item": "minecraft:water_bucket",
+      "count": 1
+    }
+  ],
+  "action": "knead",
+  "work": 6.0,
+  "result": {
+    "id": "realcraft:dough",
+    "count": 3
+  }
+}
