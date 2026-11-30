@@ -14,6 +14,34 @@ public final class ModCapabilities {
     public static void register(RegisterCapabilitiesEvent e) {
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.STATION.get(), (be, side) -> new Handler(be));
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.SMELTER.get(), (be, side) -> new SmelterHandler(be));
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.STORAGE.get(), (be, side) -> new IItemHandler() {
+            @Override public int getSlots() { return be.size(); }
+            @Override public ItemStack getStackInSlot(int i) { return be.get(i); }
+            @Override public ItemStack insertItem(int i, ItemStack s, boolean sim) { return be.insert(i, s, sim); }
+            @Override public ItemStack extractItem(int i, int n, boolean sim) { return be.extract(i, n, sim); }
+            @Override public int getSlotLimit(int i) { return 64; }
+            @Override public boolean isItemValid(int i, ItemStack s) { return be.type.filter.test(s); }
+        });
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.MACHINE.get(), (be, side) -> new IItemHandler() {
+            @Override public int getSlots() { return 2; }
+            @Override public ItemStack getStackInSlot(int i) { return i == 0 ? be.getInput() : be.getOutput(); }
+            @Override public ItemStack insertItem(int i, ItemStack s, boolean sim) { return i == 0 ? be.insert(s, sim) : s; }
+            @Override public ItemStack extractItem(int i, int n, boolean sim) { return i == 1 ? be.extract(n, sim) : ItemStack.EMPTY; }
+            @Override public int getSlotLimit(int i) { return 64; }
+            @Override public boolean isItemValid(int i, ItemStack s) { return i == 0; }
+        });
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.CONVEYOR.get(), (be, side) -> new IItemHandler() {
+            @Override public int getSlots() { return 1; }
+            @Override public ItemStack getStackInSlot(int i) { return be.getItem(); }
+            @Override public ItemStack insertItem(int i, ItemStack s, boolean sim) {
+                if (s.isEmpty() || !be.getItem().isEmpty()) return s;
+                if (!sim) be.accept(s.copyWithCount(1), be.getBlockState().getValue(com.realcraft.kinetic.KineticBlocks.FACING));
+                return s.copyWithCount(s.getCount() - 1);
+            }
+            @Override public ItemStack extractItem(int i, int n, boolean sim) { return ItemStack.EMPTY; }
+            @Override public int getSlotLimit(int i) { return 1; }
+            @Override public boolean isItemValid(int i, ItemStack s) { return true; }
+        });
     }
 
     /** Hoppers feed ores/ingots into the smelter (and fuel from below/sides). */

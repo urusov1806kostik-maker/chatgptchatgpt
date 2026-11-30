@@ -127,7 +127,11 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
             } else if (type == StationType.POTTERY_WHEEL && s.is(Items.CLAY_BALL)) {
                 renderClay(s, pose, buf, light, overlay, spin, prog);
             } else {
-                renderWorkpiece(be, s, i, pose, buf, light, overlay, anim, prog, impact, time, level);
+                if (type == StationType.DRYING_RACK) renderDrying(be, s, i, pose, buf, light, overlay, level);
+                else if (type == StationType.PAINTER_TABLE && prog > 0 && plan != null && plan.source().equals("paint") && !(s.getItem() instanceof com.realcraft.item.PaintPotItem)) {
+                    int col = plan.result().is(s.getItem()) || true ? paintColor(be) : 0xFFFFFF;
+                    renderWorkpiece(be, s, i, pose, TintedBuffers.tint(buf, col, prog * 0.85f, false), light, overlay, anim, prog, impact, time, level);
+                } else renderWorkpiece(be, s, i, pose, buf, light, overlay, anim, prog, impact, time, level);
             }
             pose.popPose();
         }
@@ -146,6 +150,9 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
 
         // ---- ghost of the held item under the cursor ("in your hands")
         renderGhost(be, pose, buf, light, overlay, time);
+        if (!be.getBlueprint().isEmpty()) renderBlueprint(be, pose, buf, light, overlay, time, level);
+        if (type.isVise()) renderVise(be, pose, buf, light, partial, time);
+        if (be.getTier() > 0) renderFittings(be, pose, buf, light);
 
         // ---- finished product
         ItemStack out = be.getOutput();
@@ -163,6 +170,117 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
 
         // ---- label & ghost preview when the player looks at the station
         if (isLookedAt(be)) renderInfo(be, plan, prog, pose, buf, time, light);
+    }
+
+    private static int paintColor(StationBlockEntity be) {
+        for (ItemStack s : be.nonEmptyStacks())
+            if (s.getItem() instanceof com.realcraft.item.PaintPotItem) return com.realcraft.item.PaintPotItem.color(s).getTextureDiffuseColor() & 0xFFFFFF;
+        return 0xFFFFFF;
+    }
+
+    /** Items hang from the drying bar and slowly darken / shrink as they dry; in the rain drops fall from them. */
+    private void renderDrying(StationBlockEntity be, ItemStack s, int i, PoseStack pose, MultiBufferSource buf, int light, int overlay, Level level) {
+        float p = be.dryProgress(i);
+        pose.pushPose();
+        pose.translate(0, -0.18f, 0);
+        pose.mulPose(Axis.YP.rotationDegrees(90));
+        float k = 0.42f * (1f - 0.15f * p);
+        pose.scale(k, k, k);
+        MultiBufferSource b = p > 0.02f ? TintedBuffers.tint(buf, 0x8A6A40, p * 0.35f, false) : buf;
+        items.renderStatic(s, ItemDisplayContext.FIXED, light, overlay, pose, b, level, i);
+        pose.popPose();
+    }
+
+    /** Ghost outlines of the parts a blueprint asks for, numbered in assembly order. */
+    private void renderBlueprint(StationBlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time, Level level) {
+        var bp = be.getBlueprint().get(com.realcraft.registry.ModComponents.BLUEPRINT.get());
+        if (bp == null) return;
+        // the sheet itself lies at the back corner
+        pose.pushPose();
+        pose.translate(-0.3f, be.type.surface + 0.005f, 0.3f);
+        pose.mulPose(Axis.XP.rotationDegrees(90));
+        pose.scale(0.3f, 0.3f, 0.3f);
+        items.renderStatic(be.getBlueprint(), ItemDisplayContext.FIXED, light, overlay, pose, buf, level, 0);
+        pose.popPose();
+        ResourceLocation id = ResourceLocation.tryParse(bp.recipe().replace("disassembly:", "").replace("repair:", ""));
+        if (id == null) return;
+        var holder = level.getRecipeManager().byKey(id).orElse(null);
+        if (holder == null) return;
+        List<ItemStack> want = new java.util.ArrayList<>();
+        List<float[]> where = new java.util.ArrayList<>();
+        if (holder.value() instanceof com.realcraft.recipe.WorkingRecipe wr) {
+            for (int i = 0; i < wr.ingredients().size(); i++) {
+                ItemStack[] it = wr.ingredients().get(i).ingredient().getItems();
+                if (it.length == 0) continue;
+                want.add(it[(int) (time / 30) % it.length].copyWithCount(wr.ingredients().get(i).count()));
+                where.add(be.type.slotOffset(i % be.type.slots));
+            }
+        } else if (holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe sr) {
+            for (int y = 0; y < sr.getHeight(); y++) for (int x = 0; x < sr.getWidth(); x++) {
+                ItemStack[] it = sr.getIngredients().get(y * sr.getWidth() + x).getItems();
+                if (it.length == 0) continue;
+                want.add(it[(int) (time / 30) % it.length].copyWithCount(1));
+                where.add(be.type.slotOffset(y * 3 + x));
+            }
+        } else {
+            var ings = holder.value().getIngredients();
+            for (int i = 0; i < ings.size(); i++) {
+                ItemStack[] it = ings.get(i).getItems();
+                if (it.length == 0) continue;
+                want.add(it[(int) (time / 30) % it.length].copyWithCount(1));
+                where.add(be.type.slotOffset(i % be.type.slots));
+            }
+        }
+        for (int i = 0; i < want.size(); i++) {
+            ItemStack w = want.get(i);
+            boolean present = false;
+            for (ItemStack s : be.nonEmptyStacks()) if (ItemStack.isSameItem(s, w) && s.getCount() >= w.getCount()) present = true;
+            if (present) continue;
+            float[] o = where.get(i);
+            pose.pushPose();
+            pose.translate(o[0], be.type.surface + 0.03f + Mth.sin(time * 0.15f + i) * 0.01f, o[1]);
+            pose.mulPose(Axis.XP.rotationDegrees(90));
+            float sc = be.type.isGrid() ? 0.22f : 0.36f;
+            pose.scale(sc, sc, sc);
+            items.renderStatic(w, ItemDisplayContext.FIXED, 0xF000F0, overlay, pose, ghostBuffer(buf), level, i);
+            pose.popPose();
+            // assembly order number
+            pose.pushPose();
+            pose.translate(o[0], be.type.surface + 0.16f, o[1]);
+            pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+            pose.scale(0.012f, -0.012f, 0.012f);
+            String n = (i + 1) + (w.getCount() > 1 ? " ×" + w.getCount() : "");
+            font.drawInBatch(n, -font.width(n) / 2f, 0, 0xFF9AD8FF, false, pose.last().pose(), buf, Font.DisplayMode.SEE_THROUGH, 0x80102840, 0xF000F0);
+            pose.popPose();
+        }
+    }
+
+    /** Vise jaws close as the handle is turned; the handle bar rotates. */
+    private void renderVise(StationBlockEntity be, PoseStack pose, MultiBufferSource buf, int light, float partial, float time) {
+        var vc = buf.getBuffer(RenderType.cutout());
+        boolean smith = be.type == StationType.SMITH_VISE;
+        var jaw = KineticRenderer.sprite("minecraft", smith ? "block/anvil" : "block/oak_planks");
+        var steel = KineticRenderer.sprite("minecraft", "block/iron_block");
+        float open = 0.08f + (1f - be.getClamp() / 4f) * 0.12f;
+        float y0 = be.type.surface - 0.06f, y1 = be.type.surface + 0.16f;
+        RenderUtil.box(vc, pose.last(), -0.32f, y0, -open - 0.1f, 0.32f, y1, -open, jaw, 0xFFFFFF, 255, light, 7);
+        RenderUtil.box(vc, pose.last(), -0.32f, y0, open, 0.32f, y1, open + 0.1f, jaw, 0xFFFFFF, 255, light, 7);
+        pose.pushPose();
+        pose.translate(0, be.type.surface + 0.02f, open + 0.25f);
+        pose.mulPose(Axis.ZP.rotationDegrees(be.getClamp() * 90f));
+        RenderUtil.box(vc, pose.last(), -0.03f, -0.03f, -0.15f, 0.03f, 0.03f, 0.15f, steel, 0xFFFFFF, 255, light, 7);
+        RenderUtil.box(vc, pose.last(), -0.25f, -0.025f, 0.12f, 0.25f, 0.025f, 0.17f, steel, 0xFFFFFF, 255, light, 7);
+        pose.popPose();
+    }
+
+    /** Bronze or steel corner fittings show a station's upgrade tier. */
+    private void renderFittings(StationBlockEntity be, PoseStack pose, MultiBufferSource buf, int light) {
+        var vc = buf.getBuffer(RenderType.cutout());
+        var s = KineticRenderer.sprite(RealCraft.MODID, be.getTier() >= 2 ? "block/steel_block" : "block/bronze_block");
+        float y = be.type.surface;
+        for (int sx = -1; sx <= 1; sx += 2) for (int sz = -1; sz <= 1; sz += 2)
+            RenderUtil.box(vc, pose.last(), sx * 0.5f - (sx > 0 ? 0.12f : -0.0f) - (sx < 0 ? 0 : 0), y - 0.12f, sz * 0.5f - (sz > 0 ? 0.12f : 0f),
+                    sx * 0.5f + (sx < 0 ? 0.12f : 0f), y + 0.005f, sz * 0.5f + (sz < 0 ? 0.12f : 0f), s, 0xFFFFFF, 255, light, 7);
     }
 
     private void renderGhost(StationBlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
@@ -499,6 +617,17 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
             }
             default -> {}
         }
+        if (be.hasHelper()) lines.add(Component.translatable("label.realcraft.helper", be.getHelperName()).withStyle(ChatFormatting.LIGHT_PURPLE));
+        if (type.isVise() && !be.nonEmptyStacks().isEmpty() && !be.isClamped())
+            lines.add(Component.translatable("label.realcraft.clamp", be.getClamp()).withStyle(ChatFormatting.YELLOW));
+        if (type == StationType.DRYING_RACK) {
+            float f = be.dryingFactor();
+            lines.add(Component.translatable(f <= 0 ? "label.realcraft.dry_rain" : "label.realcraft.dry_speed", String.format("%.1f", f))
+                    .withStyle(f <= 0 ? ChatFormatting.BLUE : ChatFormatting.GOLD));
+        }
+        if (com.realcraft.RCConfig.STATION_WEAR.get() && be.getCondition() < StationBlockEntity.MAX_CONDITION / 4)
+            lines.add(Component.translatable("label.realcraft.worn", be.getCondition() * 100 / StationBlockEntity.MAX_CONDITION).withStyle(ChatFormatting.RED));
+        if (be.getTier() > 0) lines.add(Component.translatable("label.realcraft.tier", be.getTier()).withStyle(ChatFormatting.AQUA));
         if (lines.isEmpty()) return;
 
         // ghost of the selected result
