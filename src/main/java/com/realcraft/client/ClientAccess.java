@@ -7,6 +7,14 @@ import org.jetbrains.annotations.Nullable;
 public final class ClientAccess {
     private ClientAccess() {}
 
+    public static void openBlueprintSign(net.minecraft.world.InteractionHand hand) {
+        Minecraft.getInstance().setScreen(new BlueprintSignScreen(hand));
+    }
+
+    public static void openEngraving(net.minecraft.core.BlockPos pos) {
+        Minecraft.getInstance().setScreen(new EngravingScreen(pos));
+    }
+
     public static void openBook(@Nullable String search) {
         Minecraft.getInstance().setScreen(new CraftsmansBookScreen(search));
     }

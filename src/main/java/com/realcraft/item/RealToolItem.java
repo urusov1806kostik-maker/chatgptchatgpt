@@ -45,10 +45,28 @@ public class RealToolItem extends Item {
         if (elapsed % STROKE_INTERVAL != 0) return;
         BlockHitResult hit = targetedBlock(player);
         StationBlockEntity be = hit == null ? null : level.getBlockEntity(hit.getBlockPos()) instanceof StationBlockEntity s ? s : null;
+        if (be == null && kind == ToolKind.PAINT_BRUSH && hit != null) {
+            // painting blocks, doors, furniture and vases in the world
+            if (!level.isClientSide && !com.realcraft.paint.Painting.stroke((net.minecraft.server.level.ServerLevel) level, hit.getBlockPos(), player)) player.releaseUsingItem();
+            return;
+        }
         if (be == null) { player.releaseUsingItem(); return; }
         if (!level.isClientSide) {
             if (!be.applyWork(player, stack, 1f, true)) player.releaseUsingItem();
         }
+    }
+
+    @Override
+    public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext ctx) {
+        Player p = ctx.getPlayer();
+        if (kind == ToolKind.PAINT_BRUSH && p != null && p.getOffhandItem().getItem() instanceof PaintPotItem
+                && !(ctx.getLevel().getBlockEntity(ctx.getClickedPos()) instanceof StationBlockEntity)
+                && (ctx.getLevel().isClientSide || com.realcraft.paint.Painting.paintable(ctx.getLevel().getBlockState(ctx.getClickedPos()),
+                (net.minecraft.server.level.ServerLevel) ctx.getLevel(), ctx.getClickedPos()))) {
+            p.startUsingItem(ctx.getHand());
+            return net.minecraft.world.InteractionResult.CONSUME;
+        }
+        return super.useOn(ctx);
     }
 
     public static BlockHitResult targetedBlock(Player player) {

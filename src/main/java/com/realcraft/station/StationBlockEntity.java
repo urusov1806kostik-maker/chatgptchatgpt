@@ -69,6 +69,17 @@ public class StationBlockEntity extends BlockEntity {
     private long lastPlaceTime;
     private int placeStreak;
     private boolean syncDirty;
+    // ---- Advanced Crafting Expansion
+    public static final int MAX_CONDITION = 200;
+    private int condition = MAX_CONDITION, tier;
+    private int strokes, goodStrokes;
+    private long lastStrokeTime;
+    private String helperName = "";
+    private long helperUntil;
+    private int clamp;
+    private ItemStack blueprint = ItemStack.EMPTY;
+    @Nullable private com.realcraft.data.Engraving pendingEngraving;
+    private int quenchTarget = -1;
 
     @Nullable private List<WorkPlan> cachedPlans;
     // free layout: where each stack lies on the surface (local, facing north)
@@ -160,7 +171,51 @@ public class StationBlockEntity extends BlockEntity {
     public int getWater() { return water; }
     public int getBrew() { return brew; }
     public int getTimer(int i) { return timers[i]; }
-    public boolean isEmpty() { return output.isEmpty() && nonEmptyStacks().isEmpty(); }
+    public boolean isEmpty() { return output.isEmpty() && nonEmptyStacks().isEmpty() && blueprint.isEmpty(); }
+
+    public int getCondition() { return condition; }
+    public int getTier() { return tier; }
+    public int getClamp() { return clamp; }
+    public boolean isClamped() { return clamp >= 4; }
+    public ItemStack getBlueprint() { return blueprint; }
+    public boolean hasHelper() { return level != null && level.getGameTime() < helperUntil && !helperName.isEmpty(); }
+    public String getHelperName() { return helperName; }
+    @Nullable public com.realcraft.data.Engraving getPendingEngraving() { return pendingEngraving; }
+
+    /** Cooperative crafting: another player holds the workpiece. */
+    public void addHelper(Player p) {
+        if (!com.realcraft.RCConfig.COOP.get() || level == null) return;
+        boolean was = hasHelper();
+        helperName = p.getGameProfile().getName();
+        helperUntil = level.getGameTime() + 12;
+        if (!was) sync();
+    }
+
+    public void setPendingEngraving(com.realcraft.data.Engraving e) {
+        pendingEngraving = e;
+        cachedPlans = null;
+        sync();
+    }
+
+    /** Water from jugs / buckets: 333 mB per level. */
+    public int fillWaterMb(int amount, boolean simulate) {
+        if (type != StationType.QUENCH_TUB || water >= 3 || amount < 333) return 0;
+        if (!simulate) { water++; sync(); }
+        return 333;
+    }
+
+    /** Fills one empty glass bottle on the alchemy table with 250 mB of water. */
+    public int fillBottlesMb(int amount, boolean simulate) {
+        if (type != StationType.ALCHEMY_TABLE || amount < 250) return 0;
+        for (int i = 0; i < 3; i++) if (items.get(i).is(Items.GLASS_BOTTLE)) {
+            if (!simulate) { items.set(i, PotionContents.createItemStack(Items.POTION, Potions.WATER)); contentsChanged(); }
+            return 250;
+        }
+        return 0;
+    }
+
+    /** A mixer machine stirs the pot / alchemy table. */
+    public void machineStir() { if (level != null && !level.isClientSide) stir(); }
 
     public List<ItemStack> nonEmptyStacks() {
         List<ItemStack> l = new ArrayList<>();
@@ -222,6 +277,8 @@ public class StationBlockEntity extends BlockEntity {
         if (s.isEmpty()) items.set(i, ItemStack.EMPTY);
     }
 
+    public void replaceSlot(int i, ItemStack s) { items.set(i, s); }
+
     public void putRemainder(int i, ItemStack rem) {
         if (items.get(i).isEmpty()) items.set(i, rem.copy());
         else popOut(rem.copy());
@@ -278,6 +335,7 @@ public class StationBlockEntity extends BlockEntity {
         if (stack.isEmpty()) return false;
         if (Heat.isHot(stack) && !type.acceptsHot()) return false;
         if (stack.getItem() instanceof TongsItem) return false;
+        if (type.isVise() && !items.get(0).isEmpty()) return false;
         return switch (type) {
             case FORGE -> stack.is(ModTags.HEATABLE) || (level != null && RecipeIndex.singleInput(level.getRecipeManager(), StationType.FORGE, stack) != null);
             case QUENCH_TUB -> true;
@@ -374,8 +432,15 @@ public class StationBlockEntity extends BlockEntity {
             int idx = -1;
             if (preferredCell >= 0 && preferredCell < items.size() && !items.get(preferredCell).isEmpty()) idx = preferredCell;
             for (int i = items.size() - 1; i >= 0 && idx < 0; i--) if (!items.get(i).isEmpty()) idx = i;
-            if (idx < 0) return ItemStack.EMPTY;
+            if (idx < 0) {
+                if (blueprint.isEmpty()) return ItemStack.EMPTY;
+                r = blueprint;
+                blueprint = ItemStack.EMPTY;
+                contentsChanged();
+                return r;
+            }
             r = items.get(idx);
+            clamp = 0;
             items.set(idx, ItemStack.EMPTY);
             timers[idx] = 0;
             hasPos[idx] = false;
@@ -389,6 +454,7 @@ public class StationBlockEntity extends BlockEntity {
 
     public ItemStack peekTake(int preferredCell) {
         if (!output.isEmpty()) return output;
+        if (nonEmptyStacks().isEmpty()) return blueprint;
         if (preferredCell >= 0 && preferredCell < items.size() && !items.get(preferredCell).isEmpty()) return items.get(preferredCell);
         for (int i = items.size() - 1; i >= 0; i--) if (!items.get(i).isEmpty()) return items.get(i);
         return ItemStack.EMPTY;
@@ -418,6 +484,78 @@ public class StationBlockEntity extends BlockEntity {
     /** Right click (both sides). Mutations only happen server side. */
     public ItemInteractionResult interact(Player player, InteractionHand hand, ItemStack held, BlockHitResult hit) {
         boolean client = level.isClientSide;
+
+        // --- liquids are handled by the jug / ladle items themselves
+        if (held.getItem() instanceof com.realcraft.liquid.JugItem || held.getItem() instanceof com.realcraft.liquid.LadleItem)
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+
+        // --- maintenance & upgrades
+        if (held.is(ModItems.MAINTENANCE_KIT.get()) && com.realcraft.RCConfig.STATION_WEAR.get()) {
+            if (condition >= MAX_CONDITION) { if (!client) msg(player, "message.realcraft.condition_full"); return ItemInteractionResult.CONSUME; }
+            if (!client) {
+                condition = MAX_CONDITION;
+                if (!player.getAbilities().instabuild) held.shrink(1);
+                level.playSound(null, worldPosition, SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 0.8f, 1.2f);
+                msg(player, "message.realcraft.maintained");
+                sync();
+            }
+            return ItemInteractionResult.sidedSuccess(client);
+        }
+        if ((held.is(ModItems.BRONZE_FITTINGS.get()) && tier == 0) || (held.is(ModItems.STEEL_FITTINGS.get()) && tier == 1)) {
+            if (!client) {
+                tier++;
+                if (!player.getAbilities().instabuild) held.shrink(1);
+                level.playSound(null, worldPosition, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.6f, 1.3f);
+                msg(player, "message.realcraft.upgraded", tier);
+                sync();
+            }
+            return ItemInteractionResult.sidedSuccess(client);
+        }
+
+        // --- blueprints: draw one from the current plan, or lay one out on the station
+        if (com.realcraft.RCConfig.BLUEPRINTS.get() && held.is(ModItems.BLANK_BLUEPRINT.get()) && currentPlan() != null && !currentPlan().source().equals("copy")) {
+            if (!client) {
+                WorkPlan pl = currentPlan();
+                ItemStack bp = new ItemStack(ModItems.BLUEPRINT.get());
+                bp.set(ModComponents.BLUEPRINT.get(), new com.realcraft.data.Blueprint(pl.key(), type.id(), pl.result().getHoverName().getString(), ""));
+                if (!player.getAbilities().instabuild) held.shrink(1);
+                if (!player.addItem(bp)) player.drop(bp, false);
+                level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1f, 1f);
+                msg(player, "message.realcraft.blueprint_drawn");
+            }
+            return ItemInteractionResult.sidedSuccess(client);
+        }
+        if (held.is(ModItems.BLUEPRINT.get()) && blueprint.isEmpty()) {
+            var bpd = held.get(ModComponents.BLUEPRINT.get());
+            if (bpd != null && bpd.station().equals(type.id())) {
+                if (!client) {
+                    blueprint = held.split(1);
+                    level.playSound(null, worldPosition, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1f, 1f);
+                    sync();
+                }
+                return ItemInteractionResult.sidedSuccess(client);
+            }
+        }
+
+        // --- vise: turn the handle with a bare hand to clamp the workpiece
+        if (type.isVise() && held.isEmpty() && !items.get(0).isEmpty() && clamp < 4) {
+            if (!client) {
+                clamp++;
+                level.playSound(null, worldPosition, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.5f, 0.6f + clamp * 0.15f);
+                level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_STRIKE, WorkAction.PRESS.ordinal());
+                if (clamp >= 4) msg(player, "message.realcraft.clamped");
+                cachedPlans = null;
+                sync();
+            }
+            return ItemInteractionResult.sidedSuccess(client);
+        }
+
+        // --- engraving: the engraver opens the design editor for the item on the jeweller's table
+        if (type == StationType.JEWELER_TABLE && held.is(ModItems.ENGRAVER.get()) && pendingEngraving == null
+                && nonEmptyStacks().size() == 1 && com.realcraft.RCConfig.ENGRAVING.get()) {
+            if (client) com.realcraft.client.ClientAccess.openEngraving(worldPosition);
+            return ItemInteractionResult.sidedSuccess(client);
+        }
 
         // --- tongs: pick up / put down workpieces
         if (held.getItem() instanceof TongsItem) {
@@ -587,11 +725,25 @@ public class StationBlockEntity extends BlockEntity {
             msg(player, "message.realcraft.too_cold", plan.minHeat());
             return false;
         }
+        if (type.isVise() && !isClamped()) {
+            msg(player, "message.realcraft.clamp_first");
+            return false;
+        }
         if (!planKey.equals(plan.key())) {
             planKey = plan.key();
             progress = 0;
+            strokes = goodStrokes = 0;
         }
+        long now = level.getGameTime();
+        long dt = now - lastStrokeTime;
+        strokes++;
+        if (continuous || player == null || (dt >= 6 && dt <= 24)) goodStrokes++;
+        lastStrokeTime = now;
+        lastToolEfficiency = plan.tool() == null ? 1f : Tools.efficiency(tool);
         float eff = (plan.tool() == null ? 1f : Tools.efficiency(tool)) * power * com.realcraft.RCConfig.WORK_SPEED.get().floatValue();
+        eff *= 1f + 0.1f * tier;
+        if (hasHelper() && (player == null || !player.getGameProfile().getName().equals(helperName))) eff *= 1.5f;
+        if (com.realcraft.RCConfig.STATION_WEAR.get() && condition <= 0) eff *= 0.5f;
         progress += eff;
         strikeEffects(plan.action(), maxHeat);
         if (!tool.isEmpty() && tool.isDamageableItem()) {
@@ -606,12 +758,42 @@ public class StationBlockEntity extends BlockEntity {
         return true;
     }
 
+    private float lastToolEfficiency = 1f;
+
     private void complete(WorkPlan plan, @Nullable Player player, int heat) {
         ItemStack res = plan.result().copy();
         if (plan.minHeat() > 0 && heat > Heat.HOT) Heat.set(res, heat);
+        // ---- workmanship quality
+        if (!plan.keepQuality() && com.realcraft.quality.QualityRules.qualifies(res)) {
+            var ctx = new com.realcraft.quality.Quality.Context();
+            ctx.toolEfficiency = lastToolEfficiency;
+            ctx.hand = plan.tool() == null;
+            ctx.minHeat = plan.minHeat();
+            ctx.heat = heat;
+            ctx.strokes = strokes;
+            ctx.goodStrokes = goodStrokes;
+            ctx.condition = com.realcraft.RCConfig.STATION_WEAR.get() ? condition / (float) MAX_CONDITION : 1f;
+            ctx.tier = tier;
+            ctx.clamped = type.isVise() && isClamped();
+            ctx.helper = hasHelper() && (player == null || !player.getGameProfile().getName().equals(helperName));
+            float qs = 0; int qn = 0;
+            for (ItemStack st : nonEmptyStacks()) {
+                if (com.realcraft.quality.QualityRules.qualifies(st) || st.has(ModComponents.QUALITY.get())) { qs += com.realcraft.quality.Quality.of(st).ordinal(); qn++; }
+                if (st.is(ModItems.SEASONED_TIMBER.get()) || st.has(ModComponents.DRIED.get())) ctx.bonuses = 1;
+            }
+            if (qn > 0) ctx.partsQuality = qs / qn;
+            com.realcraft.quality.Quality.apply(res, ctx.compute());
+        }
         plan.consume().accept(this);
         if (output.isEmpty()) output = res;
         else output.grow(res.getCount());
+        for (ItemStack ex : plan.extras()) {
+            ItemStack left = insertInto(ex.copy(), true);
+            if (!left.isEmpty()) popOut(left);
+        }
+        if (plan.source().equals("engrave")) pendingEngraving = null;
+        if (com.realcraft.RCConfig.STATION_WEAR.get() && condition > 0) condition--;
+        strokes = goodStrokes = 0;
         progress = 0;
         planKey = "";
         cachedPlans = null;
@@ -779,6 +961,7 @@ public class StationBlockEntity extends BlockEntity {
             case BREWER -> be.brewTick();
             case TUB -> be.tubTick();
             case CASTING -> be.castTick();
+            case DRYER -> be.dryTick();
             default -> be.coolTick(3);
         };
         if (changed) be.syncDirty = true;
@@ -954,10 +1137,79 @@ public class StationBlockEntity extends BlockEntity {
         return true;
     }
 
+    /** Drying rack: speed depends on sun, roof, rain, biome temperature and nearby heat. */
+    public float dryingFactor() {
+        if (level == null) return 0;
+        BlockPos above = worldPosition.above();
+        boolean open = level.canSeeSky(above);
+        if (open && level.isRainingAt(above)) return 0f;
+        float f = open ? (level.isDay() ? 1.25f : 0.6f) : 0.8f;
+        float temp = level.getBiome(worldPosition).value().getBaseTemperature();
+        if (temp >= 1.0f) f *= 1.5f; else if (temp < 0.3f) f *= 0.6f;
+        for (BlockPos p : BlockPos.betweenClosed(worldPosition.offset(-2, -1, -2), worldPosition.offset(2, 1, 2))) {
+            BlockState b = level.getBlockState(p);
+            if (b.hasProperty(BlockStateProperties.LIT) && b.getValue(BlockStateProperties.LIT)) { f *= 1.5f; break; }
+        }
+        return f;
+    }
+
+    @Nullable
+    public Object[] dryInfo(ItemStack s) {
+        if (s.isEmpty() || level == null) return null;
+        if (s.has(ModComponents.WET.get())) {
+            ItemStack r = s.copy();
+            r.remove(ModComponents.WET.get());
+            return new Object[]{200, r};
+        }
+        RecipeHolder<WorkingRecipe> h = RecipeIndex.singleInput(level.getRecipeManager(), StationType.DRYING_RACK, s);
+        if (h == null) return null;
+        if (s.has(ModComponents.DRIED.get()) && h.value().result().is(s.getItem())) return null;
+        return new Object[]{Math.max(20, h.value().time()), h.value().result().copyWithCount(h.value().result().getCount() * s.getCount())};
+    }
+
+    private boolean dryTick() {
+        if (!com.realcraft.RCConfig.DRYING.get()) return false;
+        float f = level.getGameTime() % 20 == 0 || dryFactor < 0 ? (dryFactor = dryingFactor()) : dryFactor;
+        boolean ch = false;
+        for (int i = 0; i < items.size(); i++) {
+            ItemStack s = items.get(i);
+            Object[] info = dryInfo(s);
+            if (info == null) { timers[i] = 0; continue; }
+            if (f <= 0) {
+                if (timers[i] > 0 && level.getGameTime() % 10 == 0) { timers[i] = Math.max(0, timers[i] - 1); ch = true; }
+                continue;
+            }
+            dryAcc[i] += f;
+            while (dryAcc[i] >= 1f) { dryAcc[i] -= 1f; timers[i]++; }
+            ch = true;
+            if (timers[i] >= (int) info[0]) {
+                ItemStack r = (ItemStack) info[1];
+                items.set(i, r);
+                timers[i] = 0;
+                cachedPlans = null;
+                level.playSound(null, worldPosition, SoundEvents.CROP_BREAK, SoundSource.BLOCKS, 0.4f, 1.4f);
+            }
+        }
+        return ch;
+    }
+
+    private float dryFactor = -1f;
+    private final float[] dryAcc = new float[8];
+
+    /** Drying progress 0..1 of slot i (rendering). */
+    public float dryProgress(int i) {
+        Object[] info = dryInfo(items.get(i));
+        return info == null ? 0 : Math.min(1f, timers[i] / (float) (int) info[0]);
+    }
+
     private boolean tubTick() {
         ItemStack s = items.get(0);
-        if (s.isEmpty() || !s.has(ModComponents.HEAT.get())) return false;
+        if (s.isEmpty() || !s.has(ModComponents.HEAT.get())) { quenchTarget = -1; return false; }
         int h = Heat.get(s);
+        if (water > 0 && quenchTarget < 0) {
+            RecipeHolder<WorkingRecipe> q = RecipeIndex.singleInput(level.getRecipeManager(), StationType.QUENCH_TUB, s);
+            quenchTarget = q != null && h >= q.value().heat() ? 1 : 0;
+        }
         if (water > 0) {
             Heat.approach(s, Heat.AMBIENT, 45);
             if (level instanceof ServerLevel sl && level.getGameTime() % 3 == 0) {
@@ -967,7 +1219,19 @@ public class StationBlockEntity extends BlockEntity {
                 if (h > 500) sl.sendParticles(ParticleTypes.SPLASH, c.x, c.y, c.z, 3, 0.15, 0.02, 0.15, 0.1);
             }
             if (level.getGameTime() % 12 == 0) level.playSound(null, worldPosition, ModSounds.get("quench"), SoundSource.BLOCKS, 0.7f, 0.9f + level.random.nextFloat() * 0.2f);
-            if (!s.has(ModComponents.HEAT.get()) && level.random.nextInt(4) == 0) water--;
+            if (!s.has(ModComponents.HEAT.get())) {
+                if (quenchTarget == 1) {
+                    RecipeHolder<WorkingRecipe> q = RecipeIndex.singleInput(level.getRecipeManager(), StationType.QUENCH_TUB, s);
+                    if (q != null) {
+                        ItemStack res = q.value().result().copyWithCount(s.getCount() * q.value().result().getCount());
+                        if (s.has(ModComponents.QUALITY.get())) res.set(ModComponents.QUALITY.get(), s.get(ModComponents.QUALITY.get()));
+                        items.set(0, res);
+                        level.playSound(null, worldPosition, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.3f, 1.8f);
+                    }
+                }
+                quenchTarget = -1;
+                if (level.random.nextInt(4) == 0) water--;
+            }
         } else {
             Heat.approach(s, Heat.AMBIENT, 2);
         }
@@ -1151,6 +1415,14 @@ public class StationBlockEntity extends BlockEntity {
         tag.putInt("CastNeed", castNeed);
         tag.putInt("CastCool", castCool);
         tag.putInt("CastTime", castTime);
+        tag.putInt("Condition", condition);
+        tag.putInt("Tier", tier);
+        tag.putInt("Clamp", clamp);
+        tag.putInt("Strokes", strokes);
+        tag.putInt("GoodStrokes", goodStrokes);
+        tag.putString("Helper", hasHelper() ? helperName : "");
+        if (!blueprint.isEmpty()) tag.put("Blueprint", blueprint.save(reg));
+        if (pendingEngraving != null) tag.put("Engraving", com.realcraft.data.Engraving.CODEC.encodeStart(net.minecraft.nbt.NbtOps.INSTANCE, pendingEngraving).getOrThrow());
         int[] has = new int[hasPos.length];
         int[] px = new int[hasPos.length], pz = new int[hasPos.length];
         for (int i = 0; i < hasPos.length; i++) {
@@ -1185,6 +1457,15 @@ public class StationBlockEntity extends BlockEntity {
         castNeed = tag.getInt("CastNeed");
         castCool = tag.getInt("CastCool");
         castTime = tag.getInt("CastTime");
+        condition = tag.contains("Condition") ? tag.getInt("Condition") : MAX_CONDITION;
+        tier = tag.getInt("Tier");
+        clamp = tag.getInt("Clamp");
+        strokes = tag.getInt("Strokes");
+        goodStrokes = tag.getInt("GoodStrokes");
+        helperName = tag.getString("Helper");
+        helperUntil = helperName.isEmpty() ? 0 : (level == null ? Long.MAX_VALUE : level.getGameTime() + 12);
+        blueprint = tag.contains("Blueprint") ? ItemStack.parseOptional(reg, tag.getCompound("Blueprint")) : ItemStack.EMPTY;
+        pendingEngraving = tag.contains("Engraving") ? com.realcraft.data.Engraving.CODEC.parse(net.minecraft.nbt.NbtOps.INSTANCE, tag.get("Engraving")).result().orElse(null) : null;
         int[] has = tag.getIntArray("PosSet"), px = tag.getIntArray("PosX"), pz = tag.getIntArray("PosZ");
         for (int i = 0; i < hasPos.length; i++) {
             hasPos[i] = i < has.length && has[i] == 1;

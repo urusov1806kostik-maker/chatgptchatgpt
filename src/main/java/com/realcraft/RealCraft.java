@@ -29,7 +29,10 @@ public class RealCraft {
         ModParticles.REGISTER.register(modBus);
         ModCreativeTabs.REGISTER.register(modBus);
         ModLoot.REGISTER.register(modBus);
+        ModMenus.REGISTER.register(modBus);
+        ModAttachments.REGISTER.register(modBus);
         modBus.addListener(ModCapabilities::register);
+        modBus.addListener(com.realcraft.network.ModNetwork::register);
         container.registerConfig(ModConfig.Type.COMMON, RCConfig.SPEC);
     }
 

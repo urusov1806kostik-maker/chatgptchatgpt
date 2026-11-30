@@ -25,5 +25,31 @@ public final class ModComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> HELD = REGISTER.registerComponentType("held",
             b -> b.persistent(ItemContainerContents.CODEC).networkSynchronized(ItemContainerContents.STREAM_CODEC).cacheEncoding());
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> QUALITY = REGISTER.registerComponentType("quality",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.realcraft.data.Sharpness>> SHARPNESS = REGISTER.registerComponentType("sharpness",
+            b -> b.persistent(com.realcraft.data.Sharpness.CODEC).networkSynchronized(com.realcraft.data.Sharpness.STREAM));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> DRIED = REGISTER.registerComponentType("dried",
+            b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> WET = REGISTER.registerComponentType("wet",
+            b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.realcraft.data.LiquidStack>> LIQUID = REGISTER.registerComponentType("liquid",
+            b -> b.persistent(com.realcraft.data.LiquidStack.CODEC).networkSynchronized(com.realcraft.data.LiquidStack.STREAM));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.realcraft.data.Blueprint>> BLUEPRINT = REGISTER.registerComponentType("blueprint",
+            b -> b.persistent(com.realcraft.data.Blueprint.CODEC).networkSynchronized(com.realcraft.data.Blueprint.STREAM));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.realcraft.data.Engraving>> ENGRAVING = REGISTER.registerComponentType("engraving",
+            b -> b.persistent(com.realcraft.data.Engraving.CODEC).networkSynchronized(com.realcraft.data.Engraving.STREAM));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.realcraft.data.ToolParts>> TOOL_PARTS = REGISTER.registerComponentType("tool_parts",
+            b -> b.persistent(com.realcraft.data.ToolParts.CODEC).networkSynchronized(com.realcraft.data.ToolParts.STREAM));
+    /** Gem set into a piece of jewellery / handle wood of a tool handle / dye of a paint pot. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<String>> VARIANT = REGISTER.registerComponentType("variant",
+            b -> b.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
+    /** Remaining uses (paint pot). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CHARGES = REGISTER.registerComponentType("charges",
+            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    /** Contents of a leather pouch. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> POUCH = REGISTER.registerComponentType("pouch",
+            b -> b.persistent(ItemContainerContents.CODEC).networkSynchronized(ItemContainerContents.STREAM_CODEC).cacheEncoding());
+
     private ModComponents() {}
 }

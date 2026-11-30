@@ -28,11 +28,16 @@ public enum StationType implements StringRepresentable {
     MECHANISM_TABLE(9, Kind.GRID, 0.875f, 1),
     ASSEMBLY_WORKBENCH(9, Kind.GRID, 0.875f, 1),
     MORTAR(2, Kind.MANUAL, 0.1875f, 16),
-    CASTING_TABLE(3, Kind.CASTING, 0.75f, 1);
+    CASTING_TABLE(3, Kind.CASTING, 0.75f, 1),
+    DRYING_RACK(4, Kind.DRYER, 0.55f, 1),
+    PAINTER_TABLE(2, Kind.MANUAL, 0.875f, 1),
+    JEWELER_TABLE(4, Kind.MANUAL, 0.875f, 1),
+    WOOD_VISE(1, Kind.MANUAL, 0.8125f, 1),
+    SMITH_VISE(1, Kind.MANUAL, 0.875f, 1);
 
     public static final Codec<StationType> CODEC = StringRepresentable.fromEnum(StationType::values);
 
-    public enum Kind { MANUAL, GRID, FORGE, STOVE, BREWER, TUB, CASTING }
+    public enum Kind { MANUAL, GRID, FORGE, STOVE, BREWER, TUB, CASTING, DRYER }
 
     public final int slots;
     public final Kind kind;
@@ -58,12 +63,12 @@ public enum StationType implements StringRepresentable {
     /** Needs a block entity ticker (heat, cooking, brewing, cooling). */
     public boolean ticks() {
         return kind == Kind.FORGE || kind == Kind.STOVE || kind == Kind.BREWER || kind == Kind.TUB
-                || kind == Kind.CASTING || this == SMITHING_ANVIL;
+                || kind == Kind.CASTING || kind == Kind.DRYER || this == SMITHING_ANVIL || this == SMITH_VISE;
     }
 
     /** Stations that may hold hot metal / molten material. */
     public boolean acceptsHot() {
-        return this == FORGE || this == SMITHING_ANVIL || this == QUENCH_TUB || this == CASTING_TABLE;
+        return this == FORGE || this == SMITHING_ANVIL || this == QUENCH_TUB || this == CASTING_TABLE || this == SMITH_VISE;
     }
 
     public boolean usesFuel() { return kind == Kind.FORGE || kind == Kind.STOVE || kind == Kind.BREWER; }
@@ -79,6 +84,8 @@ public enum StationType implements StringRepresentable {
             if (i < 3) return new float[]{(i - 1) * 0.27f, -0.12f};
             return new float[]{0.0f, 0.22f};
         }
+        if (this == DRYING_RACK) return new float[]{(i - 1.5f) * 0.22f, 0f};
+        if (isVise()) return new float[]{0f, 0f};
         if (this == CASTING_TABLE) {
             return new float[]{(i - 1) * 0.25f, 0f};
         }
@@ -105,7 +112,17 @@ public enum StationType implements StringRepresentable {
     }
 
     /** Items can be laid freely where the player aims (not grid / fixed flask racks). */
-    public boolean freeLayout() { return !isGrid() && this != ALCHEMY_TABLE; }
+    public boolean freeLayout() { return !isGrid() && this != ALCHEMY_TABLE && this != DRYING_RACK && !isVise(); }
+
+    public boolean isVise() { return this == WOOD_VISE || this == SMITH_VISE; }
+
+    /** Wooden stations are maintained with planks-based kits, all others the same way — kept for display. */
+    public boolean wooden() {
+        return switch (this) {
+            case FORGE, SMITHING_ANVIL, STONEMASON_TABLE, KITCHEN_STOVE, MILLSTONE, MORTAR, CASTING_TABLE, SMITH_VISE -> false;
+            default -> true;
+        };
+    }
 
     public static StationType byId(String id) {
         for (StationType t : values()) if (t.id().equals(id)) return t;

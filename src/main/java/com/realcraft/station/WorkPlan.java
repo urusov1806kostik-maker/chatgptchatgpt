@@ -13,7 +13,12 @@ import java.util.function.Consumer;
  * @param source short tag of where the plan comes from ("recipe", "grid", "stonecutting", "grinding")
  */
 public record WorkPlan(String key, ItemStack result, @Nullable Ingredient tool, WorkAction action, float work,
-                       int minHeat, String source, Consumer<StationBlockEntity> consume) {
+                       int minHeat, String source, Consumer<StationBlockEntity> consume, java.util.List<ItemStack> extras, boolean keepQuality) {
+
+    public WorkPlan(String key, ItemStack result, @Nullable Ingredient tool, WorkAction action, float work, int minHeat, String source,
+                    Consumer<StationBlockEntity> consume) {
+        this(key, result, tool, action, work, minHeat, source, consume, java.util.List.of(), false);
+    }
 
     public boolean toolMatches(ItemStack held) {
         if (tool == null) return held.isEmpty();

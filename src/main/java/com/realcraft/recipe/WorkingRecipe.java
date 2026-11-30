@@ -90,7 +90,8 @@ public record WorkingRecipe(StationType station, List<SizedIngredient> ingredien
             boolean used = false;
             for (SizedIngredient ing : ingredients) if (ing.ingredient().test(s)) { used = true; break; }
             if (!used) return 0;
-            if (heat <= 0 && Heat.isHot(s)) return 0;      // can't assemble glowing metal with bare hands
+            if (heat <= 0 && Heat.isHot(s)) return 0;
+            if (s.has(com.realcraft.registry.ModComponents.WET.get()) && station != StationType.DRYING_RACK) return 0;      // can't assemble glowing metal with bare hands
             if (heat > 0 && Heat.get(s) < heat && time <= 0) return 0;
         }
         int estimate = Integer.MAX_VALUE;

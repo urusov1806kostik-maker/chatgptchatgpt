@@ -23,6 +23,10 @@ public final class ModTags {
     public static final TagKey<Item> GROUND_WORKABLE = tag("ground_workable");
     /** Items the forge accepts for heating. */
     public static final TagKey<Item> HEATABLE = tag("heatable");
+    /** Parts that keep a workmanship quality (tool heads, blades, plates). */
+    public static final TagKey<Item> QUALITY_PARTS = tag("quality_parts");
+    public static final TagKey<Item> TOOL_HEADS = tag("tool_heads");
+    public static final TagKey<Item> ENGRAVERS = tag("tools/engravers");
 
     private static TagKey<Item> tag(String p) { return TagKey.create(Registries.ITEM, RealCraft.id(p)); }
 

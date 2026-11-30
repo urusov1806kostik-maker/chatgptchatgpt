@@ -116,6 +116,64 @@ public final class ModItems {
         for (String sh : CAST_SHAPES) add(ITEMS.registerItem(sh + "_mold", MoldItem::new, new Item.Properties().stacksTo(16)));
     }
 
+    // =========================================================== Advanced Crafting Expansion
+    public static final String[] ALLOYS = {"bronze", "brass", "steel", "hardened_steel", "reinforced_copper"};
+    static {
+        for (String a : ALLOYS) simple(a + "_ingot");
+        for (String m : new String[]{"bronze", "steel", "hardened_steel"}) for (String p : PARTS) simple(m + "_" + p);
+    }
+    public static final DeferredItem<Item> BRONZE_FITTINGS = simple("bronze_fittings");
+    public static final DeferredItem<Item> STEEL_FITTINGS = simple("steel_fittings");
+    public static final DeferredItem<Item> MAINTENANCE_KIT = simple("maintenance_kit");
+    public static final DeferredItem<RealToolItem> STEEL_HAMMER = tool("steel_hammer", ToolKind.HAMMER, 1.9f, 900);
+    public static final DeferredItem<RealToolItem> STEEL_SAW = tool("steel_saw", ToolKind.SAW, 1.9f, 800);
+    public static final DeferredItem<RealToolItem> STEEL_CHISEL = tool("steel_chisel", ToolKind.CHISEL, 1.9f, 800);
+    public static final DeferredItem<RealToolItem> STEEL_KNIFE = tool("steel_knife", ToolKind.KNIFE, 1.9f, 800);
+    public static final DeferredItem<RealToolItem> ENGRAVER = tool("engraver", ToolKind.ENGRAVER, 1.3f, 300);
+    public static final DeferredItem<com.realcraft.liquid.LadleItem> LADLE = add(ITEMS.registerItem("ladle", com.realcraft.liquid.LadleItem::new, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<com.realcraft.liquid.JugItem> CLAY_JUG = add(ITEMS.registerItem("clay_jug", p -> new com.realcraft.liquid.JugItem(ModBlocks.JUG.get(), p), new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> UNFIRED_JUG = simple("unfired_jug");
+    public static final DeferredItem<Item> UNFIRED_CRUCIBLE = simple("unfired_crucible");
+    public static final DeferredItem<BlockItem> CRUCIBLE = add(ITEMS.registerSimpleBlockItem(ModBlocks.CRUCIBLE));
+    public static final DeferredItem<BlockItem> SHARPENING_WHEEL = add(ITEMS.registerSimpleBlockItem(ModBlocks.SHARPENING_WHEEL));
+    public static final DeferredItem<BlockItem> PAINTED_PLANKS = add(ITEMS.registerSimpleBlockItem(ModBlocks.PAINTED_PLANKS));
+    public static final DeferredItem<DoubleHighBlockItem> PAINTED_DOOR = add(ITEMS.registerItem("painted_door", p -> new DoubleHighBlockItem(ModBlocks.PAINTED_DOOR.get(), p), new Item.Properties()));
+    public static final DeferredItem<PaintPotItem> PAINT_POT = add(ITEMS.registerItem("paint_pot", PaintPotItem::new, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> BLANK_BLUEPRINT = simple("blank_blueprint");
+    public static final DeferredItem<com.realcraft.blueprint.BlueprintItem> BLUEPRINT = add(ITEMS.registerItem("blueprint", com.realcraft.blueprint.BlueprintItem::new, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<com.realcraft.accessory.BeltItem> CRAFTSMANS_BELT = add(ITEMS.registerItem("craftsmans_belt", com.realcraft.accessory.BeltItem::new, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<com.realcraft.accessory.PouchItem> LEATHER_POUCH = add(ITEMS.registerItem("leather_pouch", com.realcraft.accessory.PouchItem::new, new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> TOOL_HANDLE = simple("tool_handle");
+    public static final DeferredItem<Item> LEATHER_STRIP = simple("leather_strip");
+    public static final DeferredItem<Item> GOLD_WIRE = simple("gold_wire");
+    public static final DeferredItem<Item> IRON_ROD = simple("iron_rod");
+    public static final DeferredItem<com.realcraft.kinetic.DriveBeltItem> DRIVE_BELT = add(ITEMS.registerItem("drive_belt", com.realcraft.kinetic.DriveBeltItem::new, new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<Item> SEASONED_TIMBER = simple("seasoned_timber");
+    public static final DeferredItem<Item> DRIED_HERBS = simple("dried_herbs");
+    public static final DeferredItem<Item> JERKY = add(ITEMS.registerSimpleItem("jerky", new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.8f).build())));
+    public static final DeferredItem<Item> DRIED_APPLE = add(ITEMS.registerSimpleItem("dried_apple", new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.6f).fast().build())));
+    public static final Map<com.realcraft.jewelry.JewelryItem.Kind, DeferredItem<com.realcraft.jewelry.JewelryItem>> JEWELRY = new java.util.EnumMap<>(com.realcraft.jewelry.JewelryItem.Kind.class);
+    static {
+        for (var k : com.realcraft.jewelry.JewelryItem.Kind.values())
+            JEWELRY.put(k, add(ITEMS.registerItem(k.name().toLowerCase(), p -> new com.realcraft.jewelry.JewelryItem(p, k), new Item.Properties().stacksTo(1))));
+    }
+    public static final DeferredItem<com.realcraft.tools.CustomToolItems.Pickaxe> CUSTOM_PICKAXE = add(ITEMS.registerItem("custom_pickaxe", com.realcraft.tools.CustomToolItems.Pickaxe::new, new Item.Properties().durability(250)));
+    public static final DeferredItem<com.realcraft.tools.CustomToolItems.Axe> CUSTOM_AXE = add(ITEMS.registerItem("custom_axe", com.realcraft.tools.CustomToolItems.Axe::new, new Item.Properties().durability(250)));
+    public static final DeferredItem<com.realcraft.tools.CustomToolItems.Shovel> CUSTOM_SHOVEL = add(ITEMS.registerItem("custom_shovel", com.realcraft.tools.CustomToolItems.Shovel::new, new Item.Properties().durability(250)));
+    public static final DeferredItem<com.realcraft.tools.CustomToolItems.Hoe> CUSTOM_HOE = add(ITEMS.registerItem("custom_hoe", com.realcraft.tools.CustomToolItems.Hoe::new, new Item.Properties().durability(250)));
+    public static final DeferredItem<com.realcraft.tools.CustomToolItems.Sword> CUSTOM_SWORD = add(ITEMS.registerItem("custom_sword", com.realcraft.tools.CustomToolItems.Sword::new, new Item.Properties().durability(250)));
+    static {
+        for (var t : com.realcraft.storage.StorageType.values()) add(ITEMS.registerSimpleBlockItem(ModBlocks.STORAGE.get(t)));
+        for (var b : java.util.List.of(ModBlocks.SHAFT, ModBlocks.PULLEY, ModBlocks.HAND_CRANK, ModBlocks.WATER_WHEEL, ModBlocks.WINDMILL, ModBlocks.CONVEYOR))
+            add(ITEMS.registerSimpleBlockItem(b));
+        for (var b : java.util.List.of(ModBlocks.WOODEN_GEAR, ModBlocks.IRON_GEAR, ModBlocks.BRASS_GEAR)) add(ITEMS.registerSimpleBlockItem(b));
+        for (var t : com.realcraft.kinetic.MachineType.values()) add(ITEMS.registerSimpleBlockItem(ModBlocks.MACHINES.get(t)));
+    }
+
+    public static Item byName(String name) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.get(RealCraft.id(name));
+    }
+
     private static DeferredItem<RealToolItem> tool(String name, ToolKind kind, float eff, int durability) {
         return add(ITEMS.registerItem(name, p -> new RealToolItem(p, kind, eff), new Item.Properties().durability(durability)));
     }

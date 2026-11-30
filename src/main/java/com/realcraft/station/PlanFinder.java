@@ -61,7 +61,10 @@ public final class PlanFinder {
             }
         }
 
-        // 4) mortar: any brewing ingredient can be ground for alchemy
+        // 4) expansion: disassembly, repair, painting, custom tools, blueprint copies, engraving
+        ExtraPlans.add(be, level, stacks, out);
+
+        // 5) mortar: any brewing ingredient can be ground for alchemy
         if (type == StationType.MORTAR && out.isEmpty() && stacks.size() == 1) {
             ItemStack in = stacks.get(0);
             if (!in.has(ModComponents.GROUND.get()) && level.potionBrewing().isIngredient(in)) {
@@ -91,6 +94,7 @@ public final class PlanFinder {
         Optional<RecipeHolder<CraftingRecipe>> opt = rm.getRecipeFor(RecipeType.CRAFTING, input, level);
         if (opt.isEmpty()) return;
         CraftingRecipe recipe = opt.get().value();
+        if (recipe instanceof RepairItemRecipe && RCConfig.PHYSICAL_REPAIR.get()) return;
         boolean mechanism = be.type == StationType.MECHANISM_TABLE;
         if (mechanism && recipe.category() != CraftingBookCategory.REDSTONE) return;
         ItemStack result = recipe.assemble(input, level.registryAccess());

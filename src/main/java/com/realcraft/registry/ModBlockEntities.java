@@ -29,5 +29,43 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.casting.FaucetBlockEntity>> FAUCET = REGISTER.register("faucet",
             () -> BlockEntityType.Builder.of(com.realcraft.casting.FaucetBlockEntity::new, ModBlocks.FAUCET.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.liquid.CrucibleBlockEntity>> CRUCIBLE = REGISTER.register("crucible",
+            () -> BlockEntityType.Builder.of(com.realcraft.liquid.CrucibleBlockEntity::new, ModBlocks.CRUCIBLE.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.liquid.JugBlockEntity>> JUG = REGISTER.register("jug",
+            () -> BlockEntityType.Builder.of(com.realcraft.liquid.JugBlockEntity::new, ModBlocks.JUG.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.sharpen.SharpeningWheel.BE>> SHARPENING_WHEEL = REGISTER.register("sharpening_wheel",
+            () -> BlockEntityType.Builder.of(com.realcraft.sharpen.SharpeningWheel.BE::new, ModBlocks.SHARPENING_WHEEL.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.construction.ConstructionBlockEntity>> CONSTRUCTION = REGISTER.register("construction",
+            () -> BlockEntityType.Builder.of(com.realcraft.construction.ConstructionBlockEntity::new, ModBlocks.CONSTRUCTION.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.storage.StorageBlockEntity>> STORAGE = REGISTER.register("storage",
+            () -> BlockEntityType.Builder.of(com.realcraft.storage.StorageBlockEntity::new, ModBlocks.STORAGE.values().stream().map(d -> (Block) d.get()).toArray(Block[]::new)).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.kinetic.MachineBlockEntity>> MACHINE = REGISTER.register("machine",
+            () -> BlockEntityType.Builder.of(com.realcraft.kinetic.MachineBlockEntity::new, ModBlocks.MACHINES.values().stream().map(d -> (Block) d.get()).toArray(Block[]::new)).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.kinetic.ConveyorBlockEntity>> CONVEYOR = REGISTER.register("conveyor",
+            () -> BlockEntityType.Builder.of(com.realcraft.kinetic.ConveyorBlockEntity::new, ModBlocks.CONVEYOR.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.kinetic.KineticBlockEntity>> KINETIC = REGISTER.register("kinetic",
+            () -> BlockEntityType.Builder.of((p, s) -> new com.realcraft.kinetic.KineticBlockEntity(ModBlockEntities.KINETIC.get(), p, s),
+                    ModBlocks.SHAFT.get(), ModBlocks.WOODEN_GEAR.get(), ModBlocks.IRON_GEAR.get(), ModBlocks.BRASS_GEAR.get(), ModBlocks.PULLEY.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.kinetic.SourceBlockEntity>> CRANK = REGISTER.register("crank",
+            () -> BlockEntityType.Builder.of((p, s) -> new com.realcraft.kinetic.SourceBlockEntity(ModBlockEntities.CRANK.get(), p, s, com.realcraft.kinetic.SourceBlockEntity.Kind.CRANK),
+                    ModBlocks.HAND_CRANK.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.kinetic.SourceBlockEntity>> WATER_WHEEL = REGISTER.register("water_wheel",
+            () -> BlockEntityType.Builder.of((p, s) -> new com.realcraft.kinetic.SourceBlockEntity(ModBlockEntities.WATER_WHEEL.get(), p, s, com.realcraft.kinetic.SourceBlockEntity.Kind.WATER),
+                    ModBlocks.WATER_WHEEL.get()).build(null));
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.kinetic.SourceBlockEntity>> WINDMILL = REGISTER.register("windmill",
+            () -> BlockEntityType.Builder.of((p, s) -> new com.realcraft.kinetic.SourceBlockEntity(ModBlockEntities.WINDMILL.get(), p, s, com.realcraft.kinetic.SourceBlockEntity.Kind.WIND),
+                    ModBlocks.WINDMILL.get()).build(null));
+
     private ModBlockEntities() {}
 }

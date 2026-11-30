@@ -37,6 +37,43 @@ public final class ModBlocks {
     public static final DeferredBlock<com.realcraft.casting.FaucetBlock> FAUCET = BLOCKS.registerBlock("faucet", com.realcraft.casting.FaucetBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2f).sound(SoundType.STONE).noOcclusion());
 
+    // ---- Advanced Crafting Expansion
+    public static final DeferredBlock<com.realcraft.liquid.LiquidBlocks.Crucible> CRUCIBLE = BLOCKS.registerBlock("crucible", com.realcraft.liquid.LiquidBlocks.Crucible::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5f).sound(SoundType.DECORATED_POT).noOcclusion());
+    public static final DeferredBlock<com.realcraft.liquid.LiquidBlocks.Jug> JUG = BLOCKS.registerBlock("clay_jug", com.realcraft.liquid.LiquidBlocks.Jug::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.6f).sound(SoundType.DECORATED_POT).noOcclusion().noLootTable());
+    public static final DeferredBlock<com.realcraft.sharpen.SharpeningWheel> SHARPENING_WHEEL = BLOCKS.registerBlock("sharpening_wheel", com.realcraft.sharpen.SharpeningWheel::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.5f).sound(SoundType.STONE).noOcclusion());
+    public static final DeferredBlock<com.realcraft.paint.PaintBlocks.Planks> PAINTED_PLANKS = BLOCKS.registerBlock("painted_planks", com.realcraft.paint.PaintBlocks.Planks::new,
+            BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.OAK_PLANKS));
+    public static final DeferredBlock<com.realcraft.paint.PaintBlocks.Door> PAINTED_DOOR = BLOCKS.registerBlock("painted_door", com.realcraft.paint.PaintBlocks.Door::new,
+            BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.OAK_DOOR));
+    public static final DeferredBlock<com.realcraft.construction.ConstructionBlock> CONSTRUCTION = BLOCKS.registerBlock("construction", com.realcraft.construction.ConstructionBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.5f).sound(SoundType.SCAFFOLDING).noOcclusion().noLootTable());
+    public static final Map<com.realcraft.storage.StorageType, DeferredBlock<com.realcraft.storage.StorageBlock>> STORAGE = new java.util.EnumMap<>(com.realcraft.storage.StorageType.class);
+    static {
+        for (com.realcraft.storage.StorageType t : com.realcraft.storage.StorageType.values()) {
+            boolean metal = t == com.realcraft.storage.StorageType.INGOT_RACK || t == com.realcraft.storage.StorageType.SWORD_STAND;
+            STORAGE.put(t, BLOCKS.registerBlock(t.id(), p -> new com.realcraft.storage.StorageBlock(t, p), BlockBehaviour.Properties.of()
+                    .mapColor(metal ? MapColor.METAL : MapColor.WOOD).strength(1.5f).sound(metal ? SoundType.METAL : SoundType.WOOD).noOcclusion()));
+        }
+    }
+    private static BlockBehaviour.Properties kin(MapColor c, SoundType s) { return BlockBehaviour.Properties.of().mapColor(c).strength(2f).sound(s).noOcclusion(); }
+    public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.Shaft> SHAFT = BLOCKS.registerBlock("shaft", com.realcraft.kinetic.KineticBlocks.Shaft::new, kin(MapColor.WOOD, SoundType.WOOD));
+    public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.Gear> WOODEN_GEAR = BLOCKS.registerBlock("wooden_gear", com.realcraft.kinetic.KineticBlocks.Gear::new, kin(MapColor.WOOD, SoundType.WOOD));
+    public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.Gear> IRON_GEAR = BLOCKS.registerBlock("iron_gear", com.realcraft.kinetic.KineticBlocks.Gear::new, kin(MapColor.METAL, SoundType.METAL));
+    public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.Gear> BRASS_GEAR = BLOCKS.registerBlock("brass_gear", com.realcraft.kinetic.KineticBlocks.Gear::new, kin(MapColor.GOLD, SoundType.METAL));
+    public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.Pulley> PULLEY = BLOCKS.registerBlock("pulley", com.realcraft.kinetic.KineticBlocks.Pulley::new, kin(MapColor.WOOD, SoundType.WOOD));
+    public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.Crank> HAND_CRANK = BLOCKS.registerBlock("hand_crank", com.realcraft.kinetic.KineticBlocks.Crank::new, kin(MapColor.WOOD, SoundType.WOOD));
+    public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.WaterWheel> WATER_WHEEL = BLOCKS.registerBlock("water_wheel", com.realcraft.kinetic.KineticBlocks.WaterWheel::new, kin(MapColor.WOOD, SoundType.WOOD));
+    public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.Windmill> WINDMILL = BLOCKS.registerBlock("windmill", com.realcraft.kinetic.KineticBlocks.Windmill::new, kin(MapColor.WOOD, SoundType.WOOD));
+    public static final DeferredBlock<com.realcraft.kinetic.ConveyorBlock> CONVEYOR = BLOCKS.registerBlock("conveyor", com.realcraft.kinetic.ConveyorBlock::new, kin(MapColor.COLOR_BLACK, SoundType.WOOD));
+    public static final Map<com.realcraft.kinetic.MachineType, DeferredBlock<com.realcraft.kinetic.MachineBlock>> MACHINES = new java.util.EnumMap<>(com.realcraft.kinetic.MachineType.class);
+    static {
+        for (com.realcraft.kinetic.MachineType t : com.realcraft.kinetic.MachineType.values())
+            MACHINES.put(t, BLOCKS.registerBlock(t.id(), p -> new com.realcraft.kinetic.MachineBlock(t, p), kin(MapColor.METAL, SoundType.METAL).strength(3f)));
+    }
+
     private static BlockBehaviour.Properties props(StationType t) {
         BlockBehaviour.Properties p = BlockBehaviour.Properties.of().noOcclusion().pushReaction(PushReaction.BLOCK);
         switch (t) {

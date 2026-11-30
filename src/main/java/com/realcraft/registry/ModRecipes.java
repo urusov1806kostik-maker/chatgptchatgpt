@@ -26,5 +26,18 @@ public final class ModRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.realcraft.casting.CastingRecipe>> CASTING_SERIALIZER =
             SERIALIZERS.register("casting", com.realcraft.casting.CastingRecipe.Serializer::new);
 
+    public static final DeferredHolder<RecipeType<?>, RecipeType<com.realcraft.repair.DisassemblyRecipe>> DISASSEMBLY =
+            TYPES.register("disassembly", () -> RecipeType.simple(RealCraft.id("disassembly")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.realcraft.repair.DisassemblyRecipe>> DISASSEMBLY_SERIALIZER =
+            SERIALIZERS.register("disassembly", com.realcraft.repair.DisassemblyRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<com.realcraft.repair.RepairRecipe>> REPAIR =
+            TYPES.register("repair", () -> RecipeType.simple(RealCraft.id("repair")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.realcraft.repair.RepairRecipe>> REPAIR_SERIALIZER =
+            SERIALIZERS.register("repair", com.realcraft.repair.RepairRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<com.realcraft.casting.AlloyRecipe>> ALLOY =
+            TYPES.register("alloy", () -> RecipeType.simple(RealCraft.id("alloy")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.realcraft.casting.AlloyRecipe>> ALLOY_SERIALIZER =
+            SERIALIZERS.register("alloy", com.realcraft.casting.AlloyRecipe.Serializer::new);
+
     private ModRecipes() {}
 }
