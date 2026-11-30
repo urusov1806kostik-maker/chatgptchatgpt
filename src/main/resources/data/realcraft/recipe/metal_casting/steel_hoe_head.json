@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:hoe_head_mold"
+  },
+  "metal": "steel",
+  "amount": 200,
+  "result": {
+    "id": "realcraft:steel_hoe_head",
+    "count": 1
+  },
+  "time": 40,
+  "hot": true
+}

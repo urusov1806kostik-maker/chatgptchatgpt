@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  S",
+    " IS",
+    "II "
+  ],
+  "key": {
+    "I": {
+      "item": "realcraft:steel_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "realcraft:steel_saw",
+    "count": 1
+  }
+}

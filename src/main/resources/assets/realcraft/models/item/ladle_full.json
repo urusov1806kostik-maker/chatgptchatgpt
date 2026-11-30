@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "realcraft:item/ladle",
+    "layer1": "realcraft:item/ladle_liquid"
+  }
+}

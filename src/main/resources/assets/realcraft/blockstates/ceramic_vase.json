@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "attached=false": {
       "model": "realcraft:block/ceramic_vase"
+    },
+    "attached=true": {
+      "model": "realcraft:block/ceramic_vase_painted"
     }
   }
 }

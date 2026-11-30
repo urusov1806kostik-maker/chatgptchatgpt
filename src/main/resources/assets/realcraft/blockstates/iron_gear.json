@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "realcraft:block/iron_gear"
+    },
+    "axis=y": {
+      "model": "realcraft:block/iron_gear"
+    },
+    "axis=z": {
+      "model": "realcraft:block/iron_gear"
+    }
+  }
+}

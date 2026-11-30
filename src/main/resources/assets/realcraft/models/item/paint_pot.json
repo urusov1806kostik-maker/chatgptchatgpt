@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "realcraft:item/paint_pot",
+    "layer1": "realcraft:item/paint_pot_paint"
+  }
+}

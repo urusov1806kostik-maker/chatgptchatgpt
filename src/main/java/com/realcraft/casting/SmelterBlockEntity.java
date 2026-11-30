@@ -152,6 +152,12 @@ public class SmelterBlockEntity extends BlockEntity {
                     sl.sendParticles(ModParticles.EMBER.get(), pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 6, 0.2, 0.05, 0.2, 0.02);
             }
         }
+        if (level.getGameTime() % 10 == 0 && Alloying.step(level, be.tank, be.temperature) != null) {
+            be.dirty = true;
+            level.playSound(null, pos, SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, 0.5f, 1.2f);
+            if (level instanceof ServerLevel sl)
+                sl.sendParticles(net.minecraft.core.particles.ParticleTypes.LAVA, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 3, 0.2, 0.05, 0.2, 0);
+        }
         if (lit && level.getGameTime() % 40 == 0) level.playSound(null, pos, ModSounds.get("forge_roar"), SoundSource.BLOCKS, 0.3f, 0.8f);
         if (state.getValue(BlockStateProperties.LIT) != be.fuel > 0) level.setBlock(pos, state.setValue(BlockStateProperties.LIT, be.fuel > 0), Block.UPDATE_ALL);
         if (be.dirty && level.getGameTime() % 5 == 0) { be.dirty = false; be.sync(); }

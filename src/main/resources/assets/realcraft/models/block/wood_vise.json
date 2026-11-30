@@ -1,0 +1,148 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "p": "minecraft:block/oak_planks",
+    "l": "minecraft:block/oak_log"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        11,
+        15
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            5,
+            15,
+            16.0
+          ],
+          "texture": "#p"
+        },
+        "south": {
+          "uv": [
+            1,
+            5,
+            15,
+            16.0
+          ],
+          "texture": "#p"
+        },
+        "east": {
+          "uv": [
+            1,
+            5,
+            15,
+            16.0
+          ],
+          "texture": "#p"
+        },
+        "west": {
+          "uv": [
+            1,
+            5,
+            15,
+            16.0
+          ],
+          "texture": "#p"
+        },
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#p"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#p",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        11,
+        0
+      ],
+      "to": [
+        16,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            5
+          ],
+          "texture": "#l"
+        },
+        "south": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            5
+          ],
+          "texture": "#l"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            5
+          ],
+          "texture": "#l"
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4,
+            16.0,
+            5
+          ],
+          "texture": "#l"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#l"
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            16.0
+          ],
+          "texture": "#l"
+        }
+      }
+    }
+  ]
+}

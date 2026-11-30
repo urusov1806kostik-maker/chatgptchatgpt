@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "realcraft:block/shelf"
+    },
+    "facing=east": {
+      "model": "realcraft:block/shelf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "realcraft:block/shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "realcraft:block/shelf",
+      "y": 270
+    }
+  }
+}

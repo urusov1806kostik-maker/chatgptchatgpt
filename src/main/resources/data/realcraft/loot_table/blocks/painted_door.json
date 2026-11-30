@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "realcraft:painted_door",
+          "conditions": [
+            {
+              "condition": "minecraft:block_state_property",
+              "block": "realcraft:painted_door",
+              "properties": {
+                "half": "lower"
+              }
+            }
+          ],
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "realcraft:painted_door",
+              "properties": [
+                "color",
+                "coverage"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

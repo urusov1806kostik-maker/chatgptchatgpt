@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "smith_vise",
+  "ingredients": [
+    {
+      "item": "realcraft:brass_ingot",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/saws"
+  },
+  "action": "saw",
+  "work": 8.0,
+  "result": {
+    "id": "realcraft:brass_gear",
+    "count": 1
+  }
+}

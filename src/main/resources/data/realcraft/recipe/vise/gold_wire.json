@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "smith_vise",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:gold_wire",
+    "count": 4
+  }
+}

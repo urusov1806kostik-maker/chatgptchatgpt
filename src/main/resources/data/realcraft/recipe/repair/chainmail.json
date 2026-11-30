@@ -1,0 +1,30 @@
+{
+  "type": "realcraft:repair",
+  "station": "smithing_anvil",
+  "target": [
+    {
+      "item": "minecraft:chainmail_helmet"
+    },
+    {
+      "item": "minecraft:chainmail_chestplate"
+    },
+    {
+      "item": "minecraft:chainmail_leggings"
+    },
+    {
+      "item": "minecraft:chainmail_boots"
+    }
+  ],
+  "materials": [
+    {
+      "item": "minecraft:chain",
+      "count": 1
+    }
+  ],
+  "action": "assemble",
+  "work": 5,
+  "repair": 0.4,
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  }
+}

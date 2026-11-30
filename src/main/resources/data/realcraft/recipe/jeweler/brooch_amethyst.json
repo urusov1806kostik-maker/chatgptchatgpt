@@ -1,0 +1,26 @@
+{
+  "type": "realcraft:working",
+  "station": "jeweler_table",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_nugget",
+      "count": 3
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 5.0,
+  "result": {
+    "id": "realcraft:brooch",
+    "count": 1,
+    "components": {
+      "realcraft:variant": "amethyst"
+    }
+  }
+}

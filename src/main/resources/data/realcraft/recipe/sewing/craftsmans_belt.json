@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "sewing_table",
+  "ingredients": [
+    {
+      "item": "realcraft:leather_strip",
+      "count": 3
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/needles"
+  },
+  "action": "sew",
+  "work": 8.0,
+  "result": {
+    "id": "realcraft:craftsmans_belt",
+    "count": 1
+  }
+}

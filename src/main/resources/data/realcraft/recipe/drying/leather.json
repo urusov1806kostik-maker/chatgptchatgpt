@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "drying_rack",
+  "ingredients": [
+    {
+      "item": "minecraft:rotten_flesh",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 600,
+  "result": {
+    "id": "minecraft:leather",
+    "count": 1
+  }
+}

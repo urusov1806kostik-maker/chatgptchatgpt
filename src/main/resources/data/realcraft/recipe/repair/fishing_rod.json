@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:repair",
+  "station": "carpenter_table",
+  "target": {
+    "item": "minecraft:fishing_rod"
+  },
+  "materials": [
+    {
+      "item": "minecraft:string",
+      "count": 1
+    }
+  ],
+  "action": "bind",
+  "work": 2,
+  "repair": 0.6
+}

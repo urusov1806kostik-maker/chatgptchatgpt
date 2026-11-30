@@ -1,0 +1,236 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "minecraft:block/spruce_planks",
+    "p": "minecraft:block/oak_planks",
+    "i": "minecraft:block/iron_block",
+    "w": "minecraft:block/hay_block_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        4,
+        9
+      ],
+      "to": [
+        16,
+        5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            11,
+            16.0,
+            12
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            0.0,
+            11,
+            16.0,
+            12
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0.0,
+            11,
+            7,
+            12
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            9,
+            11,
+            16.0,
+            12
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            0.0,
+            9,
+            16.0,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            7
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        0,
+        14
+      ],
+      "to": [
+        2,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            14,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            1,
+            12,
+            2,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0.0,
+            12,
+            2,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            14,
+            12,
+            16.0,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            1,
+            14,
+            2,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            1,
+            0.0,
+            2,
+            2
+          ],
+          "texture": "#p",
+          "cullface": "down",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        0,
+        14
+      ],
+      "to": [
+        15,
+        4,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1,
+            12,
+            2,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            14,
+            12,
+            15,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [
+            0.0,
+            12,
+            2,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [
+            14,
+            12,
+            16.0,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [
+            14,
+            14,
+            15,
+            16.0
+          ],
+          "texture": "#p",
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [
+            14,
+            0.0,
+            15,
+            2
+          ],
+          "texture": "#p",
+          "cullface": "down",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

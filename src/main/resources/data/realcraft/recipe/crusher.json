@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I I",
+    "GCG",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "realcraft:iron_gear"
+    },
+    "C": {
+      "tag": "c:cobblestones"
+    }
+  },
+  "result": {
+    "id": "realcraft:crusher",
+    "count": 1
+  }
+}

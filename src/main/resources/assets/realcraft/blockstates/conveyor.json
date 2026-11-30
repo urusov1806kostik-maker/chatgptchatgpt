@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "realcraft:block/conveyor"
+    },
+    "facing=north,powered=true": {
+      "model": "realcraft:block/conveyor"
+    },
+    "facing=east,powered=false": {
+      "model": "realcraft:block/conveyor",
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "realcraft:block/conveyor",
+      "y": 90
+    },
+    "facing=south,powered=false": {
+      "model": "realcraft:block/conveyor",
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "realcraft:block/conveyor",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "realcraft:block/conveyor",
+      "y": 270
+    },
+    "facing=west,powered=true": {
+      "model": "realcraft:block/conveyor",
+      "y": 270
+    }
+  }
+}

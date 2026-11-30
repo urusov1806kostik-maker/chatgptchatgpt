@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "realcraft:block/water_wheel"
+    },
+    "axis=y": {
+      "model": "realcraft:block/water_wheel"
+    },
+    "axis=z": {
+      "model": "realcraft:block/water_wheel"
+    }
+  }
+}

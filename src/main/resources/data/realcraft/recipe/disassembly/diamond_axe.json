@@ -1,0 +1,22 @@
+{
+  "type": "realcraft:disassembly",
+  "station": "carpenter_table",
+  "input": {
+    "item": "minecraft:diamond_axe"
+  },
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "split",
+  "work": 6,
+  "results": [
+    {
+      "id": "realcraft:cut_diamond",
+      "count": 2
+    },
+    {
+      "id": "minecraft:stick",
+      "count": 1
+    }
+  ]
+}

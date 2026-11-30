@@ -1,0 +1,17 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "realcraft:unfired_crucible",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 100,
+  "heat": 700,
+  "result": {
+    "id": "realcraft:crucible",
+    "count": 1
+  }
+}

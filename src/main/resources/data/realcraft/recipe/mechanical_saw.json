@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "IGI",
+    "PPP"
+  ],
+  "key": {
+    "S": {
+      "item": "realcraft:iron_saw"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "realcraft:iron_gear"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "realcraft:mechanical_saw",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "realcraft:item/bracelet",
+    "layer1": "realcraft:item/bracelet_gem"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:disassembly",
+  "station": "sewing_table",
+  "input": {
+    "item": "minecraft:leather_chestplate"
+  },
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "cut",
+  "work": 5,
+  "results": [
+    {
+      "id": "realcraft:leather_panel",
+      "count": 7
+    }
+  ]
+}

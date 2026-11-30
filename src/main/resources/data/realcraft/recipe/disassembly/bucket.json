@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:disassembly",
+  "station": "smithing_anvil",
+  "input": {
+    "item": "minecraft:bucket"
+  },
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "hammer",
+  "work": 4,
+  "results": [
+    {
+      "id": "minecraft:iron_ingot",
+      "count": 2
+    }
+  ]
+}

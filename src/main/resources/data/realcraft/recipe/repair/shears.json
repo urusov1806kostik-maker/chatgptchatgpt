@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:repair",
+  "station": "smithing_anvil",
+  "target": {
+    "item": "minecraft:shears"
+  },
+  "materials": [
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 3
+    }
+  ],
+  "action": "hammer",
+  "work": 4,
+  "repair": 0.4,
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  }
+}

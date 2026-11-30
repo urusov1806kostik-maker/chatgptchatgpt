@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "realcraft:painted_planks",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "realcraft:painted_planks",
+              "properties": [
+                "color",
+                "coverage"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

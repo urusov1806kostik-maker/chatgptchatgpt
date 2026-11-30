@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "sewing_table",
+  "ingredients": [
+    {
+      "item": "minecraft:leather",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "cut",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:leather_strip",
+    "count": 3
+  }
+}

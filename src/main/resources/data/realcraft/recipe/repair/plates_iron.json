@@ -1,0 +1,30 @@
+{
+  "type": "realcraft:repair",
+  "station": "smithing_anvil",
+  "target": [
+    {
+      "item": "minecraft:iron_helmet"
+    },
+    {
+      "item": "minecraft:iron_chestplate"
+    },
+    {
+      "item": "minecraft:iron_leggings"
+    },
+    {
+      "item": "minecraft:iron_boots"
+    }
+  ],
+  "materials": [
+    {
+      "item": "realcraft:iron_plate",
+      "count": 1
+    }
+  ],
+  "action": "hammer",
+  "work": 6,
+  "repair": 0.4,
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  }
+}

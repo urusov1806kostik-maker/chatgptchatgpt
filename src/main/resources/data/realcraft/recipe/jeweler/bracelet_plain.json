@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "jeweler_table",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "hammer",
+  "work": 5.0,
+  "result": {
+    "id": "realcraft:bracelet",
+    "count": 1
+  }
+}

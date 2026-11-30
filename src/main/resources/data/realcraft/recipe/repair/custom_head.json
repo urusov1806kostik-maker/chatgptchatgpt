@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:repair",
+  "station": "smithing_anvil",
+  "target": {
+    "tag": "realcraft:custom_tools"
+  },
+  "materials": [
+    {
+      "item": "minecraft:iron_ingot",
+      "count": 1
+    }
+  ],
+  "action": "hammer",
+  "work": 6,
+  "repair": 0.35,
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "realcraft:block/clothes_hook"
+    },
+    "facing=east": {
+      "model": "realcraft:block/clothes_hook",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "realcraft:block/clothes_hook",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "realcraft:block/clothes_hook",
+      "y": 270
+    }
+  }
+}

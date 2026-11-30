@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "realcraft:block/sword_stand"
+    },
+    "facing=east": {
+      "model": "realcraft:block/sword_stand",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "realcraft:block/sword_stand",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "realcraft:block/sword_stand",
+      "y": 270
+    }
+  }
+}

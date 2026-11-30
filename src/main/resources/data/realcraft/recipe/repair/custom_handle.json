@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:repair",
+  "station": "carpenter_table",
+  "target": {
+    "tag": "realcraft:custom_tools"
+  },
+  "materials": [
+    {
+      "item": "realcraft:tool_handle",
+      "count": 1
+    }
+  ],
+  "action": "join",
+  "work": 4,
+  "repair": 0.3,
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "replace_handle": true
+}

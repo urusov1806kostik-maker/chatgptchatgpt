@@ -9,7 +9,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -68,6 +67,6 @@ public class Accessories {
     public static void changed(ServerPlayer p) {
         p.setData(ModAttachments.ACCESSORIES.get(), get(p));
         com.realcraft.jewelry.JewelryEffects.apply(p);
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new SyncAccessoriesPayload(p.getId(), new ArrayList<>(get(p).items)));
+        com.realcraft.network.SyncAccessoriesPayload.broadcast(p, new SyncAccessoriesPayload(p.getId(), new ArrayList<>(get(p).items)));
     }
 }

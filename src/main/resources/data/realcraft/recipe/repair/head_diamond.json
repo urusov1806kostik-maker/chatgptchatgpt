@@ -1,0 +1,33 @@
+{
+  "type": "realcraft:repair",
+  "station": "smithing_anvil",
+  "target": [
+    {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    {
+      "item": "minecraft:diamond_axe"
+    },
+    {
+      "item": "minecraft:diamond_shovel"
+    },
+    {
+      "item": "minecraft:diamond_hoe"
+    },
+    {
+      "item": "minecraft:diamond_sword"
+    }
+  ],
+  "materials": [
+    {
+      "item": "realcraft:cut_diamond",
+      "count": 1
+    }
+  ],
+  "action": "hammer",
+  "work": 6,
+  "repair": 0.5,
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  }
+}

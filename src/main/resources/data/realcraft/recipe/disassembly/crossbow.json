@@ -1,0 +1,26 @@
+{
+  "type": "realcraft:disassembly",
+  "station": "carpenter_table",
+  "input": {
+    "item": "minecraft:crossbow"
+  },
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "split",
+  "work": 5,
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "id": "minecraft:tripwire_hook",
+      "count": 1
+    },
+    {
+      "id": "minecraft:string",
+      "count": 1
+    }
+  ]
+}

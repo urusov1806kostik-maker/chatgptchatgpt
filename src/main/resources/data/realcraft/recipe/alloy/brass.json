@@ -1,0 +1,17 @@
+{
+  "type": "realcraft:alloy",
+  "inputs": [
+    {
+      "metal": "copper",
+      "amount": 30
+    },
+    {
+      "metal": "gold",
+      "amount": 10
+    }
+  ],
+  "result": {
+    "metal": "brass",
+    "amount": 40
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "realcraft:reinforced_copper_ingot"
+  },
+  "metal": "copper",
+  "amount": 100,
+  "time": 60
+}

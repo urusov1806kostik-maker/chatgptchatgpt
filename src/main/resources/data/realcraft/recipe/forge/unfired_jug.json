@@ -1,0 +1,17 @@
+{
+  "type": "realcraft:working",
+  "station": "forge",
+  "ingredients": [
+    {
+      "item": "realcraft:unfired_jug",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 80,
+  "heat": 600,
+  "result": {
+    "id": "realcraft:clay_jug",
+    "count": 1
+  }
+}

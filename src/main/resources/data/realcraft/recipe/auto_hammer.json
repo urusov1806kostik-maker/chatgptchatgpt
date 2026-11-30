@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "IHI",
+    "I I"
+  ],
+  "key": {
+    "G": {
+      "item": "realcraft:brass_gear"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "H": {
+      "item": "realcraft:iron_hammer"
+    }
+  },
+  "result": {
+    "id": "realcraft:auto_hammer",
+    "count": 1
+  }
+}

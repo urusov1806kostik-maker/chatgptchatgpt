@@ -33,8 +33,11 @@ public final class PaintBlocks {
     }
 
     /** Wood base colour blended toward the dye by coverage. */
-    public static int tint(DyeColor c, int coverage) {
-        int base = 0xC9A26B, dye = c.getTextureDiffuseColor() & 0xFFFFFF;
+    public static int tint(DyeColor c, int coverage) { return tint(0xC9A26B, c, coverage); }
+
+    /** Base colour blended toward the dye by coverage (1..3 coats). */
+    public static int tint(int base, DyeColor c, int coverage) {
+        int dye = c.getTextureDiffuseColor() & 0xFFFFFF;
         float t = coverage / 3f * 0.85f + 0.15f;
         int r = (int) (((base >> 16) & 255) * (1 - t) + ((dye >> 16) & 255) * t);
         int g = (int) (((base >> 8) & 255) * (1 - t) + ((dye >> 8) & 255) * t);

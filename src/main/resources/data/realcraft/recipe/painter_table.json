@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BBB",
+    "PPP",
+    "P P"
+  ],
+  "key": {
+    "B": {
+      "item": "realcraft:paint_brush"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "id": "realcraft:painter_table",
+    "count": 1
+  }
+}

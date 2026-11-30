@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "smith_vise",
+  "ingredients": [
+    {
+      "item": "realcraft:iron_plate",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/saws"
+  },
+  "action": "saw",
+  "work": 8.0,
+  "result": {
+    "id": "realcraft:iron_gear",
+    "count": 1
+  }
+}

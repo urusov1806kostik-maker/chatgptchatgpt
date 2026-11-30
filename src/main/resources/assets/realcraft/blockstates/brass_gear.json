@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "realcraft:block/brass_gear"
+    },
+    "axis=y": {
+      "model": "realcraft:block/brass_gear"
+    },
+    "axis=z": {
+      "model": "realcraft:block/brass_gear"
+    }
+  }
+}

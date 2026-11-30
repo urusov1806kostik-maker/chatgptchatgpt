@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "realcraft:block/pulley"
+    },
+    "axis=y": {
+      "model": "realcraft:block/pulley"
+    },
+    "axis=z": {
+      "model": "realcraft:block/pulley"
+    }
+  }
+}

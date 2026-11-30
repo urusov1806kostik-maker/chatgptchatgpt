@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:ingot_mold"
+  },
+  "metal": "steel",
+  "amount": 100,
+  "result": {
+    "id": "realcraft:steel_ingot",
+    "count": 1
+  },
+  "time": 30,
+  "hot": true
+}

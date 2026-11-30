@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:disassembly",
+  "station": "smithing_anvil",
+  "input": {
+    "item": "minecraft:diamond_boots"
+  },
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "hammer",
+  "work": 6,
+  "results": [
+    {
+      "id": "realcraft:cut_diamond",
+      "count": 3
+    }
+  ]
+}

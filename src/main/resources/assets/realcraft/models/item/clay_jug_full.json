@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "realcraft:item/clay_jug",
+    "layer1": "realcraft:item/clay_jug_liquid"
+  }
+}

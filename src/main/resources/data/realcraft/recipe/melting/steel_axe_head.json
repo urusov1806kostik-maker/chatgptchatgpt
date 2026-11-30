@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "realcraft:steel_axe_head"
+  },
+  "metal": "steel",
+  "amount": 300,
+  "time": 80
+}

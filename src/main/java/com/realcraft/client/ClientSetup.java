@@ -96,7 +96,7 @@ public final class ClientSetup {
         e.register((st, level, pos, tint) -> com.realcraft.paint.PaintBlocks.tint(st.getValue(com.realcraft.paint.PaintBlocks.COLOR), st.getValue(com.realcraft.paint.PaintBlocks.COVERAGE)),
                 ModBlocks.PAINTED_PLANKS.get(), ModBlocks.PAINTED_DOOR.get());
         e.register((st, level, pos, tint) -> !st.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.ATTACHED) ? 0xFFFFFF
-                : com.realcraft.paint.PaintBlocks.tint(st.getValue(com.realcraft.paint.PaintBlocks.COLOR), st.getValue(com.realcraft.paint.PaintBlocks.COVERAGE)), ModBlocks.CERAMIC_VASE.get());
+                : com.realcraft.paint.PaintBlocks.tint(0xE8DCCB, st.getValue(com.realcraft.paint.PaintBlocks.COLOR), st.getValue(com.realcraft.paint.PaintBlocks.COVERAGE)), ModBlocks.CERAMIC_VASE.get());
         e.register((st, level, pos, tint) -> {
             if (level != null && pos != null && level.getBlockEntity(pos) instanceof com.realcraft.storage.StorageBlockEntity be && be.paintColor() >= 0)
                 return com.realcraft.paint.PaintBlocks.tint(net.minecraft.world.item.DyeColor.byId(be.paintColor()), be.paintCoverage());

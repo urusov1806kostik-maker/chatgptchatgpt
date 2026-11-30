@@ -30,6 +30,7 @@ public final class CustomToolItems {
         @Override public int getEnchantmentValue(ItemStack s) { return CustomTools.enchantability(s); }
         @Override public Component getName(ItemStack s) { return CustomTools.name(s, CustomTools.Type.PICKAXE); }
         @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) { tooltip(s, t); }
+        @Override public boolean shouldCauseReequipAnimation(ItemStack a, ItemStack b, boolean slot) { return slot || a.getItem() != b.getItem(); }
     }
 
     public static class Axe extends AxeItem {
@@ -39,6 +40,7 @@ public final class CustomToolItems {
         @Override public int getEnchantmentValue(ItemStack s) { return CustomTools.enchantability(s); }
         @Override public Component getName(ItemStack s) { return CustomTools.name(s, CustomTools.Type.AXE); }
         @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) { tooltip(s, t); }
+        @Override public boolean shouldCauseReequipAnimation(ItemStack a, ItemStack b, boolean slot) { return slot || a.getItem() != b.getItem(); }
     }
 
     public static class Shovel extends ShovelItem {
@@ -48,6 +50,7 @@ public final class CustomToolItems {
         @Override public int getEnchantmentValue(ItemStack s) { return CustomTools.enchantability(s); }
         @Override public Component getName(ItemStack s) { return CustomTools.name(s, CustomTools.Type.SHOVEL); }
         @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) { tooltip(s, t); }
+        @Override public boolean shouldCauseReequipAnimation(ItemStack a, ItemStack b, boolean slot) { return slot || a.getItem() != b.getItem(); }
     }
 
     public static class Hoe extends HoeItem {
@@ -57,6 +60,7 @@ public final class CustomToolItems {
         @Override public int getEnchantmentValue(ItemStack s) { return CustomTools.enchantability(s); }
         @Override public Component getName(ItemStack s) { return CustomTools.name(s, CustomTools.Type.HOE); }
         @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) { tooltip(s, t); }
+        @Override public boolean shouldCauseReequipAnimation(ItemStack a, ItemStack b, boolean slot) { return slot || a.getItem() != b.getItem(); }
     }
 
     public static class Sword extends SwordItem {
@@ -65,6 +69,7 @@ public final class CustomToolItems {
         @Override public int getEnchantmentValue(ItemStack s) { return CustomTools.enchantability(s); }
         @Override public Component getName(ItemStack s) { return CustomTools.name(s, CustomTools.Type.SWORD); }
         @Override public void appendHoverText(ItemStack s, TooltipContext c, List<Component> t, TooltipFlag f) { tooltip(s, t); }
+        @Override public boolean shouldCauseReequipAnimation(ItemStack a, ItemStack b, boolean slot) { return slot || a.getItem() != b.getItem(); }
     }
 
     public static CustomTools.Type typeOf(Item i) {

@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "drying_rack",
+  "ingredients": [
+    {
+      "tag": "minecraft:small_flowers",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 300,
+  "result": {
+    "id": "realcraft:dried_herbs",
+    "count": 1
+  }
+}

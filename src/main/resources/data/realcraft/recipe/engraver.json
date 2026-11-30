@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "N",
+    "S"
+  ],
+  "key": {
+    "N": {
+      "item": "realcraft:iron_rod"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "realcraft:engraver",
+    "count": 1
+  }
+}

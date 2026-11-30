@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "realcraft:iron_saw",
-    "realcraft:diamond_saw"
+    "realcraft:diamond_saw",
+    "realcraft:steel_saw"
   ]
 }

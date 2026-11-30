@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:disassembly",
+  "station": "carpenter_table",
+  "input": {
+    "item": "minecraft:shield"
+  },
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "split",
+  "work": 4,
+  "results": [
+    {
+      "id": "minecraft:oak_planks",
+      "count": 5
+    }
+  ]
+}

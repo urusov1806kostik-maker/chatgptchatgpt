@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "realcraft:item/clay_jug"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "realcraft:fill": 0.01
+      },
+      "model": "realcraft:item/clay_jug_full"
+    }
+  ]
+}

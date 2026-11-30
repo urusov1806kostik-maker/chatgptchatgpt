@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "wood_vise",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/planes"
+  },
+  "action": "plane",
+  "work": 5.0,
+  "result": {
+    "id": "realcraft:shaft",
+    "count": 2
+  }
+}

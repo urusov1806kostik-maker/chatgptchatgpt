@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "realcraft:flint_hatchet"
+    "realcraft:flint_hatchet",
+    "realcraft:custom_axe"
   ]
 }

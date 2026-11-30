@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:paper",
+      "count": 2
+    },
+    {
+      "item": "minecraft:lapis_lazuli",
+      "count": 1
+    }
+  ],
+  "action": "press",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:blank_blueprint",
+    "count": 2
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "pottery_wheel",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 5
+    }
+  ],
+  "action": "shape",
+  "work": 7.0,
+  "result": {
+    "id": "realcraft:unfired_crucible",
+    "count": 1
+  }
+}

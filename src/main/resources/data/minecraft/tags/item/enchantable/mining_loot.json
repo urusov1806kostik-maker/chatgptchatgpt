@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "realcraft:custom_pickaxe",
+    "realcraft:custom_axe",
+    "realcraft:custom_shovel",
+    "realcraft:custom_hoe"
+  ]
+}

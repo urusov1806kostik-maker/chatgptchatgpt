@@ -1,0 +1,33 @@
+{
+  "type": "realcraft:repair",
+  "station": "smithing_anvil",
+  "target": [
+    {
+      "item": "minecraft:golden_pickaxe"
+    },
+    {
+      "item": "minecraft:golden_axe"
+    },
+    {
+      "item": "minecraft:golden_shovel"
+    },
+    {
+      "item": "minecraft:golden_hoe"
+    },
+    {
+      "item": "minecraft:golden_sword"
+    }
+  ],
+  "materials": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 1
+    }
+  ],
+  "action": "hammer",
+  "work": 6,
+  "repair": 0.5,
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  }
+}

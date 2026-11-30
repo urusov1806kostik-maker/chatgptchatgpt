@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "realcraft:block/ingot_rack"
+    },
+    "facing=east": {
+      "model": "realcraft:block/ingot_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "realcraft:block/ingot_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "realcraft:block/ingot_rack",
+      "y": 270
+    }
+  }
+}

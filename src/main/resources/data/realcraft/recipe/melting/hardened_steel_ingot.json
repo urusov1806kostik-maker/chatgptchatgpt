@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "realcraft:hardened_steel_ingot"
+  },
+  "metal": "steel",
+  "amount": 100,
+  "time": 80
+}

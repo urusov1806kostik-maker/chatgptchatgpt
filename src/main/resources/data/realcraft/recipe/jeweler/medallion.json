@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:working",
+  "station": "jeweler_table",
+  "ingredients": [
+    {
+      "item": "realcraft:chain",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 6.0,
+  "result": {
+    "id": "realcraft:medallion",
+    "count": 1
+  }
+}

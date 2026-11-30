@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "drying_rack",
+  "ingredients": [
+    {
+      "item": "realcraft:unfired_brick",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 400,
+  "result": {
+    "id": "realcraft:unfired_brick",
+    "count": 1,
+    "components": {
+      "realcraft:dried": {}
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:repair",
+  "station": "sewing_table",
+  "target": [
+    {
+      "item": "minecraft:bow"
+    },
+    {
+      "item": "minecraft:crossbow"
+    }
+  ],
+  "materials": [
+    {
+      "item": "minecraft:string",
+      "count": 2
+    }
+  ],
+  "action": "bind",
+  "work": 3,
+  "repair": 0.6
+}

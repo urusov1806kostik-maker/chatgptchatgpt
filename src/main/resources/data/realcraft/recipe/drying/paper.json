@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "drying_rack",
+  "ingredients": [
+    {
+      "item": "realcraft:paper_pulp",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 300,
+  "result": {
+    "id": "minecraft:paper",
+    "count": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "GIG"
+  ],
+  "key": {
+    "L": {
+      "item": "realcraft:leather_strip"
+    },
+    "G": {
+      "item": "realcraft:wooden_gear"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "realcraft:conveyor",
+    "count": 1
+  }
+}

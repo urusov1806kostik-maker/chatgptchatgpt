@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "realcraft:brass_ingot"
+  },
+  "metal": "brass",
+  "amount": 100,
+  "time": 60
+}

@@ -1,0 +1,22 @@
+{
+  "type": "realcraft:working",
+  "station": "wood_vise",
+  "ingredients": [
+    {
+      "item": "minecraft:spruce_planks",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "carve",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:tool_handle",
+    "count": 2,
+    "components": {
+      "realcraft:variant": "spruce"
+    }
+  }
+}

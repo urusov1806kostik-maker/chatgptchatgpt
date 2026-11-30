@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "quench_tub",
+  "ingredients": [
+    {
+      "item": "realcraft:steel_pickaxe_head",
+      "count": 1
+    }
+  ],
+  "action": "cast",
+  "heat": 800,
+  "result": {
+    "id": "realcraft:hardened_steel_pickaxe_head",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "drying_rack",
+  "ingredients": [
+    {
+      "item": "minecraft:kelp",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 200,
+  "result": {
+    "id": "minecraft:dried_kelp",
+    "count": 1
+  }
+}

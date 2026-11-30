@@ -1,0 +1,22 @@
+{
+  "type": "realcraft:disassembly",
+  "station": "carpenter_table",
+  "input": {
+    "item": "minecraft:bow"
+  },
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "cut",
+  "work": 3,
+  "results": [
+    {
+      "id": "minecraft:stick",
+      "count": 2
+    },
+    {
+      "id": "minecraft:string",
+      "count": 2
+    }
+  ]
+}

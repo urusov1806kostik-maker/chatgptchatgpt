@@ -1,0 +1,23 @@
+{
+  "type": "realcraft:repair",
+  "station": "sewing_table",
+  "target": {
+    "tag": "minecraft:dyeable"
+  },
+  "materials": [
+    {
+      "item": "realcraft:leather_panel",
+      "count": 1
+    },
+    {
+      "item": "realcraft:thread",
+      "count": 1
+    }
+  ],
+  "action": "sew",
+  "work": 5,
+  "repair": 0.4,
+  "tool": {
+    "tag": "realcraft:tools/needles"
+  }
+}

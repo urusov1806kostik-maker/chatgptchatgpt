@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:charcoal"
+  },
+  "metal": "carbon",
+  "amount": 25,
+  "time": 40
+}

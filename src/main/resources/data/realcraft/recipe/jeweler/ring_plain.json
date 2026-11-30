@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:working",
+  "station": "jeweler_table",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_nugget",
+      "count": 4
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:ring",
+    "count": 1
+  }
+}

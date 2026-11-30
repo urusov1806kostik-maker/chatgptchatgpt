@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "smith_vise",
+  "ingredients": [
+    {
+      "item": "realcraft:iron_rod",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 5.0,
+  "heat": 500,
+  "result": {
+    "id": "minecraft:chain",
+    "count": 2
+  }
+}

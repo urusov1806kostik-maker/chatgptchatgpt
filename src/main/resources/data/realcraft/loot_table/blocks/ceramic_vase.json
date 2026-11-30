@@ -7,7 +7,18 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "realcraft:ceramic_vase"
+          "name": "realcraft:ceramic_vase",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "realcraft:ceramic_vase",
+              "properties": [
+                "color",
+                "coverage",
+                "attached"
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

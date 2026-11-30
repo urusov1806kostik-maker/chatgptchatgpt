@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:repair",
+  "station": "carpenter_table",
+  "target": {
+    "item": "minecraft:shield"
+  },
+  "materials": [
+    {
+      "tag": "minecraft:planks",
+      "count": 2
+    }
+  ],
+  "action": "join",
+  "work": 4,
+  "repair": 0.5,
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  }
+}

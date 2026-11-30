@@ -1,0 +1,30 @@
+{
+  "type": "realcraft:working",
+  "station": "jeweler_table",
+  "ingredients": [
+    {
+      "item": "realcraft:chain",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 1
+    },
+    {
+      "item": "realcraft:cut_emerald",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/pincers"
+  },
+  "action": "assemble",
+  "work": 7.0,
+  "result": {
+    "id": "realcraft:amulet",
+    "count": 1,
+    "components": {
+      "realcraft:variant": "emerald"
+    }
+  }
+}

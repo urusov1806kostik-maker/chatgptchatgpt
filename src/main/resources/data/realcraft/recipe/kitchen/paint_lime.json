@@ -1,0 +1,29 @@
+{
+  "type": "realcraft:working",
+  "station": "kitchen_table",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl",
+      "count": 1
+    },
+    {
+      "item": "minecraft:lime_dye",
+      "count": 2
+    },
+    {
+      "tag": "c:eggs",
+      "count": 1
+    }
+  ],
+  "action": "mix",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:paint_pot",
+    "count": 1,
+    "components": {
+      "realcraft:variant": "lime",
+      "realcraft:charges": 16
+    }
+  },
+  "category": "painting"
+}

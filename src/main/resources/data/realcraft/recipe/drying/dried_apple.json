@@ -1,0 +1,16 @@
+{
+  "type": "realcraft:working",
+  "station": "drying_rack",
+  "ingredients": [
+    {
+      "item": "minecraft:apple",
+      "count": 1
+    }
+  ],
+  "action": "heat",
+  "time": 300,
+  "result": {
+    "id": "realcraft:dried_apple",
+    "count": 1
+  }
+}

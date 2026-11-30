@@ -1,0 +1,19 @@
+{
+  "type": "realcraft:repair",
+  "station": "carpenter_table",
+  "target": {
+    "tag": "minecraft:hoes"
+  },
+  "materials": [
+    {
+      "item": "minecraft:stick",
+      "count": 1
+    }
+  ],
+  "action": "join",
+  "work": 3,
+  "repair": 0.25,
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  }
+}

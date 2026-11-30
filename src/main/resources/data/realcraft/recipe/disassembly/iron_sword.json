@@ -1,0 +1,18 @@
+{
+  "type": "realcraft:disassembly",
+  "station": "carpenter_table",
+  "input": {
+    "item": "minecraft:iron_sword"
+  },
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "split",
+  "work": 4,
+  "results": [
+    {
+      "id": "realcraft:iron_sword_blade",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "realcraft:block/wood_rack"
+    },
+    "facing=east": {
+      "model": "realcraft:block/wood_rack",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "realcraft:block/wood_rack",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "realcraft:block/wood_rack",
+      "y": 270
+    }
+  }
+}

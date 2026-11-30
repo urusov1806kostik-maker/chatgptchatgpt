@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "realcraft:bronze_ingot",
+    "realcraft:brass_ingot",
+    "realcraft:steel_ingot",
+    "realcraft:hardened_steel_ingot",
+    "realcraft:reinforced_copper_ingot"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "realcraft:block/parts_crate"
+    },
+    "facing=east": {
+      "model": "realcraft:block/parts_crate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "realcraft:block/parts_crate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "realcraft:block/parts_crate",
+      "y": 270
+    }
+  }
+}

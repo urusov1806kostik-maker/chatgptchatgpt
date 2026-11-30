@@ -24,6 +24,11 @@
     "realcraft:rolling_pin",
     "realcraft:smithing_tongs",
     "realcraft:stone_hammer",
-    "realcraft:stone_pestle"
+    "realcraft:stone_pestle",
+    "realcraft:custom_pickaxe",
+    "realcraft:custom_axe",
+    "realcraft:custom_shovel",
+    "realcraft:custom_hoe",
+    "realcraft:custom_sword"
   ]
 }

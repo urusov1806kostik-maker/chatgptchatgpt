@@ -1,0 +1,26 @@
+{
+  "type": "realcraft:working",
+  "station": "jeweler_table",
+  "ingredients": [
+    {
+      "item": "minecraft:gold_ingot",
+      "count": 2
+    },
+    {
+      "item": "minecraft:amethyst_shard",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 7.0,
+  "result": {
+    "id": "realcraft:bracelet",
+    "count": 1,
+    "components": {
+      "realcraft:variant": "amethyst"
+    }
+  }
+}

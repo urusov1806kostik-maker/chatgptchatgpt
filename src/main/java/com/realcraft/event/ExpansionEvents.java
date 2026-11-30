@@ -38,7 +38,6 @@ import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -130,7 +129,7 @@ public final class ExpansionEvents {
     // ---------------------------------------------------------------- accessories sync & effects
 
     static void syncTo(ServerPlayer target, ServerPlayer about) {
-        PacketDistributor.sendToPlayer(target, new SyncAccessoriesPayload(about.getId(), new ArrayList<>(Accessories.get(about).all())));
+        SyncAccessoriesPayload.send(target, new SyncAccessoriesPayload(about.getId(), new ArrayList<>(Accessories.get(about).all())));
     }
 
     @SubscribeEvent

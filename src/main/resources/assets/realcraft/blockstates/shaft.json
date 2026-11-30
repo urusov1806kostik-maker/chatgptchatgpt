@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "realcraft:block/shaft"
+    },
+    "axis=y": {
+      "model": "realcraft:block/shaft"
+    },
+    "axis=z": {
+      "model": "realcraft:block/shaft"
+    }
+  }
+}

@@ -11,6 +11,26 @@
     "realcraft:pottery_wheel",
     "realcraft:alchemy_table",
     "realcraft:assembly_workbench",
-    "realcraft:mechanism_table"
+    "realcraft:mechanism_table",
+    "realcraft:drying_rack",
+    "realcraft:painter_table",
+    "realcraft:jeweler_table",
+    "realcraft:tool_rack",
+    "realcraft:shelf",
+    "realcraft:tool_stand",
+    "realcraft:parts_crate",
+    "realcraft:produce_basket",
+    "realcraft:wood_rack",
+    "realcraft:clothes_hook",
+    "realcraft:shaft",
+    "realcraft:wooden_gear",
+    "realcraft:pulley",
+    "realcraft:hand_crank",
+    "realcraft:water_wheel",
+    "realcraft:windmill",
+    "realcraft:conveyor",
+    "realcraft:painted_planks",
+    "realcraft:painted_door",
+    "realcraft:construction"
   ]
 }

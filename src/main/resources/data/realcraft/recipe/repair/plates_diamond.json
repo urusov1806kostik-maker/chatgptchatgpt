@@ -1,0 +1,30 @@
+{
+  "type": "realcraft:repair",
+  "station": "smithing_anvil",
+  "target": [
+    {
+      "item": "minecraft:diamond_helmet"
+    },
+    {
+      "item": "minecraft:diamond_chestplate"
+    },
+    {
+      "item": "minecraft:diamond_leggings"
+    },
+    {
+      "item": "minecraft:diamond_boots"
+    }
+  ],
+  "materials": [
+    {
+      "item": "realcraft:cut_diamond",
+      "count": 1
+    }
+  ],
+  "action": "hammer",
+  "work": 6,
+  "repair": 0.4,
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  }
+}

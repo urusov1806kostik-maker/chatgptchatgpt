@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:sword_blade_mold"
+  },
+  "metal": "bronze",
+  "amount": 200,
+  "result": {
+    "id": "realcraft:bronze_sword_blade",
+    "count": 1
+  },
+  "time": 40,
+  "hot": true
+}
