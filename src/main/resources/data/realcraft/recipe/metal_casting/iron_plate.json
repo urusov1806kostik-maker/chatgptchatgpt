@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:plate_mold"
+  },
+  "metal": "iron",
+  "amount": 100,
+  "result": {
+    "id": "realcraft:iron_plate",
+    "count": 1
+  },
+  "time": 30,
+  "hot": true
+}

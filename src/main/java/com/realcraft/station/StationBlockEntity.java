@@ -71,6 +71,14 @@ public class StationBlockEntity extends BlockEntity {
     private boolean syncDirty;
 
     @Nullable private List<WorkPlan> cachedPlans;
+    // free layout: where each stack lies on the surface (local, facing north)
+    private final float[] posX, posZ;
+    private final boolean[] hasPos;
+    private float aimX, aimZ;
+    private boolean aimSet;
+    // metal casting (casting table + faucet)
+    private String castMetal = "";
+    private int castAmount, castNeed, castCool, castTime;
 
     // ---- client animation state
     public long strikeTime = -100;
@@ -84,6 +92,59 @@ public class StationBlockEntity extends BlockEntity {
         this.items = NonNullList.withSize(type.slots, ItemStack.EMPTY);
         this.timers = new int[type.slots];
         this.timerItem = new Item[type.slots];
+        this.posX = new float[type.slots];
+        this.posZ = new float[type.slots];
+        this.hasPos = new boolean[type.slots];
+    }
+
+    // =====================================================================================
+    // Free layout
+    // =====================================================================================
+
+    /** Local (north-facing) surface coordinates of a world hit, {x, z} relative to the block centre. */
+    public float[] localHit(Vec3 world) {
+        Vec3 loc = world.subtract(worldPosition.getX() + 0.5, 0, worldPosition.getZ() + 0.5);
+        Direction facing = getBlockState().getValue(StationBlock.FACING);
+        double lx, lz;
+        switch (facing) {
+            case SOUTH -> { lx = -loc.x; lz = -loc.z; }
+            case WEST -> { lx = -loc.z; lz = loc.x; }
+            case EAST -> { lx = loc.z; lz = -loc.x; }
+            default -> { lx = loc.x; lz = loc.z; }
+        }
+        return new float[]{(float) lx, (float) lz};
+    }
+
+    /** Where the next placed item will land (clamped to the work surface). */
+    public void setAim(Vec3 worldHit) {
+        float[] l = localHit(worldHit);
+        float[] b = type.bounds();
+        aimX = Math.max(-b[0], Math.min(b[0], l[0]));
+        aimZ = Math.max(-b[1], Math.min(b[1], l[1]));
+        aimSet = type.freeLayout();
+    }
+
+    public void clearAim() { aimSet = false; }
+
+    /** Position of a slot on the surface, {x, z} local. */
+    public float[] slotPos(int i) {
+        if (i >= 0 && i < hasPos.length && hasPos[i]) return new float[]{posX[i], posZ[i]};
+        return type.slotOffset(i);
+    }
+
+    /** The stack nearest to where the player points (grid: the cell). -1 if nothing is close. */
+    public int slotAt(BlockHitResult hit) {
+        if (type.isGrid()) return cellFromHit(hit);
+        float[] l = localHit(hit.getLocation());
+        int best = -1;
+        double bd = 0.3 * 0.3;
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).isEmpty()) continue;
+            float[] p = slotPos(i);
+            double d = (p[0] - l[0]) * (p[0] - l[0]) + (p[1] - l[1]) * (p[1] - l[1]);
+            if (d < bd) { bd = d; best = i; }
+        }
+        return best;
     }
 
     // =====================================================================================
@@ -282,7 +343,11 @@ public class StationBlockEntity extends BlockEntity {
             if (!ok) {
                 for (int i = 0; i < items.size(); i++) {
                     if (items.get(i).isEmpty()) {
-                        if (!simulate) items.set(i, probe.copy());
+                        if (!simulate) {
+                            items.set(i, probe.copy());
+                            hasPos[i] = aimSet;
+                            if (aimSet) { posX[i] = aimX; posZ[i] = aimZ; }
+                        }
                         ok = true;
                         break;
                     }
@@ -313,6 +378,8 @@ public class StationBlockEntity extends BlockEntity {
             r = items.get(idx);
             items.set(idx, ItemStack.EMPTY);
             timers[idx] = 0;
+            hasPos[idx] = false;
+            if (castAmount > 0 && castCool == 0 && findCast(castMetal) == null) resetCast();
         }
         progress = 0;
         planKey = "";
@@ -356,10 +423,10 @@ public class StationBlockEntity extends BlockEntity {
         if (held.getItem() instanceof TongsItem) {
             ItemStack inTongs = TongsItem.getHeld(held);
             if (inTongs.isEmpty()) {
-                ItemStack peek = peekTake(cellFromHit(hit));
+                ItemStack peek = peekTake(slotAt(hit));
                 if (peek.isEmpty()) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
                 if (!client) {
-                    ItemStack got = take(cellFromHit(hit));
+                    ItemStack got = take(slotAt(hit));
                     TongsItem.setHeld(held, got);
                     level.playSound(null, worldPosition, ModSounds.get("take"), SoundSource.BLOCKS, 0.7f, 0.8f);
                     removeIfEmptyGroundSpot();
@@ -371,10 +438,12 @@ public class StationBlockEntity extends BlockEntity {
                 return ItemInteractionResult.CONSUME;
             }
             if (!client) {
+                setAim(hit.getLocation());
                 int n = 0;
                 ItemStack rest = inTongs.copy();
                 while (!rest.isEmpty() && place(rest, 1, cellFromHit(hit), false) > 0) { rest.shrink(1); n++; }
                 TongsItem.setHeld(held, rest);
+                clearAim();
                 if (n > 0) {
                     level.playSound(null, worldPosition, Heat.isHot(inTongs) && type == StationType.QUENCH_TUB ? ModSounds.get("quench") : ModSounds.get("place"),
                             SoundSource.BLOCKS, 0.8f, 1f);
@@ -434,7 +503,9 @@ public class StationBlockEntity extends BlockEntity {
                 int amount = placeStreak < 3 ? 1 : placeStreak < 6 ? 2 : placeStreak < 9 ? 4 : 8;
                 if (player.isCreative()) amount = Math.min(amount, held.getCount());
                 amount = Math.min(amount, held.getCount());
+                setAim(hit.getLocation());
                 int placed = place(held, amount, cellFromHit(hit), false);
+                clearAim();
                 if (!player.getAbilities().instabuild) held.shrink(placed);
                 level.playSound(null, worldPosition, ModSounds.get("place"), SoundSource.BLOCKS, 0.6f, 0.9f + level.random.nextFloat() * 0.2f);
             }
@@ -711,7 +782,7 @@ public class StationBlockEntity extends BlockEntity {
             default -> be.coolTick(3);
         };
         if (changed) be.syncDirty = true;
-        if (be.syncDirty && level.getGameTime() % 10 == 0) {
+        if (be.syncDirty && level.getGameTime() % (be.type == StationType.CASTING_TABLE ? 3 : 10) == 0) {
             be.syncDirty = false;
             be.sync();
         }
@@ -904,6 +975,72 @@ public class StationBlockEntity extends BlockEntity {
         return true;
     }
 
+    // ---- molten metal from a faucet
+
+    public String getCastMetal() { return castMetal; }
+    public int getCastAmount() { return castAmount; }
+    public int getCastNeed() { return castNeed; }
+    public float castCoolFraction() { return castTime <= 0 ? 0f : Math.min(1f, castCool / (float) castTime); }
+
+    @Nullable
+    public com.realcraft.casting.CastingRecipe findCast(String metal) {
+        if (level == null || type != StationType.CASTING_TABLE) return null;
+        for (RecipeHolder<com.realcraft.casting.CastingRecipe> h : level.getRecipeManager().getAllRecipesFor(ModRecipes.CASTING.get())) {
+            var r = h.value();
+            if (!r.metal().equals(metal)) continue;
+            for (ItemStack s : items) if (!s.isEmpty() && r.mold().test(s)) return r;
+        }
+        return null;
+    }
+
+    /** Accepts molten metal poured by a faucet. Returns the accepted amount (mB). */
+    public int fillMetal(String metal, int amount, boolean simulate) {
+        if (type != StationType.CASTING_TABLE || amount <= 0 || castCool > 0) return 0;
+        if (!castMetal.isEmpty() && !castMetal.equals(metal)) return 0;
+        var r = findCast(metal);
+        if (r == null) return 0;
+        if (!output.isEmpty() && !(ItemStack.isSameItemSameComponents(output, r.result()) && output.getCount() + r.result().getCount() <= output.getMaxStackSize()))
+            return 0;
+        int n = Math.min(amount, r.amount() - castAmount);
+        if (n <= 0) return 0;
+        if (!simulate) {
+            castMetal = metal;
+            castAmount += n;
+            castNeed = r.amount();
+            castTime = r.time();
+            syncDirty = true;
+        }
+        return n;
+    }
+
+    private void resetCast() {
+        castMetal = "";
+        castAmount = castNeed = castCool = castTime = 0;
+    }
+
+    private boolean metalCastTick() {
+        if (castAmount <= 0) return false;
+        var r = findCast(castMetal);
+        if (r == null) { resetCast(); return true; }
+        if (castAmount < castNeed) return false;
+        castCool++;
+        if (level instanceof ServerLevel sl && level.getGameTime() % 4 == 0) {
+            Vec3 c = surfaceCenter();
+            sl.sendParticles(ModParticles.STEAM.get(), c.x, c.y + 0.05, c.z, 1, 0.12, 0.0, 0.12, 0.01);
+        }
+        if (castCool >= Math.max(1, r.time())) {
+            ItemStack res = r.result().copy();
+            var m = com.realcraft.casting.Metal.get(castMetal);
+            if (r.hot() && m != null) Heat.set(res, m.meltTemp());
+            if (output.isEmpty()) output = res; else output.grow(res.getCount());
+            resetCast();
+            cachedPlans = null;
+            level.playSound(null, worldPosition, ModSounds.get("quench"), SoundSource.BLOCKS, 0.6f, 1.4f);
+            level.blockEvent(worldPosition, getBlockState().getBlock(), EVENT_COMPLETE, 0);
+        }
+        return true;
+    }
+
     @Nullable
     private WorkingRecipe castingRecipe() {
         List<ItemStack> st = nonEmptyStacks();
@@ -916,6 +1053,7 @@ public class StationBlockEntity extends BlockEntity {
     }
 
     private boolean castTick() {
+        if (metalCastTick()) return true;
         WorkingRecipe r = castingRecipe();
         boolean ch = coolTick(2);
         if (r == null) {
@@ -1008,6 +1146,21 @@ public class StationBlockEntity extends BlockEntity {
         tag.putIntArray("Timers", timers);
         tag.putInt("Brew", brew);
         tag.putInt("Water", water);
+        tag.putString("CastMetal", castMetal);
+        tag.putInt("CastAmount", castAmount);
+        tag.putInt("CastNeed", castNeed);
+        tag.putInt("CastCool", castCool);
+        tag.putInt("CastTime", castTime);
+        int[] has = new int[hasPos.length];
+        int[] px = new int[hasPos.length], pz = new int[hasPos.length];
+        for (int i = 0; i < hasPos.length; i++) {
+            has[i] = hasPos[i] ? 1 : 0;
+            px[i] = Math.round(posX[i] * 1000);
+            pz[i] = Math.round(posZ[i] * 1000);
+        }
+        tag.putIntArray("PosSet", has);
+        tag.putIntArray("PosX", px);
+        tag.putIntArray("PosZ", pz);
     }
 
     @Override
@@ -1027,6 +1180,17 @@ public class StationBlockEntity extends BlockEntity {
         for (int i = 0; i < timers.length && i < t.length; i++) timers[i] = t[i];
         brew = tag.getInt("Brew");
         water = tag.getInt("Water");
+        castMetal = tag.getString("CastMetal");
+        castAmount = tag.getInt("CastAmount");
+        castNeed = tag.getInt("CastNeed");
+        castCool = tag.getInt("CastCool");
+        castTime = tag.getInt("CastTime");
+        int[] has = tag.getIntArray("PosSet"), px = tag.getIntArray("PosX"), pz = tag.getIntArray("PosZ");
+        for (int i = 0; i < hasPos.length; i++) {
+            hasPos[i] = i < has.length && has[i] == 1;
+            posX[i] = i < px.length ? px[i] / 1000f : 0f;
+            posZ[i] = i < pz.length ? pz[i] / 1000f : 0f;
+        }
         cachedPlans = null;
     }
 

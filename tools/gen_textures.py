@@ -82,9 +82,31 @@ class Sprite:
         if 0 <= x < self.n and 0 <= y < self.n:
             self.px[y][x] = ('raw', rgb)
 
-    def render(self, outline=True):
+    def render(self, outline=True, bevel=True):
         img = Image.new('RGBA', (self.n, self.n), (0, 0, 0, 0))
         solid = [[c is not None for c in row] for row in self.px]
+        edge = [[solid[y][x] and any(not (0 <= x + dx < self.n and 0 <= y + dy < self.n and solid[y + dy][x + dx])
+                      for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))) for x in range(self.n)] for y in range(self.n)]
+        if bevel and outline:
+            src = [row[:] for row in self.px]
+            for y in range(self.n):
+                for x in range(self.n):
+                    c = src[y][x]
+                    if c is None or c[0] == 'raw':
+                        continue
+                    pal, sh = c
+                    if edge[y][x]:
+                        continue
+                    def empty(dx, dy):
+                        xx, yy = x + dx, y + dy
+                        return not (0 <= xx < self.n and 0 <= yy < self.n) or edge[yy][xx] or not solid[yy][xx]
+                    if empty(-1, 0) or empty(0, -1):
+                        sh = min(4, sh + 1)
+                    elif empty(1, 0) or empty(0, 1):
+                        sh = max(1, sh - 1)
+                    if pal in ('iron', 'gold', 'diamond', 'emerald', 'glass') and sh >= 3 and (x * 7 + y * 3) % 11 == 0:
+                        sh = 4
+                    self.px[y][x] = (pal, sh)
         for y in range(self.n):
             for x in range(self.n):
                 c = self.px[y][x]

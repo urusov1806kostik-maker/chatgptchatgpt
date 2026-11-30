@@ -3,7 +3,7 @@
   "render_type": "minecraft:cutout",
   "textures": {
     "particle": "minecraft:block/spruce_planks",
-    "top": "minecraft:block/spruce_planks",
+    "top": "realcraft:block/sawmill_top",
     "leg": "minecraft:block/spruce_log",
     "iron": "minecraft:block/iron_block",
     "stone": "minecraft:block/smooth_stone"

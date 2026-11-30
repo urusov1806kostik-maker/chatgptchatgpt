@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:golden_pickaxe"
+  },
+  "metal": "gold",
+  "amount": 300,
+  "time": 100
+}

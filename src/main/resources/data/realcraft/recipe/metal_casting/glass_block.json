@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:block_mold"
+  },
+  "metal": "glass",
+  "amount": 100,
+  "result": {
+    "id": "minecraft:glass",
+    "count": 1
+  },
+  "time": 30,
+  "hot": false
+}

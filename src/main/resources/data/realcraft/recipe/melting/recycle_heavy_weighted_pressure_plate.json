@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:heavy_weighted_pressure_plate"
+  },
+  "metal": "iron",
+  "amount": 200,
+  "time": 120
+}

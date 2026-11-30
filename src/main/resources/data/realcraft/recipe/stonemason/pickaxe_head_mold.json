@@ -1,0 +1,20 @@
+{
+  "type": "realcraft:working",
+  "station": "stonemason_table",
+  "ingredients": [
+    {
+      "item": "minecraft:smooth_stone",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/chisels"
+  },
+  "action": "chisel",
+  "work": 6.0,
+  "result": {
+    "id": "realcraft:pickaxe_head_mold",
+    "count": 1
+  },
+  "category": "casting"
+}

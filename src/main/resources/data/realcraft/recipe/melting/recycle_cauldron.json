@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:cauldron"
+  },
+  "metal": "iron",
+  "amount": 700,
+  "time": 120
+}

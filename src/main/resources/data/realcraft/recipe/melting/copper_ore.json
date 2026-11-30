@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "tag": "c:ores/copper"
+  },
+  "metal": "copper",
+  "amount": 200,
+  "time": 100
+}

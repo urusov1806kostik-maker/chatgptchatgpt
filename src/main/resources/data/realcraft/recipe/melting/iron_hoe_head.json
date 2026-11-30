@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "realcraft:iron_hoe_head"
+  },
+  "metal": "iron",
+  "amount": 200,
+  "time": 80
+}

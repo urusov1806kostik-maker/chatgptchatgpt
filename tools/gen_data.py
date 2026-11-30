@@ -277,6 +277,59 @@ def textiles():
     working('sewing/white_bed_cloth', s, [('realcraft:cloth', 3), ('#minecraft:planks', 3)], 'white_bed', 'needle', 'sew', 6)
 
 
+def casting():
+    """Smelter melting recipes, casting-table recipes and stone casting molds."""
+    def melt(name, inp, metal, amount, time):
+        i = {'tag': inp[1:]} if inp.startswith('#') else {'item': inp if ':' in inp else 'minecraft:' + inp}
+        write(f'realcraft/recipe/melting/{name}.json', {'type': 'realcraft:melting', 'input': i, 'metal': metal, 'amount': amount, 'time': time})
+        STATS['melting'] = STATS.get('melting', 0) + 1
+
+    def cast(name, mold, metal, amount, result, count=1, hot=True):
+        write(f'realcraft/recipe/metal_casting/{name}.json', {'type': 'realcraft:casting', 'mold': {'item': mold}, 'metal': metal, 'amount': amount,
+                                                       'result': res(result, count), 'time': 20 + amount // 10, 'hot': hot})
+        STATS['casting'] = STATS.get('casting', 0) + 1
+
+    for metal, ingot, nugget, block, raw, raw_block, ore in (
+            ('iron', 'iron_ingot', 'iron_nugget', 'iron_block', 'raw_iron', 'raw_iron_block', '#c:ores/iron'),
+            ('gold', 'gold_ingot', 'gold_nugget', 'gold_block', 'raw_gold', 'raw_gold_block', '#c:ores/gold'),
+            ('copper', 'copper_ingot', None, 'copper_block', 'raw_copper', 'raw_copper_block', '#c:ores/copper')):
+        melt(f'{metal}_ingot', ingot, metal, 100, 50)
+        melt(f'{metal}_block', block, metal, 900, 220)
+        melt(f'{metal}_raw', raw, metal, 130, 70)
+        melt(f'{metal}_raw_block', raw_block, metal, 1170, 260)
+        melt(f'{metal}_ore', ore, metal, 200, 100)
+        if nugget:
+            melt(f'{metal}_nugget', nugget, metal, 11, 10)
+        cast(f'{metal}_ingot', 'realcraft:ingot_mold', metal, 100, ingot)
+        cast(f'{metal}_block', 'realcraft:block_mold', metal, 900, block)
+        if nugget:
+            cast(f'{metal}_nugget', 'realcraft:nugget_mold', metal, 11, nugget, 1, False)
+    for metal, mat, part in (('iron', 'iron', 'iron'), ('gold', 'golden', 'gold')):
+        melt(f'{metal}_plate', f'realcraft:{part}_plate', metal, 100, 50)
+        cast(f'{metal}_plate', 'realcraft:plate_mold', metal, 100, f'realcraft:{part}_plate')
+        for p, amount in (('pickaxe_head', 300), ('axe_head', 300), ('shovel_head', 100), ('hoe_head', 200), ('sword_blade', 200)):
+            melt(f'{metal}_{p}', f'realcraft:{part}_{p}', metal, amount, 80)
+            cast(f'{metal}_{p}', f'realcraft:{p}_mold', metal, amount, f'realcraft:{part}_{p}')
+        # recycling worn tools and armour
+        for t, amount in (('pickaxe', 300), ('axe', 300), ('shovel', 100), ('hoe', 200), ('sword', 200),
+                          ('helmet', 500), ('chestplate', 800), ('leggings', 700), ('boots', 400)):
+            melt(f'recycle_{mat}_{t}', f'{mat}_{t}', metal, amount, 100)
+    for item, amount in (('bucket', 300), ('iron_door', 200), ('minecart', 500), ('cauldron', 700), ('anvil', 3100), ('iron_bars', 37),
+                         ('chain', 111), ('shears', 200), ('iron_trapdoor', 400), ('heavy_weighted_pressure_plate', 200)):
+        melt(f'recycle_{item}', item, 'iron', amount, 120)
+    melt('netherite_ingot', 'netherite_ingot', 'netherite', 100, 80)
+    melt('netherite_block', 'netherite_block', 'netherite', 900, 300)
+    cast('netherite_ingot', 'realcraft:ingot_mold', 'netherite', 100, 'netherite_ingot')
+    cast('netherite_block', 'realcraft:block_mold', 'netherite', 900, 'netherite_block')
+    for item, amount in (('#c:sands', 100), ('glass', 100), ('glass_pane', 37), ('glass_bottle', 33), ('realcraft:molten_glass', 100)):
+        melt('glass_' + item.split(':')[-1].lstrip('#'), item, 'glass', amount, 60)
+    cast('glass_bottle', 'realcraft:bottle_mold', 'glass', 100, 'glass_bottle', 3, False)
+    cast('glass_pane', 'realcraft:pane_mold', 'glass', 100, 'glass_pane', 6, False)
+    cast('glass_block', 'realcraft:block_mold', 'glass', 100, 'glass', 1, False)
+    for k in ('ingot', 'nugget', 'plate', 'pickaxe_head', 'axe_head', 'shovel_head', 'hoe_head', 'sword_blade'):
+        working(f'stonemason/{k}_mold', 'stonemason_table', [('smooth_stone', 1)], f'realcraft:{k}_mold', 'chisel', 'chisel', 6, category='casting')
+
+
 # ===================================================================================================== vanilla conversion
 
 SKIP = {'bread', 'cake', 'cookie', 'pumpkin_pie', 'paper', 'mushroom_stew', 'beetroot_soup', 'rabbit_stew', 'suspicious_stew',
@@ -492,6 +545,8 @@ def station_crafting():
     sc('assembly_workbench', ['PPP', 'PCP', 'L L'], {'P': '#minecraft:planks', 'C': 'realcraft:cordage', 'L': '#minecraft:logs'})
     sc('mortar', ['S S', ' S '], {'S': '#c:cobblestones'})
     sc('casting_table', ['AAA', 'C C', 'CCC'], {'A': '#minecraft:sand', 'C': '#c:cobblestones'})
+    sc('smelter', ['BBB', 'BFB', 'BBB'], {'B': 'bricks', 'F': 'furnace'})
+    sc('faucet', ['BIB'], {'B': 'brick', 'I': 'iron_ingot'})
     sc('trip_hammer', ['PPP', 'I I', 'LRL'], {'P': '#minecraft:planks', 'I': 'iron_ingot', 'L': '#minecraft:logs', 'R': 'redstone'})
     # tools
     sc('iron_hammer', ['III', ' S ', ' S '], {'I': 'iron_ingot', 'S': 'stick'})
@@ -543,7 +598,8 @@ def tags(item_ids):
     write('minecraft/tags/item/axes.json', {'replace': False, 'values': ['realcraft:flint_hatchet']})
     write('c/tags/item/tools/shears.json', {'replace': False, 'values': ['minecraft:shears']})
     write('minecraft/tags/item/enchantable/durability.json', {'replace': False, 'values': [x for x in item_ids if x in TOOL_IDS]})
-    stone = ['forge', 'smithing_anvil', 'stonemason_table', 'kitchen_stove', 'millstone', 'mortar', 'casting_table', 'trip_hammer', 'ceramic_vase']
+    stone = ['forge', 'smithing_anvil', 'stonemason_table', 'kitchen_stove', 'millstone', 'mortar', 'casting_table', 'trip_hammer', 'ceramic_vase',
+             'smelter', 'faucet']
     wood = ['chopping_stump', 'carpenter_table', 'sawmill', 'quench_tub', 'kitchen_table', 'weaving_loom', 'sewing_table', 'pottery_wheel',
             'alchemy_table', 'assembly_workbench', 'mechanism_table']
     write('minecraft/tags/block/mineable/pickaxe.json', {'replace': False, 'values': [f'realcraft:{x}' for x in stone]})
@@ -580,6 +636,7 @@ def generate(data_root, vanilla_root, item_ids, block_ids, tool_ids):
     pottery()
     kitchen()
     textiles()
+    casting()
     conv, skip = convert_vanilla()
     station_crafting()
     tags(item_ids)

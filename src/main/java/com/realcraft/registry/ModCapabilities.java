@@ -13,6 +13,27 @@ public final class ModCapabilities {
 
     public static void register(RegisterCapabilitiesEvent e) {
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.STATION.get(), (be, side) -> new Handler(be));
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.SMELTER.get(), (be, side) -> new SmelterHandler(be));
+    }
+
+    /** Hoppers feed ores/ingots into the smelter (and fuel from below/sides). */
+    record SmelterHandler(com.realcraft.casting.SmelterBlockEntity be) implements IItemHandler {
+        @Override public int getSlots() { return com.realcraft.casting.SmelterBlockEntity.SLOTS + 1; }
+        @Override public ItemStack getStackInSlot(int slot) { return slot < com.realcraft.casting.SmelterBlockEntity.SLOTS ? be.getSlot(slot) : ItemStack.EMPTY; }
+        @Override
+        public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) {
+            if (stack.isEmpty()) return stack;
+            if (slot == com.realcraft.casting.SmelterBlockEntity.SLOTS) {
+                if (!be.isFuel(stack)) return stack;
+                if (simulate) return stack.copyWithCount(stack.getCount() - 1);
+                return be.addFuel(stack) ? stack.copyWithCount(stack.getCount() - 1) : stack;
+            }
+            int n = be.insert(stack, simulate);
+            return n <= 0 ? stack : stack.copyWithCount(stack.getCount() - n);
+        }
+        @Override public ItemStack extractItem(int slot, int amount, boolean simulate) { return ItemStack.EMPTY; }
+        @Override public int getSlotLimit(int slot) { return 64; }
+        @Override public boolean isItemValid(int slot, ItemStack stack) { return slot == com.realcraft.casting.SmelterBlockEntity.SLOTS ? be.isFuel(stack) : be.recipeFor(stack) != null; }
     }
 
     record Handler(StationBlockEntity be) implements IItemHandler {

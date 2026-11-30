@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:netherite_block"
+  },
+  "metal": "netherite",
+  "amount": 900,
+  "time": 300
+}

@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:iron_shovel"
+  },
+  "metal": "iron",
+  "amount": 100,
+  "time": 100
+}

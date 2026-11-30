@@ -34,9 +34,11 @@ def box(frm, to, tex, faces=None, light=None, rot=None, name=None):
             continue
         uv = uvs[f]
         if uv[0] == uv[2]:
-            uv[2] = uv[0] + 1
+            if uv[2] < 16: uv[2] += 1
+            else: uv[0] -= 1
         if uv[1] == uv[3]:
-            uv[3] = uv[1] + 1
+            if uv[3] < 16: uv[3] += 1
+            else: uv[1] -= 1
         fs[f] = {'uv': uv, 'texture': t}
         if f == 'down' and y1 == 0:
             fs[f]['cullface'] = 'down'
@@ -72,7 +74,7 @@ def stations():
         box([5, 0, 0], [8, 2, 1], '#bark', name='root'), box([9, 0, 15], [12, 3, 16], '#bark', name='root'),
         box([11, 12, 3], [12, 13.5, 5], '#inner', name='chip'),
     ])
-    m['carpenter_table'] = model({'particle': MC + 'oak_planks', 'top': MC + 'oak_planks', 'leg': MC + 'oak_log', 'iron': MC + 'iron_block', 'dark': MC + 'dark_oak_planks'}, [
+    m['carpenter_table'] = model({'particle': MC + 'oak_planks', 'top': 'realcraft:block/carpenter_top', 'leg': MC + 'oak_log', 'iron': MC + 'iron_block', 'dark': MC + 'dark_oak_planks'}, [
         box([0, 12, 0], [16, 14, 16], '#top', name='top'),
         *legs('#leg', 12),
         box([2, 3, 2], [14, 4, 14], '#dark', name='shelf'),
@@ -80,7 +82,7 @@ def stations():
         box([1, 14, 14.5], [15, 17, 15.5], '#dark', name='tool_rack'),
         box([3, 14.5, 13.5], [4, 16.5, 14.5], '#iron', name='hook'), box([12, 14.5, 13.5], [13, 16.5, 14.5], '#iron', name='hook'),
     ])
-    m['sawmill'] = model({'particle': MC + 'spruce_planks', 'top': MC + 'spruce_planks', 'leg': MC + 'spruce_log', 'iron': MC + 'iron_block', 'stone': MC + 'smooth_stone'}, [
+    m['sawmill'] = model({'particle': MC + 'spruce_planks', 'top': 'realcraft:block/sawmill_top', 'leg': MC + 'spruce_log', 'iron': MC + 'iron_block', 'stone': MC + 'smooth_stone'}, [
         box([0, 12, 0], [7.25, 14, 16], '#top', name='top_l'), box([8.75, 12, 0], [16, 14, 16], '#top', name='top_r'),
         *legs('#leg', 12),
         box([5, 4, 3], [11, 9, 13], '#stone', name='motor_housing'),
@@ -99,7 +101,7 @@ def stations():
         box([-1.5, 3, 5], [0, 7, 11], '#leather', name='bellows'), box([-3, 4.5, 7], [-1.5, 5.5, 9], '#plank', name='bellows_handle'),
         box([4, 2, -0.5], [12, 6, 0], {'north': '#coal_front'}, faces=['north'], light=light, name='ash_door'),
     ]
-    forge_tex = {'particle': MC + 'stone_bricks', 'bricks': MC + 'stone_bricks', 'iron': MC + 'anvil', 'leather': MC + 'brown_wool', 'plank': MC + 'oak_planks'}
+    forge_tex = {'particle': MC + 'stone_bricks', 'bricks': 'realcraft:block/forge_bricks', 'iron': MC + 'anvil', 'leather': MC + 'brown_wool', 'plank': MC + 'oak_planks'}
     m['forge'] = model(dict(forge_tex, coal='realcraft:block/forge_coals', coal_front='realcraft:block/forge_coals'), forge_els('#coal', None))
     m['forge_lit'] = model(dict(forge_tex, coal='realcraft:block/forge_coals_lit', coal_front='realcraft:block/forge_coals_lit'), forge_els('#coal', 15))
     m['smithing_anvil'] = model({'particle': MC + 'anvil', 'body': MC + 'anvil', 'top': MC + 'anvil_top', 'log': MC + 'oak_log', 'log_top': MC + 'oak_log_top'}, [
@@ -117,12 +119,12 @@ def stations():
         box([0.5, 2, 0.5], [15.5, 3, 15.5], '#iron', faces=['north', 'south', 'east', 'west'], name='hoop'),
         box([0.5, 9, 0.5], [15.5, 10, 15.5], '#iron', faces=['north', 'south', 'east', 'west'], name='hoop'),
     ], render='minecraft:cutout')
-    m['stonemason_table'] = model({'particle': MC + 'stone_bricks', 'base': MC + 'stone_bricks', 'top': MC + 'smooth_stone', 'top_side': MC + 'smooth_stone_slab_side', 'log': MC + 'spruce_log'}, [
+    m['stonemason_table'] = model({'particle': MC + 'stone_bricks', 'base': MC + 'stone_bricks', 'top': 'realcraft:block/stonemason_top', 'top_side': MC + 'smooth_stone_slab_side', 'log': MC + 'spruce_log'}, [
         box([1, 0, 1], [15, 11, 15], '#base', name='base'),
         box([0, 11, 0], [16, 14, 16], {'side': '#top_side', 'up': '#top', 'down': '#top'}, name='slab'),
         box([12, 14, 1], [15, 15, 4], '#base', name='offcut'),
     ])
-    m['kitchen_table'] = model({'particle': MC + 'birch_planks', 'top': MC + 'birch_planks', 'leg': MC + 'birch_log', 'board': MC + 'stripped_oak_log', 'bowl': MC + 'spruce_planks'}, [
+    m['kitchen_table'] = model({'particle': MC + 'birch_planks', 'top': MC + 'birch_planks', 'leg': MC + 'birch_log', 'board': 'realcraft:block/kitchen_board', 'bowl': MC + 'spruce_planks'}, [
         box([0, 12, 0], [16, 14, 16], '#top', name='top'),
         *legs('#leg', 12),
         box([2, 14, 2], [14, 14.5, 12], '#board', name='cutting_board'),
@@ -142,7 +144,7 @@ def stations():
         box([0, 6, 0], [16, 8, 2], '#trough', name='trough'), box([0, 6, 14], [16, 8, 16], '#trough', name='trough'),
         box([7, 2, -1.5], [9, 6, 0], '#trough', name='spout'),
     ])
-    m['millstone_runner'] = model({'particle': MC + 'smooth_stone', 'stone': MC + 'smooth_stone', 'side': MC + 'smooth_stone_slab_side', 'stick': MC + 'oak_log'}, [
+    m['millstone_runner'] = model({'particle': MC + 'smooth_stone', 'stone': 'realcraft:block/millstone_top', 'side': MC + 'smooth_stone_slab_side', 'stick': MC + 'oak_log'}, [
         box([2, 8, 2], [14, 12, 14], {'side': '#side', 'up': '#stone', 'down': '#stone'}, name='runner'),
         box([7, 12, 7], [9, 13, 9], '#stick', name='eye'),
         box([11.5, 12, 7.5], [12.5, 17, 8.5], '#stick', name='handle'),
@@ -170,11 +172,11 @@ def stations():
         box([7, 6, 7], [9, 8, 9], '#iron', name='shaft'),
         box([0, 2, 12], [16, 3, 16], '#log', name='seat'),
     ])
-    m['pottery_wheel_head'] = model({'particle': MC + 'terracotta', 'head': MC + 'terracotta', 'side': MC + 'smooth_stone_slab_side'}, [
+    m['pottery_wheel_head'] = model({'particle': MC + 'terracotta', 'head': 'realcraft:block/pottery_head', 'side': MC + 'smooth_stone_slab_side'}, [
         box([2, 8, 2], [14, 10, 14], {'side': '#side', 'up': '#head', 'down': '#head'}, name='wheel_head'),
         box([3, 10, 3], [13, 10.1, 13], '#head', faces=['up'], name='slip'),
     ])
-    m['alchemy_table'] = model({'particle': MC + 'dark_oak_planks', 'top': MC + 'dark_oak_planks', 'leg': MC + 'dark_oak_log', 'base': MC + 'brewing_stand_base', 'iron': MC + 'iron_block', 'shelf': MC + 'bookshelf', 'copper': MC + 'cut_copper'}, [
+    m['alchemy_table'] = model({'particle': MC + 'dark_oak_planks', 'top': 'realcraft:block/alchemy_top', 'leg': MC + 'dark_oak_log', 'base': MC + 'brewing_stand_base', 'iron': MC + 'iron_block', 'shelf': MC + 'bookshelf', 'copper': MC + 'cut_copper'}, [
         box([0, 12, 0], [16, 14, 16], '#top', name='top'),
         *legs('#leg', 12),
         box([5, 9, 0], [11, 12, 6], '#copper', name='burner'),
@@ -199,7 +201,7 @@ def stations():
         box([4, 1, 4], [12, 5, 5], '#stone', name='wall'), box([4, 1, 11], [12, 5, 12], '#stone', name='wall'),
         box([4, 1, 5], [5, 5, 11], '#stone', name='wall'), box([11, 1, 5], [12, 5, 11], '#stone', name='wall'),
     ])
-    m['casting_table'] = model({'particle': MC + 'smooth_stone', 'base': MC + 'stone_bricks', 'top': MC + 'smooth_stone', 'side': MC + 'smooth_stone_slab_side', 'sand': MC + 'sand'}, [
+    m['casting_table'] = model({'particle': MC + 'smooth_stone', 'base': MC + 'stone_bricks', 'top': 'realcraft:block/casting_top', 'side': MC + 'smooth_stone_slab_side', 'sand': MC + 'sand'}, [
         box([1, 0, 1], [15, 10, 15], '#base', name='base'),
         box([0, 10, 0], [16, 12, 16], {'side': '#side', 'up': '#top', 'down': '#top'}, name='slab'),
         box([2, 12, 3], [14, 12.2, 13], '#sand', faces=['up'], name='sand_bed'),
@@ -216,6 +218,23 @@ def stations():
         box([4, 1, 4], [12, 9, 12], {'side': '#c', 'up': '#t', 'down': '#t'}, name='body'),
         box([6, 9, 6], [10, 12, 10], {'side': '#c', 'up': '#t', 'down': '#t'}, name='neck'),
         box([5, 12, 5], [11, 14, 11], {'side': '#t', 'up': '#t', 'down': '#t'}, name='lip'),
+    ])
+    sm = lambda front: [
+        box([0, 0, 0], [16, 3, 16], '#side', name='floor'),
+        box([0, 3, 0], [16, 16, 3], {'side': '#side', 'north': front, 'up': '#top'}, name='front_wall'),
+        box([0, 3, 13], [16, 16, 16], {'side': '#side', 'up': '#top'}, name='back_wall'),
+        box([0, 3, 3], [3, 16, 13], {'side': '#side', 'up': '#top'}, name='left_wall'),
+        box([13, 3, 3], [16, 16, 13], {'side': '#side', 'up': '#top'}, name='right_wall'),
+        box([3, 2.9, 3], [13, 3, 13], '#inner', faces=['up'], name='hearth'),
+    ]
+    st = {'particle': 'realcraft:block/smelter_side', 'side': 'realcraft:block/smelter_side', 'top': 'realcraft:block/smelter_top', 'inner': MC + 'magma'}
+    m['smelter'] = model(dict(st, front='realcraft:block/smelter_front'), sm('#front'))
+    m['smelter_lit'] = model(dict(st, front='realcraft:block/smelter_front_lit'), sm('#front'))
+    m['faucet'] = model({'particle': 'realcraft:block/faucet', 'b': 'realcraft:block/faucet', 'i': MC + 'iron_block', 'r': MC + 'red_terracotta'}, [
+        box([5, 6, 9], [11, 7.5, 16], '#b', name='trough'),
+        box([5, 7.5, 9], [6, 10, 16], '#b', name='side'), box([10, 7.5, 9], [11, 10, 16], '#b', name='side'),
+        box([6.5, 10, 12], [9.5, 10.5, 13], '#i', name='valve_stem'), box([5.5, 10.5, 12], [10.5, 11.5, 13], '#r', name='valve_handle'),
+        box([6, 5, 9], [10, 6, 10.5], '#b', name='lip'),
     ])
     return m
 
@@ -246,6 +265,22 @@ def blockstates():
                 v['y'] = r
             variants[f'facing={f},powered={p}'] = v
     write('blockstates/trip_hammer.json', {'variants': variants})
+    variants = {}
+    for f, r in ROT.items():
+        for lit in ('false', 'true'):
+            v = {'model': 'realcraft:block/smelter' + ('_lit' if lit == 'true' else '')}
+            if r:
+                v['y'] = r
+            variants[f'facing={f},lit={lit}'] = v
+    write('blockstates/smelter.json', {'variants': variants})
+    variants = {}
+    for f, r in ROT.items():
+        for p in ('false', 'true'):
+            v = {'model': 'realcraft:block/faucet'}
+            if r:
+                v['y'] = r
+            variants[f'facing={f},powered={p}'] = v
+    write('blockstates/faucet.json', {'variants': variants})
     write('blockstates/ceramic_vase.json', {'variants': {'': {'model': 'realcraft:block/ceramic_vase'}}})
 
 
@@ -267,7 +302,7 @@ def item_models(item_names, tool_names):
             mdl['overrides'] = [{'predicate': {'realcraft:loaded': 0.5}, 'model': 'realcraft:item/smithing_tongs_loaded_cold'},
                                 {'predicate': {'realcraft:loaded': 1}, 'model': 'realcraft:item/smithing_tongs_loaded_hot'}]
         write(f'models/item/{n}.json', mdl)
-    for sid in STATION_IDS + ['trip_hammer', 'ceramic_vase']:
+    for sid in STATION_IDS + ['trip_hammer', 'ceramic_vase', 'smelter', 'faucet']:
         write(f'models/item/{sid}.json', {'parent': f'realcraft:block/{sid}'})
 
 

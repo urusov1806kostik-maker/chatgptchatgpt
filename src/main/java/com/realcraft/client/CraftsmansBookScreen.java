@@ -137,6 +137,19 @@ public class CraftsmansBookScreen extends Screen {
             all.add(new Entry(StationType.KITCHEN_STOVE, List.of(Arrays.asList(h.value().getIngredients().get(0).getItems())), List.of(1),
                     List.of(), res, steps, false, 0, key(res)));
         }
+        for (RecipeHolder<com.realcraft.casting.CastingRecipe> h : rm.getAllRecipesFor(ModRecipes.CASTING.get())) {
+            var r = h.value();
+            ItemStack[] molds = r.mold().getItems();
+            Component metal = Component.translatable("metal.realcraft." + r.metal());
+            List<Component> steps = List.of(
+                    Component.translatable("book.realcraft.step.smelt", metal),
+                    Component.translatable("book.realcraft.step.mold", molds.length > 0 ? molds[0].getHoverName() : Component.literal("?")),
+                    Component.translatable("book.realcraft.step.pour", r.amount()),
+                    Component.translatable("book.realcraft.step.take", r.result().getHoverName()),
+                    Component.translatable("book.realcraft.step.quench"));
+            all.add(new Entry(StationType.CASTING_TABLE, List.of(Arrays.asList(molds), List.of(new ItemStack(ModItems.SMELTER.get())), List.of(new ItemStack(ModItems.FAUCET.get()))),
+                    List.of(1, 1, 1), List.of(), r.result(), steps, false, 0, key(r.result()) + " литьё casting " + r.metal()));
+        }
         // alchemy summary entry
         all.add(new Entry(StationType.ALCHEMY_TABLE, List.of(List.of(new ItemStack(Items.GLASS_BOTTLE)), List.of(new ItemStack(Items.NETHER_WART)), List.of(new ItemStack(Items.BLAZE_POWDER))),
                 List.of(3, 1, 1), List.of(new ItemStack(ModItems.STONE_PESTLE.get())), new ItemStack(Items.POTION),

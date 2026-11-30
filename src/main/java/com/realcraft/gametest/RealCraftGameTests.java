@@ -294,7 +294,7 @@ public class RealCraftGameTests {
         Heat.set(glass, 1000);
         be.place(glass, 1, -1, false);
         h.succeedWhen(() -> {
-            h.assertTrue(be.getOutput().is(Items.GLASS_BOTTLE) && be.getOutput().getCount() == 3, "output: " + be.getOutput());
+            h.assertTrue(be.getOutput().is(Items.GLASS_BOTTLE) && be.getOutput().getCount() == 3, "output: " + be.getOutput() + " brew " + be.getBrew() + " stacks " + be.nonEmptyStacks() + " heat " + be.nonEmptyStacks().stream().map(Heat::get).toList());
             boolean mold = false;
             for (ItemStack s : be.nonEmptyStacks()) mold |= s.is(ModItems.BOTTLE_MOLD.get());
             h.assertTrue(mold, "mold should be returned");
@@ -384,5 +384,80 @@ public class RealCraftGameTests {
         check(h, r.unreachable().isEmpty(), "unreachable recipes: " + r.unreachable());
         check(h, r.specialised() > r.total() / 2, "too few specialised recipes: " + r.specialised());
         h.succeed();
+    }
+
+    @GameTest(template = T, timeoutTicks = 900)
+    public static void smelterFaucetCastsPickaxeHead(GameTestHelper h) {
+        BlockPos smelterPos = new BlockPos(2, 2, 3);
+        h.setBlock(new BlockPos(2, 1, 3), Blocks.STONE);
+        h.setBlock(smelterPos, ModBlocks.SMELTER.get());
+        var smelter = (com.realcraft.casting.SmelterBlockEntity) h.getBlockEntity(smelterPos);
+        // faucet on the north side of the smelter, pointing north; casting table below the faucet
+        BlockPos faucetPos = smelterPos.north();
+        h.setBlock(faucetPos, ModBlocks.FAUCET.get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.NORTH));
+        StationBlockEntity table = station(h, StationType.CASTING_TABLE, faucetPos.below());
+        var mold = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(RealCraft.id("pickaxe_head_mold"));
+        check(h, table.place(new ItemStack(mold), 1, -1, false) == 1, "mold refused");
+        check(h, smelter.addFuel(new ItemStack(Items.COAL_BLOCK)), "fuel refused");
+        check(h, smelter.insert(new ItemStack(Items.IRON_INGOT, 3), false) == 3, "ingots refused");
+        var faucet = (com.realcraft.casting.FaucetBlockEntity) h.getBlockEntity(faucetPos);
+        faucet.toggleAuto();
+        var head = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(RealCraft.id("iron_pickaxe_head"));
+        h.succeedWhen(() -> {
+            h.assertTrue(table.getOutput().is(head), "output " + table.getOutput() + ", tank " + smelter.getTank() + ", cast " + table.getCastAmount());
+            h.assertTrue(Heat.isHot(table.getOutput()), "cast part should be hot");
+            h.assertTrue(table.getSlot(0).is(mold), "mold must stay on the table");
+        });
+    }
+
+    @GameTest(template = T)
+    public static void itemsLandWhereThePlayerAims(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2, 1, 2);
+        StationBlockEntity be = station(h, StationType.CARPENTER_TABLE, pos);
+        Vec3 c = Vec3.atCenterOf(h.absolutePos(pos));
+        be.setAim(new Vec3(c.x + 0.25, c.y + 0.4, c.z - 0.2));
+        be.place(new ItemStack(Items.OAK_LOG), 1, -1, false);
+        be.clearAim();
+        float[] p = be.slotPos(0);
+        check(h, Math.abs(p[0] - 0.25f) < 0.01f && Math.abs(p[1] + 0.2f) < 0.01f, "log at " + p[0] + "," + p[1]);
+        BlockHitResult aim = new BlockHitResult(new Vec3(c.x + 0.24, c.y + 0.4, c.z - 0.19), Direction.UP, h.absolutePos(pos), false);
+        check(h, be.slotAt(aim) == 0, "cursor should pick the log");
+        h.succeed();
+    }
+
+    @GameTest(template = T, timeoutTicks = 300)
+    public static void hopperEmptiesCastingTable(GameTestHelper h) {
+        BlockPos pos = new BlockPos(2, 2, 2);
+        h.setBlock(pos.below(), Blocks.HOPPER);
+        h.setBlock(pos, ModBlocks.station(StationType.CASTING_TABLE));
+        StationBlockEntity be = (StationBlockEntity) h.getBlockEntity(pos);
+        var mold = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(RealCraft.id("ingot_mold"));
+        be.place(new ItemStack(mold), 1, -1, false);
+        check(h, be.fillMetal("iron", 100, false) == 100, "table refused iron");
+        h.succeedWhen(() -> {
+            var hopper = (net.minecraft.world.level.block.entity.HopperBlockEntity) h.getBlockEntity(pos.below());
+            boolean got = false;
+            for (int i = 0; i < hopper.getContainerSize(); i++) got |= hopper.getItem(i).is(Items.IRON_INGOT);
+            h.assertTrue(got, "hopper did not collect the ingot; table output " + be.getOutput());
+        });
+    }
+
+    @GameTest(template = T, timeoutTicks = 400)
+    public static void faucetFinishesHalfFilledMoldWithTheSameMetal(GameTestHelper h) {
+        BlockPos smelterPos = new BlockPos(2, 2, 3);
+        h.setBlock(smelterPos.below(), Blocks.STONE);
+        h.setBlock(smelterPos, ModBlocks.SMELTER.get());
+        var smelter = (com.realcraft.casting.SmelterBlockEntity) h.getBlockEntity(smelterPos);
+        BlockPos faucetPos = smelterPos.north();
+        h.setBlock(faucetPos, ModBlocks.FAUCET.get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.NORTH));
+        StationBlockEntity table = station(h, StationType.CASTING_TABLE, faucetPos.below());
+        table.place(new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(RealCraft.id("ingot_mold"))), 1, -1, false);
+        table.fillMetal("gold", 40, false);                       // half-filled with gold
+        smelter.getTank().put("iron", 500);                       // iron first in the tank
+        smelter.getTank().put("gold", 300);
+        ((com.realcraft.casting.FaucetBlockEntity) h.getBlockEntity(faucetPos)).toggleAuto();
+        h.succeedWhen(() -> h.assertTrue(table.getOutput().is(Items.GOLD_INGOT), "output " + table.getOutput() + " cast " + table.getCastMetal() + " " + table.getCastAmount()));
     }
 }

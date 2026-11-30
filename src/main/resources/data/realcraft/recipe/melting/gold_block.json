@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:gold_block"
+  },
+  "metal": "gold",
+  "amount": 900,
+  "time": 220
+}

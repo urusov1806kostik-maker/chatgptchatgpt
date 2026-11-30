@@ -91,6 +91,22 @@ public enum StationType implements StringRepresentable {
         }
     }
 
+    /** Half extents {x, z} of the area where items may be laid out freely. */
+    public float[] bounds() {
+        return switch (this) {
+            case MORTAR, POTTERY_WHEEL, MILLSTONE -> new float[]{0.12f, 0.12f};
+            case SMITHING_ANVIL -> new float[]{0.36f, 0.17f};
+            case CHOPPING_STUMP, QUENCH_TUB, FORGE -> new float[]{0.3f, 0.3f};
+            case SAWMILL -> new float[]{0.36f, 0.3f};
+            case WEAVING_LOOM -> new float[]{0.34f, 0.1f};
+            case GROUND_SPOT -> new float[]{0.4f, 0.4f};
+            default -> new float[]{0.37f, 0.34f};
+        };
+    }
+
+    /** Items can be laid freely where the player aims (not grid / fixed flask racks). */
+    public boolean freeLayout() { return !isGrid() && this != ALCHEMY_TABLE; }
+
     public static StationType byId(String id) {
         for (StationType t : values()) if (t.id().equals(id)) return t;
         return null;

@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:golden_leggings"
+  },
+  "metal": "gold",
+  "amount": 700,
+  "time": 100
+}

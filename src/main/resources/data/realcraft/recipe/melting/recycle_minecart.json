@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:minecart"
+  },
+  "metal": "iron",
+  "amount": 500,
+  "time": 120
+}

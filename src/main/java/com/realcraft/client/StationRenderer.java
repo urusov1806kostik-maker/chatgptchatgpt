@@ -112,7 +112,7 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
         for (int i = 0; i < n; i++) {
             ItemStack s = be.getSlot(i);
             if (s.isEmpty()) continue;
-            float[] off = type.slotOffset(i);
+            float[] off = be.slotPos(i);
             pose.pushPose();
             float y = type.surface;
             float ox = off[0], oz = off[1];
@@ -132,6 +132,21 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
             pose.popPose();
         }
 
+        // ---- molten metal poured into the mold
+        if (type == StationType.CASTING_TABLE && be.getCastAmount() > 0 && !anyMold3d(be, level)) {
+            com.realcraft.casting.Metal m = com.realcraft.casting.Metal.get(be.getCastMetal());
+            float fill = be.getCastNeed() <= 0 ? 0 : Math.min(1f, be.getCastAmount() / (float) be.getCastNeed());
+            float cool = be.castCoolFraction();
+            int col = m == null ? 0xFF8800 : RenderUtil.lerp(m.liquidColor(), m.solidColor(), cool);
+            float y0 = type.surface + 0.012f;
+            float yTop = y0 + 0.01f + fill * 0.05f;
+            RenderUtil.box(buf.getBuffer(RenderType.translucent()), pose.last(), -0.2f, y0, -0.12f, 0.2f, yTop, 0.12f,
+                    RenderUtil.molten(), col, 235, cool < 0.8f ? 0xF000F0 : light, 1 | 4);
+        }
+
+        // ---- ghost of the held item under the cursor ("in your hands")
+        renderGhost(be, pose, buf, light, overlay, time);
+
         // ---- finished product
         ItemStack out = be.getOutput();
         if (!out.isEmpty()) {
@@ -148,6 +163,51 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
 
         // ---- label & ghost preview when the player looks at the station
         if (isLookedAt(be)) renderInfo(be, plan, prog, pose, buf, time, light);
+    }
+
+    private void renderGhost(StationBlockEntity be, PoseStack pose, MultiBufferSource buf, int light, int overlay, float time) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !(mc.hitResult instanceof BlockHitResult bh) || mc.hitResult.getType() != HitResult.Type.BLOCK
+                || !bh.getBlockPos().equals(be.getBlockPos())) return;
+        ItemStack held = mc.player.getMainHandItem();
+        if (held.getItem() instanceof com.realcraft.item.TongsItem) held = com.realcraft.item.TongsItem.getHeld(held);
+        if (held.isEmpty() || held.getItem() instanceof com.realcraft.item.RealToolItem) return;
+        WorkPlan cur = be.currentPlan();
+        if (cur != null && cur.toolMatches(mc.player.getMainHandItem())) return;
+        if (be.place(held, 1, be.cellFromHit(bh), true) <= 0) return;
+        float x, z;
+        if (be.type.isGrid()) {
+            float[] c = be.type.slotOffset(be.cellFromHit(bh));
+            x = c[0];
+            z = c[1];
+        } else {
+            float[] l = be.localHit(bh.getLocation());
+            float[] b = be.type.bounds();
+            x = Mth.clamp(l[0], -b[0], b[0]);
+            z = Mth.clamp(l[1], -b[1], b[1]);
+        }
+        pose.pushPose();
+        pose.translate(x, be.type.surface + 0.06f + Mth.sin(time * 0.25f) * 0.015f, z);
+        pose.mulPose(Axis.XP.rotationDegrees(90));
+        float sc = be.type.isGrid() ? 0.24f : 0.4f;
+        pose.scale(sc, sc, sc);
+        items.renderStatic(held.copyWithCount(1), ItemDisplayContext.FIXED, 0xF000F0, overlay, pose, ghostBuffer(buf), be.getLevel(), 0);
+        pose.popPose();
+    }
+
+    /** Renders anything as a translucent pale ghost. */
+    private static MultiBufferSource ghostBuffer(MultiBufferSource src) {
+        return rt -> {
+            VertexConsumer d = src.getBuffer(net.minecraft.client.renderer.Sheets.translucentItemSheet());
+            return new VertexConsumer() {
+                @Override public VertexConsumer addVertex(float x, float y, float z) { d.addVertex(x, y, z); return this; }
+                @Override public VertexConsumer setColor(int r, int g, int b, int a) { d.setColor(Math.min(255, r + 40), Math.min(255, g + 40), Math.min(255, b + 60), 120); return this; }
+                @Override public VertexConsumer setUv(float u, float v) { d.setUv(u, v); return this; }
+                @Override public VertexConsumer setUv1(int u, int v) { d.setUv1(u, v); return this; }
+                @Override public VertexConsumer setUv2(int u, int v) { d.setUv2(u, v); return this; }
+                @Override public VertexConsumer setNormal(float x, float y, float z) { d.setNormal(x, y, z); return this; }
+            };
+        };
     }
 
     private static boolean isLookedAt(StationBlockEntity be) {
@@ -205,6 +265,13 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
             }
             if (block) {
                 renderBlockItem(s, baseScale, pose, buf, light, overlay, level, be.getBlockPos(), anim == WorkAction.Anim.CARVE ? p : 0f);
+            } else if (is3d(s, level)) {
+                // 3D item models (molds, plates, dough...) stand on the surface instead of lying flat
+                float sc = baseScale * 1.4f;
+                pose.translate(0, sc * 0.45f, 0);
+                pose.scale(sc, sc, sc);
+                renderStackGlow(s, ItemDisplayContext.FIXED, pose, buf, light, overlay, level, be.getBlockPos());
+                if (type == StationType.CASTING_TABLE && be.getCastAmount() > 0 && c == 0) renderMoltenInMold(be, pose, buf, light);
             } else {
                 pose.mulPose(Axis.XP.rotationDegrees(90));
                 pose.scale(baseScale, baseScale, baseScale);
@@ -212,6 +279,28 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
             }
             pose.popPose();
         }
+    }
+
+    private boolean anyMold3d(StationBlockEntity be, Level level) {
+        for (ItemStack s : be.nonEmptyStacks()) if (is3d(s, level)) return true;
+        return false;
+    }
+
+    /** Molten metal filling the cavity on top of a 3D mold (model space of the mold). */
+    private void renderMoltenInMold(StationBlockEntity be, PoseStack pose, MultiBufferSource buf, int light) {
+        com.realcraft.casting.Metal m = com.realcraft.casting.Metal.get(be.getCastMetal());
+        float fill = be.getCastNeed() <= 0 ? 0 : Math.min(1f, be.getCastAmount() / (float) be.getCastNeed());
+        float cool = be.castCoolFraction();
+        int col = m == null ? 0xFF8800 : RenderUtil.lerp(m.liquidColor(), m.solidColor(), cool);
+        float half = 0.26f * (0.5f + 0.5f * fill);
+        RenderUtil.box(buf.getBuffer(RenderType.translucent()), pose.last(), -half, -0.226f, -half * 0.8f, half, -0.214f + fill * 0.01f, half * 0.8f,
+                RenderUtil.molten(), col, 240, cool < 0.8f ? 0xF000F0 : light, 1);
+    }
+
+    private static final Map<Item, Boolean> GUI3D = new HashMap<>();
+
+    private boolean is3d(ItemStack s, Level level) {
+        return GUI3D.computeIfAbsent(s.getItem(), it -> !(it instanceof BlockItem) && items.getModel(s, level, null, 0).isGui3d());
     }
 
     /** Renders a workpiece as two halves drifting apart: the log splitting under the axe. */

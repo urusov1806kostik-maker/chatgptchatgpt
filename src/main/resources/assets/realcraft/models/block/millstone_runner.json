@@ -3,7 +3,7 @@
   "render_type": "minecraft:cutout",
   "textures": {
     "particle": "minecraft:block/smooth_stone",
-    "stone": "minecraft:block/smooth_stone",
+    "stone": "realcraft:block/millstone_top",
     "side": "minecraft:block/smooth_stone_slab_side",
     "stick": "minecraft:block/oak_log"
   },

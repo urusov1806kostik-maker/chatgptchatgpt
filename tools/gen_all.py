@@ -9,7 +9,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gen_textures, gen_assets, gen_data, gen_lang  # noqa: E402
+import gen_textures, gen_assets, gen_data, gen_lang, gen_3d  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), '..', 'src', 'main', 'resources')
 ASSETS = os.path.join(ROOT, 'assets')
@@ -18,7 +18,8 @@ DATA = os.path.join(ROOT, 'data')
 TOOLS = ['stone_hammer', 'iron_hammer', 'diamond_hammer', 'iron_saw', 'diamond_saw', 'flint_chisel', 'iron_chisel', 'diamond_chisel',
          'flint_knife', 'iron_knife', 'diamond_knife', 'iron_plane', 'diamond_plane', 'bow_drill', 'iron_drill', 'diamond_drill',
          'bone_needle', 'iron_needle', 'rolling_pin', 'stone_pestle', 'paint_brush', 'smithing_tongs', 'iron_pincers', 'flint_hatchet']
-BLOCKS = gen_assets.STATION_IDS + ['trip_hammer', 'ceramic_vase']
+BLOCKS = gen_assets.STATION_IDS + ['trip_hammer', 'ceramic_vase', 'smelter', 'faucet']
+MOLDS = [f'{k}_mold' for k in ('ingot', 'nugget', 'plate', 'pickaxe_head', 'axe_head', 'shovel_head', 'hoe_head', 'sword_blade')]
 
 
 def main():
@@ -30,10 +31,12 @@ def main():
     logo.save(os.path.join(ROOT, 'realcraft_logo.png'))
     names = sorted(items)
     gen_assets.generate(ASSETS, names, set(TOOLS), index)
+    three_d = gen_3d.generate(ASSETS, vanilla)
     en = gen_lang.generate(ASSETS)
-    item_ids = [f'realcraft:{n}' for n in names if not n.endswith('_hot') and not n.startswith('smithing_tongs_loaded')]
+    item_ids = [f'realcraft:{n}' for n in names if not n.endswith('_hot') and not n.startswith('smithing_tongs_loaded')] + [f'realcraft:{m}' for m in MOLDS]
     conv, skip, stats = gen_data.generate(DATA, vanilla, item_ids + [f'realcraft:{b}' for b in BLOCKS], BLOCKS, [f'realcraft:{t}' for t in TOOLS])
     missing = [i for i in item_ids if f'item.realcraft.{i.split(":")[1]}' not in en]
+    print(f'3D item models: {len(three_d)}')
     print(f'items: {len(item_ids)}  converted vanilla recipes: {conv}  left to workbench fallback: {skip}')
     print('recipes per station:', stats)
     if missing:

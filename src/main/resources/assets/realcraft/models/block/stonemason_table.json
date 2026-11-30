@@ -4,7 +4,7 @@
   "textures": {
     "particle": "minecraft:block/stone_bricks",
     "base": "minecraft:block/stone_bricks",
-    "top": "minecraft:block/smooth_stone",
+    "top": "realcraft:block/stonemason_top",
     "top_side": "minecraft:block/smooth_stone_slab_side",
     "log": "minecraft:block/spruce_log"
   },

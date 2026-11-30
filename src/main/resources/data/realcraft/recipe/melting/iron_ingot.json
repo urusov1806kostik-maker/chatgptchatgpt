@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:iron_ingot"
+  },
+  "metal": "iron",
+  "amount": 100,
+  "time": 50
+}

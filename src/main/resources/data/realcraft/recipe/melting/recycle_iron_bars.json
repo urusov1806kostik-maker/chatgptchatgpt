@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:iron_bars"
+  },
+  "metal": "iron",
+  "amount": 37,
+  "time": 120
+}

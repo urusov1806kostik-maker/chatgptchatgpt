@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:shears"
+  },
+  "metal": "iron",
+  "amount": 200,
+  "time": 120
+}

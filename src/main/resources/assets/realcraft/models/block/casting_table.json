@@ -4,7 +4,7 @@
   "textures": {
     "particle": "minecraft:block/smooth_stone",
     "base": "minecraft:block/stone_bricks",
-    "top": "minecraft:block/smooth_stone",
+    "top": "realcraft:block/casting_top",
     "side": "minecraft:block/smooth_stone_slab_side",
     "sand": "minecraft:block/sand"
   },

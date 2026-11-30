@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:shovel_head_mold"
+  },
+  "metal": "iron",
+  "amount": 100,
+  "result": {
+    "id": "realcraft:iron_shovel_head",
+    "count": 1
+  },
+  "time": 30,
+  "hot": true
+}

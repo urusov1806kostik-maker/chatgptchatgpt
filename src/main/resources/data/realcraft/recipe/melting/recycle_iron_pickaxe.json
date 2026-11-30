@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:iron_pickaxe"
+  },
+  "metal": "iron",
+  "amount": 300,
+  "time": 100
+}

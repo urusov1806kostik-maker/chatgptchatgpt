@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:anvil"
+  },
+  "metal": "iron",
+  "amount": 3100,
+  "time": 120
+}

@@ -30,6 +30,9 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> TRIP_HAMMER = add(ITEMS.registerSimpleBlockItem(ModBlocks.TRIP_HAMMER));
     public static final DeferredItem<BlockItem> CERAMIC_VASE = add(ITEMS.registerSimpleBlockItem(ModBlocks.CERAMIC_VASE));
 
+    public static final DeferredItem<BlockItem> SMELTER = add(ITEMS.registerSimpleBlockItem(ModBlocks.SMELTER));
+    public static final DeferredItem<BlockItem> FAUCET = add(ITEMS.registerSimpleBlockItem(ModBlocks.FAUCET));
+
     // ---- book
     public static final DeferredItem<CraftsmansBookItem> CRAFTSMANS_BOOK = add(ITEMS.registerItem("craftsmans_book", CraftsmansBookItem::new, new Item.Properties().stacksTo(1)));
 
@@ -106,6 +109,12 @@ public final class ModItems {
     public static final DeferredItem<MoldItem> PANE_MOLD = add(ITEMS.registerItem("pane_mold", MoldItem::new, new Item.Properties().stacksTo(16)));
     public static final DeferredItem<MoldItem> BLOCK_MOLD = add(ITEMS.registerItem("block_mold", MoldItem::new, new Item.Properties().stacksTo(16)));
     public static final DeferredItem<Item> MOLTEN_GLASS = simple("molten_glass");
+
+    // ---- stone casting molds (cut on the stonemason's table)
+    public static final String[] CAST_SHAPES = {"ingot", "nugget", "plate", "pickaxe_head", "axe_head", "shovel_head", "hoe_head", "sword_blade"};
+    static {
+        for (String sh : CAST_SHAPES) add(ITEMS.registerItem(sh + "_mold", MoldItem::new, new Item.Properties().stacksTo(16)));
+    }
 
     private static DeferredItem<RealToolItem> tool(String name, ToolKind kind, float eff, int durability) {
         return add(ITEMS.registerItem(name, p -> new RealToolItem(p, kind, eff), new Item.Properties().durability(durability)));

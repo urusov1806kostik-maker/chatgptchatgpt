@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:block_mold"
+  },
+  "metal": "iron",
+  "amount": 900,
+  "result": {
+    "id": "minecraft:iron_block",
+    "count": 1
+  },
+  "time": 110,
+  "hot": true
+}

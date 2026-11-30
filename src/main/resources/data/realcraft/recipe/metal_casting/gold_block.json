@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:block_mold"
+  },
+  "metal": "gold",
+  "amount": 900,
+  "result": {
+    "id": "minecraft:gold_block",
+    "count": 1
+  },
+  "time": 110,
+  "hot": true
+}

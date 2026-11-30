@@ -3,7 +3,7 @@
   "render_type": "minecraft:cutout",
   "textures": {
     "particle": "minecraft:block/dark_oak_planks",
-    "top": "minecraft:block/dark_oak_planks",
+    "top": "realcraft:block/alchemy_top",
     "leg": "minecraft:block/dark_oak_log",
     "base": "minecraft:block/brewing_stand_base",
     "iron": "minecraft:block/iron_block",

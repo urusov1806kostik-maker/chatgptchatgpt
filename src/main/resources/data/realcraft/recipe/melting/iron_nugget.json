@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:iron_nugget"
+  },
+  "metal": "iron",
+  "amount": 11,
+  "time": 10
+}

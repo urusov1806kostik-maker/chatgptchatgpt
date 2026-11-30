@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:pickaxe_head_mold"
+  },
+  "metal": "iron",
+  "amount": 300,
+  "result": {
+    "id": "realcraft:iron_pickaxe_head",
+    "count": 1
+  },
+  "time": 50,
+  "hot": true
+}

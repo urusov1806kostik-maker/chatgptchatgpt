@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "realcraft:gold_shovel_head"
+  },
+  "metal": "gold",
+  "amount": 100,
+  "time": 80
+}

@@ -25,6 +25,8 @@ public final class ClientSetup {
     public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(ModBlockEntities.STATION.get(), StationRenderer::new);
         e.registerBlockEntityRenderer(ModBlockEntities.TRIP_HAMMER.get(), TripHammerRenderer::new);
+        e.registerBlockEntityRenderer(ModBlockEntities.SMELTER.get(), SmelterRenderer::new);
+        e.registerBlockEntityRenderer(ModBlockEntities.FAUCET.get(), FaucetRenderer::new);
     }
 
     @SubscribeEvent

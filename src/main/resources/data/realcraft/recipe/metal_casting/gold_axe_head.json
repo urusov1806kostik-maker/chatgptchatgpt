@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:axe_head_mold"
+  },
+  "metal": "gold",
+  "amount": 300,
+  "result": {
+    "id": "realcraft:gold_axe_head",
+    "count": 1
+  },
+  "time": 50,
+  "hot": true
+}

@@ -87,7 +87,7 @@ public final class CommonEvents {
                 return;
             }
             if (level.isClientSide) return;
-            int cell = be.cellFromHit(e.getHitVec());
+            int cell = be.slotAt(e.getHitVec());
             ItemStack peek = be.peekTake(cell);
             if (peek.isEmpty()) return;
             if (Heat.isHot(peek) && !holdsTongs(p)) {

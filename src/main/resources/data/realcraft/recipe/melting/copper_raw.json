@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:raw_copper"
+  },
+  "metal": "copper",
+  "amount": 130,
+  "time": 70
+}

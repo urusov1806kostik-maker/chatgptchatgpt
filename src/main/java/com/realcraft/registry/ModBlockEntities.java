@@ -21,5 +21,13 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TripHammerBlockEntity>> TRIP_HAMMER = REGISTER.register("trip_hammer",
             () -> BlockEntityType.Builder.of(TripHammerBlockEntity::new, ModBlocks.TRIP_HAMMER.get()).build(null));
 
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.casting.SmelterBlockEntity>> SMELTER = REGISTER.register("smelter",
+            () -> BlockEntityType.Builder.of(com.realcraft.casting.SmelterBlockEntity::new, ModBlocks.SMELTER.get()).build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.casting.FaucetBlockEntity>> FAUCET = REGISTER.register("faucet",
+            () -> BlockEntityType.Builder.of(com.realcraft.casting.FaucetBlockEntity::new, ModBlocks.FAUCET.get()).build(null));
+
     private ModBlockEntities() {}
 }

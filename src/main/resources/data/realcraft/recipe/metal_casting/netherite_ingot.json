@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:ingot_mold"
+  },
+  "metal": "netherite",
+  "amount": 100,
+  "result": {
+    "id": "minecraft:netherite_ingot",
+    "count": 1
+  },
+  "time": 30,
+  "hot": true
+}

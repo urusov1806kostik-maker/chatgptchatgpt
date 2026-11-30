@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "realcraft:iron_sword_blade"
+  },
+  "metal": "iron",
+  "amount": 200,
+  "time": 80
+}

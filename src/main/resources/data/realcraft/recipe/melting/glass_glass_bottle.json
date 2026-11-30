@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:glass_bottle"
+  },
+  "metal": "glass",
+  "amount": 33,
+  "time": 60
+}

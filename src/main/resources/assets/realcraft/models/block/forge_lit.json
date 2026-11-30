@@ -3,7 +3,7 @@
   "render_type": "minecraft:cutout",
   "textures": {
     "particle": "minecraft:block/stone_bricks",
-    "bricks": "minecraft:block/stone_bricks",
+    "bricks": "realcraft:block/forge_bricks",
     "iron": "minecraft:block/anvil",
     "leather": "minecraft:block/brown_wool",
     "plank": "minecraft:block/oak_planks",
@@ -537,9 +537,9 @@
       "faces": {
         "north": {
           "uv": [
-            16.0,
+            15.0,
             9,
-            17.0,
+            16.0,
             13
           ],
           "texture": "#leather"
@@ -606,9 +606,9 @@
       "faces": {
         "north": {
           "uv": [
-            16.0,
+            15.0,
             10.5,
-            17.0,
+            16.0,
             11.5
           ],
           "texture": "#plank"

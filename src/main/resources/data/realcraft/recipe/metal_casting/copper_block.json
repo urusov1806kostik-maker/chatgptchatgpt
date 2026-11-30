@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:block_mold"
+  },
+  "metal": "copper",
+  "amount": 900,
+  "result": {
+    "id": "minecraft:copper_block",
+    "count": 1
+  },
+  "time": 110,
+  "hot": true
+}

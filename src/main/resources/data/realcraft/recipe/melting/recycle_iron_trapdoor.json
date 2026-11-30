@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:iron_trapdoor"
+  },
+  "metal": "iron",
+  "amount": 400,
+  "time": 120
+}

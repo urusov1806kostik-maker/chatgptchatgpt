@@ -62,6 +62,17 @@ public final class Showcase {
             new Shot(620, "09_forge_label", 6.5, -58.9, 2.6, 0f, 38f, null),
             new Shot(650, "12_hand_label", 8.5, -58.9, 1.2, 0f, 30f, null),
             new Shot(680, "10_book", 17.5, -56.0, -6.0, 0f, 24f, () -> Minecraft.getInstance().setScreen(new CraftsmansBookScreen("pickaxe"))),
+            new Shot(770, "13_casting_pour_a", 35.2, -58.7, 3.2, -90f, 18f, null),
+            new Shot(780, "13_casting_pour_b", 35.2, -58.7, 3.2, -90f, 18f, null),
+            new Shot(790, "13_casting_pour_c", 35.2, -58.7, 3.2, -90f, 18f, null),
+            new Shot(800, "13_casting_pour_d", 35.2, -58.7, 3.2, -90f, 18f, null),
+            new Shot(810, "13_casting_pour_e", 35.2, -58.7, 3.2, -90f, 18f, null),
+            new Shot(860, "14_ghost_label", 4.5, -58.9, 2.4, 0f, 40f, () -> Minecraft.getInstance().player.getInventory().selected = 8),
+            new Shot(920, "15_inventory_3d", 17.5, -56.0, -6.0, 0f, 24f, () -> {
+                server(l -> l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack().withSuppressedOutput(), "gamemode survival @a"));
+                Minecraft.getInstance().execute(() -> Minecraft.getInstance().setScreen(
+                        new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
+            }),
             new Shot(740, "11_book_anvil", 17.5, -56.0, -6.0, 0f, 24f, () -> Minecraft.getInstance().setScreen(new CraftsmansBookScreen("железная кирка"))));
 
     private static boolean worldRequested;
@@ -101,11 +112,20 @@ public final class Showcase {
                 if (s.extra != null) mc.execute(() -> {});
             }
             if (tick == s.at - 10 && s.extra != null) s.extra.run();
+            if (tick == s.at && s.name.startsWith("13")) server(l -> {
+                var sm = (com.realcraft.casting.SmelterBlockEntity) l.getBlockEntity(O.offset(37, 1, 0));
+                var fa = (com.realcraft.casting.FaucetBlockEntity) l.getBlockEntity(O.offset(37, 1, -1));
+                var tb = (StationBlockEntity) l.getBlockEntity(O.offset(37, 0, -1));
+                RealCraft.LOGGER.info("Showcase casting: smelter={} temp={} tank={} faucet={} streaming={} auto={} table cast={}/{} out={} slots={}",
+                        sm, sm == null ? 0 : sm.getTemperature(), sm == null ? null : sm.getTank(), fa, fa == null ? false : fa.isStreaming(),
+                        fa == null ? false : fa.isAuto(), tb == null ? -1 : tb.getCastAmount(), tb == null ? -1 : tb.getCastNeed(),
+                        tb == null ? null : tb.getOutput(), tb == null ? null : tb.nonEmptyStacks());
+            });
             if (tick == s.at) {
                 Screenshot.grab(mc.gameDirectory, "realcraft_" + s.name + ".png", mc.getMainRenderTarget(), c -> RealCraft.LOGGER.info("Showcase: {}", c.getString()));
             }
         }
-        if (tick == SHOTS.get(SHOTS.size() - 1).at + 20) mc.stop();
+        if (tick == SHOTS.stream().mapToInt(Shot::at).max().orElse(0) + 20) mc.stop();
     }
 
     private static ItemStack toolFor(StationType t) {
@@ -166,8 +186,13 @@ public final class Showcase {
             Heat.set(plate, 900);
             ItemStack[] bar = {tongs, ingot, plate, new ItemStack(ModItems.IRON_HAMMER.get()), new ItemStack(ModItems.IRON_SAW.get()),
                     new ItemStack(ModItems.FLINT_HATCHET.get()), new ItemStack(ModItems.CUT_DIAMOND.get()), new ItemStack(ModItems.ROLLING_PIN.get()),
-                    new ItemStack(ModItems.CRAFTSMANS_BOOK.get())};
+                    new ItemStack(Items.OAK_LOG, 16)};
             for (int i = 0; i < 9; i++) sp.getInventory().setItem(i, bar[i]);
+            String[] inv = {"stone_hammer", "iron_hammer", "diamond_hammer", "rolling_pin", "stone_pestle", "iron_plate", "gold_plate",
+                    "cut_diamond", "cut_emerald", "dough", "flat_dough", "flour", "cake_batter", "thread", "cloth", "leather_panel",
+                    "unfired_vase", "unfired_flower_pot", "ingot_mold", "pickaxe_head_mold", "axe_head_mold", "sword_blade_mold",
+                    "plate_mold", "bottle_mold", "smelter", "faucet", "iron_saw"};
+            for (int i = 0; i < inv.length && i < 27; i++) sp.getInventory().setItem(9 + i, new ItemStack(BuiltInRegistries.ITEM.get(RealCraft.id(inv[i]))));
             sp.getInventory().selected = 0;
         }
         WORKING.clear();
@@ -229,6 +254,25 @@ public final class Showcase {
         ((TripHammerBlockEntity) l.getBlockEntity(O.offset(33, 1, 0))).setTool(new ItemStack(Items.IRON_AXE));
         WORKING.add(stump2);
         l.setBlock(O.offset(35, 0, 0), ModBlocks.CERAMIC_VASE.get().defaultBlockState(), 3);
+        // smelter -> faucet -> casting table
+        l.setBlock(O.offset(37, 0, 0), Blocks.BRICKS.defaultBlockState(), 3);
+        l.setBlock(O.offset(37, 1, 0), ModBlocks.SMELTER.get().defaultBlockState(), 3);
+        var smelter = (com.realcraft.casting.SmelterBlockEntity) l.getBlockEntity(O.offset(37, 1, 0));
+        smelter.addFuel(new ItemStack(Items.COAL_BLOCK));
+        smelter.addFuel(new ItemStack(Items.COAL_BLOCK));
+        smelter.insert(new ItemStack(Items.IRON_INGOT, 64), false);
+        smelter.insert(new ItemStack(Items.IRON_INGOT, 64), false);
+        smelter.insert(new ItemStack(Items.RAW_GOLD, 4), false);
+        l.setBlock(O.offset(37, 1, -1), ModBlocks.FAUCET.get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.NORTH), 3);
+        BlockPos tablePos = O.offset(37, 0, -1);
+        l.setBlock(tablePos, ModBlocks.station(StationType.CASTING_TABLE).defaultBlockState().setValue(StationBlock.FACING, Direction.NORTH), 3);
+        ((StationBlockEntity) l.getBlockEntity(tablePos)).place(new ItemStack(BuiltInRegistries.ITEM.get(RealCraft.id("sword_blade_mold"))), 1, -1, false);
+        ((com.realcraft.casting.FaucetBlockEntity) l.getBlockEntity(O.offset(37, 1, -1))).toggleAuto();
+        // a hopper under the table collects finished castings -> fully automatic production line
+        l.setBlock(tablePos.below(), Blocks.HOPPER.defaultBlockState(), 3);
+        l.setBlock(tablePos.below().north(), Blocks.CHEST.defaultBlockState(), 3);
+
         // the hot billet in the tub, steaming
         ItemStack part = new ItemStack(BuiltInRegistries.ITEM.get(RealCraft.id("iron_sword_blade")));
         Heat.set(part, 900);

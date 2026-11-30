@@ -3,7 +3,7 @@
   "render_type": "minecraft:cutout",
   "textures": {
     "particle": "minecraft:block/terracotta",
-    "head": "minecraft:block/terracotta",
+    "head": "realcraft:block/pottery_head",
     "side": "minecraft:block/smooth_stone_slab_side"
   },
   "elements": [

@@ -1,0 +1,14 @@
+{
+  "type": "realcraft:casting",
+  "mold": {
+    "item": "realcraft:nugget_mold"
+  },
+  "metal": "iron",
+  "amount": 11,
+  "result": {
+    "id": "minecraft:iron_nugget",
+    "count": 1
+  },
+  "time": 21,
+  "hot": false
+}

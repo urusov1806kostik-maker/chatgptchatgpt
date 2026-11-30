@@ -1,0 +1,426 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "realcraft:block/faucet",
+    "b": "realcraft:block/faucet",
+    "i": "minecraft:block/iron_block",
+    "r": "minecraft:block/red_terracotta"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        6,
+        9
+      ],
+      "to": [
+        11,
+        7.5,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            8.5,
+            11,
+            10
+          ],
+          "texture": "#b"
+        },
+        "south": {
+          "uv": [
+            5,
+            8.5,
+            11,
+            10
+          ],
+          "texture": "#b"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            8.5,
+            7,
+            10
+          ],
+          "texture": "#b"
+        },
+        "west": {
+          "uv": [
+            9,
+            8.5,
+            16.0,
+            10
+          ],
+          "texture": "#b"
+        },
+        "up": {
+          "uv": [
+            5,
+            9,
+            11,
+            16.0
+          ],
+          "texture": "#b"
+        },
+        "down": {
+          "uv": [
+            5,
+            0.0,
+            11,
+            7
+          ],
+          "texture": "#b"
+        }
+      },
+      "name": "trough"
+    },
+    {
+      "from": [
+        5,
+        7.5,
+        9
+      ],
+      "to": [
+        6,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            6,
+            11,
+            8.5
+          ],
+          "texture": "#b"
+        },
+        "south": {
+          "uv": [
+            5,
+            6,
+            6,
+            8.5
+          ],
+          "texture": "#b"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            6,
+            7,
+            8.5
+          ],
+          "texture": "#b"
+        },
+        "west": {
+          "uv": [
+            9,
+            6,
+            16.0,
+            8.5
+          ],
+          "texture": "#b"
+        },
+        "up": {
+          "uv": [
+            5,
+            9,
+            6,
+            16.0
+          ],
+          "texture": "#b"
+        },
+        "down": {
+          "uv": [
+            5,
+            0.0,
+            6,
+            7
+          ],
+          "texture": "#b"
+        }
+      },
+      "name": "side"
+    },
+    {
+      "from": [
+        10,
+        7.5,
+        9
+      ],
+      "to": [
+        11,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5,
+            6,
+            6,
+            8.5
+          ],
+          "texture": "#b"
+        },
+        "south": {
+          "uv": [
+            10,
+            6,
+            11,
+            8.5
+          ],
+          "texture": "#b"
+        },
+        "east": {
+          "uv": [
+            0.0,
+            6,
+            7,
+            8.5
+          ],
+          "texture": "#b"
+        },
+        "west": {
+          "uv": [
+            9,
+            6,
+            16.0,
+            8.5
+          ],
+          "texture": "#b"
+        },
+        "up": {
+          "uv": [
+            10,
+            9,
+            11,
+            16.0
+          ],
+          "texture": "#b"
+        },
+        "down": {
+          "uv": [
+            10,
+            0.0,
+            11,
+            7
+          ],
+          "texture": "#b"
+        }
+      },
+      "name": "side"
+    },
+    {
+      "from": [
+        6.5,
+        10,
+        12
+      ],
+      "to": [
+        9.5,
+        10.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            5.5,
+            9.5,
+            6
+          ],
+          "texture": "#i"
+        },
+        "south": {
+          "uv": [
+            6.5,
+            5.5,
+            9.5,
+            6
+          ],
+          "texture": "#i"
+        },
+        "east": {
+          "uv": [
+            3,
+            5.5,
+            4,
+            6
+          ],
+          "texture": "#i"
+        },
+        "west": {
+          "uv": [
+            12,
+            5.5,
+            13,
+            6
+          ],
+          "texture": "#i"
+        },
+        "up": {
+          "uv": [
+            6.5,
+            12,
+            9.5,
+            13
+          ],
+          "texture": "#i"
+        },
+        "down": {
+          "uv": [
+            6.5,
+            3,
+            9.5,
+            4
+          ],
+          "texture": "#i"
+        }
+      },
+      "name": "valve_stem"
+    },
+    {
+      "from": [
+        5.5,
+        10.5,
+        12
+      ],
+      "to": [
+        10.5,
+        11.5,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            4.5,
+            10.5,
+            5.5
+          ],
+          "texture": "#r"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            4.5,
+            10.5,
+            5.5
+          ],
+          "texture": "#r"
+        },
+        "east": {
+          "uv": [
+            3,
+            4.5,
+            4,
+            5.5
+          ],
+          "texture": "#r"
+        },
+        "west": {
+          "uv": [
+            12,
+            4.5,
+            13,
+            5.5
+          ],
+          "texture": "#r"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            12,
+            10.5,
+            13
+          ],
+          "texture": "#r"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            3,
+            10.5,
+            4
+          ],
+          "texture": "#r"
+        }
+      },
+      "name": "valve_handle"
+    },
+    {
+      "from": [
+        6,
+        5,
+        9
+      ],
+      "to": [
+        10,
+        6,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            10,
+            10,
+            11
+          ],
+          "texture": "#b"
+        },
+        "south": {
+          "uv": [
+            6,
+            10,
+            10,
+            11
+          ],
+          "texture": "#b"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            10,
+            7,
+            11
+          ],
+          "texture": "#b"
+        },
+        "west": {
+          "uv": [
+            9,
+            10,
+            10.5,
+            11
+          ],
+          "texture": "#b"
+        },
+        "up": {
+          "uv": [
+            6,
+            9,
+            10,
+            10.5
+          ],
+          "texture": "#b"
+        },
+        "down": {
+          "uv": [
+            6,
+            5.5,
+            10,
+            7
+          ],
+          "texture": "#b"
+        }
+      },
+      "name": "lip"
+    }
+  ]
+}

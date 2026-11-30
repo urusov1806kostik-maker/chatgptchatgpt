@@ -1,0 +1,9 @@
+{
+  "type": "realcraft:melting",
+  "input": {
+    "item": "minecraft:iron_chestplate"
+  },
+  "metal": "iron",
+  "amount": 800,
+  "time": 100
+}

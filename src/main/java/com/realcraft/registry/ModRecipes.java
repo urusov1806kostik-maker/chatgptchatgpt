@@ -17,5 +17,14 @@ public final class ModRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<WorkingRecipe>> WORKING_SERIALIZER =
             SERIALIZERS.register("working", WorkingRecipe.Serializer::new);
 
+    public static final DeferredHolder<RecipeType<?>, RecipeType<com.realcraft.casting.MeltingRecipe>> MELTING =
+            TYPES.register("melting", () -> RecipeType.simple(RealCraft.id("melting")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.realcraft.casting.MeltingRecipe>> MELTING_SERIALIZER =
+            SERIALIZERS.register("melting", com.realcraft.casting.MeltingRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<com.realcraft.casting.CastingRecipe>> CASTING =
+            TYPES.register("casting", () -> RecipeType.simple(RealCraft.id("casting")));
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<com.realcraft.casting.CastingRecipe>> CASTING_SERIALIZER =
+            SERIALIZERS.register("casting", com.realcraft.casting.CastingRecipe.Serializer::new);
+
     private ModRecipes() {}
 }

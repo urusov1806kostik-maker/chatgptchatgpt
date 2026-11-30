@@ -31,6 +31,12 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> CERAMIC_VASE = BLOCKS.registerBlock("ceramic_vase", com.realcraft.station.VaseBlock::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.6f).sound(SoundType.DECORATED_POT).noOcclusion());
 
+    public static final DeferredBlock<com.realcraft.casting.SmelterBlock> SMELTER = BLOCKS.registerBlock("smelter", com.realcraft.casting.SmelterBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(3.5f).sound(SoundType.STONE).requiresCorrectToolForDrops()
+                    .lightLevel(s -> s.getValue(BlockStateProperties.LIT) ? 13 : 0));
+    public static final DeferredBlock<com.realcraft.casting.FaucetBlock> FAUCET = BLOCKS.registerBlock("faucet", com.realcraft.casting.FaucetBlock::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(2f).sound(SoundType.STONE).noOcclusion());
+
     private static BlockBehaviour.Properties props(StationType t) {
         BlockBehaviour.Properties p = BlockBehaviour.Properties.of().noOcclusion().pushReaction(PushReaction.BLOCK);
         switch (t) {
