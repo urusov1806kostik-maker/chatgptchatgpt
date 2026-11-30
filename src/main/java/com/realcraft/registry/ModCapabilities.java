@@ -14,6 +14,7 @@ public final class ModCapabilities {
     public static void register(RegisterCapabilitiesEvent e) {
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.STATION.get(), (be, side) -> new Handler(be));
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.SMELTER.get(), (be, side) -> new SmelterHandler(be));
+        e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.PACKAGE.get(), (be, side) -> be.handler);
         e.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.STORAGE.get(), (be, side) -> new IItemHandler() {
             @Override public int getSlots() { return be.size(); }
             @Override public ItemStack getStackInSlot(int i) { return be.get(i); }

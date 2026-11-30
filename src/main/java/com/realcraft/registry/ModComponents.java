@@ -14,8 +14,16 @@ public final class ModComponents {
     public static final DeferredRegister.DataComponents REGISTER = DeferredRegister.createDataComponents(net.minecraft.core.registries.Registries.DATA_COMPONENT_TYPE, RealCraft.MODID);
 
     /** Item temperature in °C. */
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HEAT = REGISTER.registerComponentType("heat",
-            b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.realcraft.data.HeatState>> HEAT = REGISTER.registerComponentType("heat",
+            b -> b.persistent(com.realcraft.data.HeatState.CODEC).networkSynchronized(com.realcraft.data.HeatState.STREAM));
+
+    /** Package state: closed, label, sender/recipient, seal, gift wrap (contents use minecraft:container). */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<com.realcraft.packaging.PackageInfo>> PACKAGE = REGISTER.registerComponentType("package",
+            b -> b.persistent(com.realcraft.packaging.PackageInfo.CODEC).networkSynchronized(com.realcraft.packaging.PackageInfo.STREAM));
+
+    /** Metal that was heated past its limit (burnt): it forges into lower-quality work. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> OVERHEATED = REGISTER.registerComponentType("overheated",
+            b -> b.persistent(Unit.CODEC).networkSynchronized(StreamCodec.unit(Unit.INSTANCE)));
 
     /** Ingredient was ground in a mortar (required for alchemy). */
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Unit>> GROUND = REGISTER.registerComponentType("ground",

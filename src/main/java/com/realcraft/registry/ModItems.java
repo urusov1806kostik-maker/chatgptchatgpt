@@ -157,6 +157,15 @@ public final class ModItems {
         for (var k : com.realcraft.jewelry.JewelryItem.Kind.values())
             JEWELRY.put(k, add(ITEMS.registerItem(k.name().toLowerCase(), p -> new com.realcraft.jewelry.JewelryItem(p, k), new Item.Properties().stacksTo(1))));
     }
+    public static final Map<com.realcraft.packaging.PackageType, DeferredItem<com.realcraft.packaging.PackageItem>> PACKAGES = new java.util.EnumMap<>(com.realcraft.packaging.PackageType.class);
+    static {
+        for (var t : com.realcraft.packaging.PackageType.values())
+            PACKAGES.put(t, add(ITEMS.registerItem(t.id(), p -> new com.realcraft.packaging.PackageItem(ModBlocks.PACKAGES.get(t).get(), p), new Item.Properties().stacksTo(16))));
+    }
+    public static final DeferredItem<Item> SHIPPING_LABEL = simple("shipping_label");
+    public static final DeferredItem<Item> WAX_SEAL = simple("wax_seal");
+    public static final DeferredItem<com.realcraft.packaging.GiftPaperItem> GIFT_PAPER = add(ITEMS.registerItem("gift_paper", com.realcraft.packaging.GiftPaperItem::new, new Item.Properties()));
+    public static final DeferredItem<com.realcraft.heat.ThermometerItem> THERMOMETER = add(ITEMS.registerItem("thermometer", com.realcraft.heat.ThermometerItem::new, new Item.Properties().stacksTo(1)));
     public static final DeferredItem<com.realcraft.tools.CustomToolItems.Pickaxe> CUSTOM_PICKAXE = add(ITEMS.registerItem("custom_pickaxe", com.realcraft.tools.CustomToolItems.Pickaxe::new, new Item.Properties().durability(250)));
     public static final DeferredItem<com.realcraft.tools.CustomToolItems.Axe> CUSTOM_AXE = add(ITEMS.registerItem("custom_axe", com.realcraft.tools.CustomToolItems.Axe::new, new Item.Properties().durability(250)));
     public static final DeferredItem<com.realcraft.tools.CustomToolItems.Shovel> CUSTOM_SHOVEL = add(ITEMS.registerItem("custom_shovel", com.realcraft.tools.CustomToolItems.Shovel::new, new Item.Properties().durability(250)));

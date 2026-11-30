@@ -1,0 +1,27 @@
+{
+  "type": "realcraft:working",
+  "station": "painter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:paper",
+      "count": 2
+    },
+    {
+      "item": "minecraft:blue_dye",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/paint_brushes"
+  },
+  "action": "paint",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:gift_paper",
+    "count": 2,
+    "components": {
+      "realcraft:variant": "blue"
+    }
+  },
+  "category": "packaging"
+}

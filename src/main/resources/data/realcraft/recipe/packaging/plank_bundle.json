@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "tag": "minecraft:wooden_slabs",
+      "count": 2
+    },
+    {
+      "item": "realcraft:cordage",
+      "count": 1
+    }
+  ],
+  "action": "bind",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:plank_bundle",
+    "count": 1
+  },
+  "category": "packaging"
+}

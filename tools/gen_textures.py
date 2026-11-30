@@ -517,9 +517,9 @@ def hot_tint(img):
             if a == 0:
                 continue
             lum = (r * 0.3 + g * 0.59 + b * 0.11) / 255
-            nr = int(min(255, 140 + lum * 140))
-            ng = int(min(255, 30 + lum * 190))
-            nb = int(min(255, 5 + lum * 80))
+            nr = int(min(255, 215 + lum * 45))
+            ng = int(min(255, 175 + lum * 85))
+            nb = int(min(255, 95 + lum * 150))
             px[x, y] = (nr, ng, nb, a)
     return out
 

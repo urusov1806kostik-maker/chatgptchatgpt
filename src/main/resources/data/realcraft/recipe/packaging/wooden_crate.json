@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 6
+    },
+    {
+      "item": "minecraft:iron_nugget",
+      "count": 2
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/hammers"
+  },
+  "action": "join",
+  "work": 8.0,
+  "result": {
+    "id": "realcraft:wooden_crate",
+    "count": 1
+  },
+  "category": "packaging"
+}

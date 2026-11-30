@@ -42,6 +42,8 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.construction.ConstructionBlockEntity>> CONSTRUCTION = REGISTER.register("construction",
             () -> BlockEntityType.Builder.of(com.realcraft.construction.ConstructionBlockEntity::new, ModBlocks.CONSTRUCTION.get()).build(null));
     @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.packaging.PackageBlockEntity>> PACKAGE = REGISTER.register("package",
+            () -> BlockEntityType.Builder.of(com.realcraft.packaging.PackageBlockEntity::new, ModBlocks.PACKAGES.values().stream().map(d -> (Block) d.get()).toArray(Block[]::new)).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.realcraft.storage.StorageBlockEntity>> STORAGE = REGISTER.register("storage",
             () -> BlockEntityType.Builder.of(com.realcraft.storage.StorageBlockEntity::new, ModBlocks.STORAGE.values().stream().map(d -> (Block) d.get()).toArray(Block[]::new)).build(null));
     @SuppressWarnings("DataFlowIssue")

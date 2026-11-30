@@ -150,34 +150,7 @@ public final class CommonEvents {
                 || p.getMainHandItem().getItem() instanceof TongsItem || p.getOffhandItem().getItem() instanceof TongsItem;
     }
 
-    // ---------------------------------------------------------------- hot items cool down & burn
-    @SubscribeEvent
-    public static void onPlayerTick(PlayerTickEvent.Post e) {
-        Player p = e.getEntity();
-        if (p.level().isClientSide || p.tickCount % 10 != 0) return;
-        boolean tongs = holdsTongs(p);
-        boolean burn = false;
-        var inv = p.getInventory();
-        for (int i = 0; i < inv.getContainerSize(); i++) {
-            ItemStack s = inv.getItem(i);
-            if (s.isEmpty()) continue;
-            if (s.getItem() instanceof TongsItem) {
-                ItemStack h = TongsItem.getHeld(s);
-                if (!h.isEmpty() && h.has(ModComponents.HEAT.get())) {
-                    Heat.approach(h, Heat.AMBIENT, 8);
-                    TongsItem.setHeld(s, h);
-                }
-                continue;
-            }
-            if (!s.has(ModComponents.HEAT.get())) continue;
-            if (Heat.isHot(s)) burn = true;
-            Heat.approach(s, Heat.AMBIENT, 15);
-        }
-        if (burn && !tongs && RCConfig.HOT_ITEMS_BURN.get() && !p.isCreative() && !p.isInWater()) {
-            p.hurt(p.level().damageSources().hotFloor(), 1.0f);
-            p.displayClientMessage(Component.translatable("message.realcraft.burning"), true);
-        }
-    }
+    // hot items cooling & burning: see com.realcraft.heat.HeatEvents
 
     @SubscribeEvent
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {

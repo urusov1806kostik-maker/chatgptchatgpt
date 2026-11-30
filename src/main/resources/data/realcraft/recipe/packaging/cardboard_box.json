@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:paper",
+      "count": 4
+    },
+    {
+      "item": "realcraft:paper_pulp",
+      "count": 1
+    }
+  ],
+  "action": "press",
+  "work": 4.0,
+  "result": {
+    "id": "realcraft:cardboard_box",
+    "count": 1
+  },
+  "category": "packaging"
+}

@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "tag": "minecraft:logs",
+      "count": 1
+    },
+    {
+      "item": "realcraft:cordage",
+      "count": 2
+    }
+  ],
+  "action": "bind",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:log_bundle",
+    "count": 1
+  },
+  "category": "packaging"
+}

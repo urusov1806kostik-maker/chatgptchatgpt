@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "item": "minecraft:paper",
+      "count": 1
+    },
+    {
+      "item": "minecraft:string",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/knives"
+  },
+  "action": "cut",
+  "work": 2.0,
+  "result": {
+    "id": "realcraft:shipping_label",
+    "count": 4
+  },
+  "category": "packaging"
+}

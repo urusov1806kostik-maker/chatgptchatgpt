@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "weaving_loom",
+  "ingredients": [
+    {
+      "item": "minecraft:stick",
+      "count": 4
+    },
+    {
+      "item": "minecraft:wheat",
+      "count": 4
+    }
+  ],
+  "action": "weave",
+  "work": 5.0,
+  "result": {
+    "id": "realcraft:wicker_basket",
+    "count": 1
+  },
+  "category": "packaging"
+}

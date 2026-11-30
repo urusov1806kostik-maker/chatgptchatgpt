@@ -15,6 +15,9 @@ public final class RCConfig {
             BELT, LIQUIDS, DRYING, PAINTING, ENGRAVING, VISES, MACHINES, JEWELRY, CUSTOM_TOOLS, COOP, PHYSICAL_BUILDING, SNEAK_INSTANT_BUILD,
             HAND_ANIMATIONS;
     public static final ModConfigSpec.DoubleValue QUALITY_DIFFICULTY, JEWELRY_EFFECTS, FAST_BUILD, MACHINE_SPEED;
+    // Temperature & Packaging
+    public static final ModConfigSpec.BooleanValue ENV_COOLING, OVERHEATING, HEAT_PARTICLES, PACKAGING, HEAVY_CARRY, CARGO;
+    public static final ModConfigSpec.DoubleValue COOLING_SPEED;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -61,6 +64,17 @@ public final class RCConfig {
         b.push("heat");
         HOT_ITEMS_BURN = b.comment("Hot metal in your inventory burns you unless you hold smithing tongs.")
                 .define("hotItemsBurn", true);
+        ENV_COOLING = b.comment("Cooling depends on the surroundings: faster outdoors, in rain, in cold biomes and in water, slower near fire.")
+                .define("environmentalCooling", true);
+        COOLING_SPEED = b.comment("Global cooling speed multiplier.").defineInRange("coolingSpeed", 1.0, 0.1, 10.0);
+        OVERHEATING = b.comment("Metal heated past its limit (e.g. iron > 1300°C, gold > 1080°C) burns and forges into lower quality.")
+                .define("overheating", true);
+        HEAT_PARTICLES = b.comment("Smoke, sparks and steam from hot items in the world and in hands.").define("heatParticles", true);
+        b.pop();
+        b.push("packaging");
+        PACKAGING = b.comment("Physical packaging: bags, sacks, boxes, crates, barrels, baskets, bundles and rolls.").define("packaging", true);
+        HEAVY_CARRY = b.comment("Full crates, barrels and bundles are carried with both hands and slow you down.").define("heavyCarry", true);
+        CARGO = b.comment("Packages can be loaded onto boats and minecarts (Sneak + RMB).").define("cargo", true);
         b.pop();
         SPEC = b.build();
     }

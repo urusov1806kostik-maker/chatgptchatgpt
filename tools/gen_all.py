@@ -9,7 +9,7 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-import gen_textures, gen_assets, gen_data, gen_lang, gen_3d, gen_v2  # noqa: E402
+import gen_textures, gen_assets, gen_data, gen_lang, gen_3d, gen_v2, gen_v3  # noqa: E402
 
 gen_assets.STATION_IDS += gen_v2.STATIONS_V2
 
@@ -35,11 +35,13 @@ def main():
     gen_assets.generate(ASSETS, names, set(TOOLS), index)
     three_d = gen_3d.generate(ASSETS, vanilla)
     gen_lang.NAMES.update(gen_v2.LANG)
+    gen_lang.NAMES.update(gen_v3.LANG)
     en = gen_lang.generate(ASSETS)
     item_ids = [f'realcraft:{n}' for n in names if not n.endswith('_hot') and not n.startswith('smithing_tongs_loaded')] + [f'realcraft:{m}' for m in MOLDS]
     conv, skip, stats = gen_data.generate(DATA, vanilla, item_ids + [f'realcraft:{b}' for b in BLOCKS], BLOCKS, [f'realcraft:{t}' for t in TOOLS])
     v2 = gen_v2.generate(ASSETS, DATA, vanilla)
     item_ids += [f'realcraft:{n}' for n in v2]
+    item_ids += [f'realcraft:{n}' for n in gen_v3.generate(ASSETS, DATA, vanilla)]
     missing = [i for i in item_ids if f'item.realcraft.{i.split(":")[1]}' not in en]
     print(f'3D item models: {len(three_d)}')
     print(f'items: {len(item_ids)}  converted vanilla recipes: {conv}  left to workbench fallback: {skip}')

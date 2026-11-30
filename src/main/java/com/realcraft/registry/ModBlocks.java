@@ -58,6 +58,19 @@ public final class ModBlocks {
                     .mapColor(metal ? MapColor.METAL : MapColor.WOOD).strength(1.5f).sound(metal ? SoundType.METAL : SoundType.WOOD).noOcclusion()));
         }
     }
+    public static final Map<com.realcraft.packaging.PackageType, DeferredBlock<com.realcraft.packaging.PackageBlock>> PACKAGES = new java.util.EnumMap<>(com.realcraft.packaging.PackageType.class);
+    static {
+        for (com.realcraft.packaging.PackageType t : com.realcraft.packaging.PackageType.values()) {
+            SoundType snd = switch (t) {
+                case WOODEN_CRATE, PACKING_BARREL, PLANK_BUNDLE, LOG_BUNDLE -> SoundType.WOOD;
+                case INGOT_BUNDLE -> SoundType.METAL;
+                case CLOTH_SACK, CLOTH_ROLL, LEATHER_BAG, WICKER_BASKET -> SoundType.WOOL;
+                default -> SoundType.SCAFFOLDING;
+            };
+            PACKAGES.put(t, BLOCKS.registerBlock(t.id(), p -> new com.realcraft.packaging.PackageBlock(t, p), BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD).strength(t.heavy ? 1.2f : 0.5f).sound(snd).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+        }
+    }
     private static BlockBehaviour.Properties kin(MapColor c, SoundType s) { return BlockBehaviour.Properties.of().mapColor(c).strength(2f).sound(s).noOcclusion(); }
     public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.Shaft> SHAFT = BLOCKS.registerBlock("shaft", com.realcraft.kinetic.KineticBlocks.Shaft::new, kin(MapColor.WOOD, SoundType.WOOD));
     public static final DeferredBlock<com.realcraft.kinetic.KineticBlocks.Gear> WOODEN_GEAR = BLOCKS.registerBlock("wooden_gear", com.realcraft.kinetic.KineticBlocks.Gear::new, kin(MapColor.WOOD, SoundType.WOOD));

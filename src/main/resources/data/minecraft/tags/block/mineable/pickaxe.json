@@ -25,6 +25,7 @@
     "realcraft:press",
     "realcraft:auto_hammer",
     "realcraft:drill_press",
-    "realcraft:mixer"
+    "realcraft:mixer",
+    "realcraft:ingot_bundle"
   ]
 }

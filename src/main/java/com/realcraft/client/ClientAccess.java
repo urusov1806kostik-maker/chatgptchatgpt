@@ -15,6 +15,10 @@ public final class ClientAccess {
         Minecraft.getInstance().setScreen(new EngravingScreen(pos));
     }
 
+    public static void openPackageLabel(net.minecraft.core.BlockPos pos) {
+        Minecraft.getInstance().setScreen(new PackageLabelScreen(pos));
+    }
+
     public static void openBook(@Nullable String search) {
         Minecraft.getInstance().setScreen(new CraftsmansBookScreen(search));
     }

@@ -1,0 +1,21 @@
+{
+  "type": "realcraft:working",
+  "station": "carpenter_table",
+  "ingredients": [
+    {
+      "tag": "minecraft:planks",
+      "count": 2
+    },
+    {
+      "item": "realcraft:leather_strip",
+      "count": 2
+    }
+  ],
+  "action": "bind",
+  "work": 3.0,
+  "result": {
+    "id": "realcraft:ingot_bundle",
+    "count": 1
+  },
+  "category": "packaging"
+}

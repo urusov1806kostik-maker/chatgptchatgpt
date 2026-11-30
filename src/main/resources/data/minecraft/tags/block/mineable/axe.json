@@ -31,6 +31,16 @@
     "realcraft:conveyor",
     "realcraft:painted_planks",
     "realcraft:painted_door",
-    "realcraft:construction"
+    "realcraft:construction",
+    "realcraft:paper_bag",
+    "realcraft:cloth_sack",
+    "realcraft:leather_bag",
+    "realcraft:cardboard_box",
+    "realcraft:wooden_crate",
+    "realcraft:packing_barrel",
+    "realcraft:wicker_basket",
+    "realcraft:plank_bundle",
+    "realcraft:log_bundle",
+    "realcraft:cloth_roll"
   ]
 }

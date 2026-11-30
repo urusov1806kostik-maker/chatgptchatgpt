@@ -1,0 +1,24 @@
+{
+  "type": "realcraft:working",
+  "station": "sewing_table",
+  "ingredients": [
+    {
+      "item": "realcraft:cloth",
+      "count": 2
+    },
+    {
+      "item": "realcraft:thread",
+      "count": 1
+    }
+  ],
+  "tool": {
+    "tag": "realcraft:tools/needles"
+  },
+  "action": "sew",
+  "work": 5.0,
+  "result": {
+    "id": "realcraft:cloth_sack",
+    "count": 1
+  },
+  "category": "packaging"
+}

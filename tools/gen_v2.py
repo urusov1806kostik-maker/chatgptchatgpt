@@ -81,7 +81,8 @@ def hot_variant(img, glow):
             if a == 0:
                 continue
             l = (r * 0.3 + g * 0.59 + b * 0.11) / 255
-            px[x, y] = (min(255, int(glow[0] * (0.55 + l * 0.6))), min(255, int(glow[1] * (0.35 + l * 0.75))), min(255, int(glow[2] * (0.2 + l * 0.8))), a)
+            # bright, nearly white-hot base with a hint of the alloy's own hue; tinted by temperature in game
+            px[x, y] = (min(255, int(205 + l * 50)), min(255, int(170 + l * 70 + (glow[1] - 180) * 0.15)), min(255, int(90 + l * 140 + (glow[2] - 120) * 0.2)), a)
     return out
 
 

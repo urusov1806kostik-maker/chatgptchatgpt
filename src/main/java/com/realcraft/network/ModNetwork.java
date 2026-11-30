@@ -30,6 +30,9 @@ public final class ModNetwork {
         r.playToServer(Payloads.SelectBeltTool.TYPE, Payloads.SelectBeltTool.CODEC, (p, c) -> c.enqueueWork(() -> selectTool((ServerPlayer) c.player(), p.slot())));
         r.playToServer(Payloads.HoldStation.TYPE, Payloads.HoldStation.CODEC, (p, c) -> c.enqueueWork(() -> hold((ServerPlayer) c.player(), p)));
         r.playToServer(Payloads.Engrave.TYPE, Payloads.Engrave.CODEC, (p, c) -> c.enqueueWork(() -> engrave((ServerPlayer) c.player(), p)));
+        r.playToServer(com.realcraft.packaging.PackagePayloads.Label.TYPE, com.realcraft.packaging.PackagePayloads.Label.CODEC, com.realcraft.packaging.PackageEvents::onLabel);
+        r.playToClient(com.realcraft.packaging.PackagePayloads.Cargo.TYPE, com.realcraft.packaging.PackagePayloads.Cargo.CODEC,
+                (p, c) -> c.enqueueWork(() -> com.realcraft.client.CargoClient.set(p.entityId(), p.stack())));
         r.playToServer(Payloads.SignBlueprint.TYPE, Payloads.SignBlueprint.CODEC, (p, c) -> c.enqueueWork(() -> sign((ServerPlayer) c.player(), p)));
     }
 

@@ -780,6 +780,7 @@ public class StationBlockEntity extends BlockEntity {
             for (ItemStack st : nonEmptyStacks()) {
                 if (com.realcraft.quality.QualityRules.qualifies(st) || st.has(ModComponents.QUALITY.get())) { qs += com.realcraft.quality.Quality.of(st).ordinal(); qn++; }
                 if (st.is(ModItems.SEASONED_TIMBER.get()) || st.has(ModComponents.DRIED.get())) ctx.bonuses = 1;
+                if (Heat.isOverheated(st)) ctx.overheated = true;
             }
             if (qn > 0) ctx.partsQuality = qs / qn;
             com.realcraft.quality.Quality.apply(res, ctx.compute());
@@ -962,7 +963,7 @@ public class StationBlockEntity extends BlockEntity {
             case TUB -> be.tubTick();
             case CASTING -> be.castTick();
             case DRYER -> be.dryTick();
-            default -> be.coolTick(3);
+            default -> be.coolTick();
         };
         if (changed) be.syncDirty = true;
         if (be.syncDirty && level.getGameTime() % (be.type == StationType.CASTING_TABLE ? 3 : 10) == 0) {
@@ -978,11 +979,22 @@ public class StationBlockEntity extends BlockEntity {
         if (be.spinSpeed < 0.05f) be.spinSpeed = 0;
     }
 
-    private boolean coolTick(int rate) {
-        boolean ch = false;
-        for (ItemStack s : items) if (!s.isEmpty() && s.has(ModComponents.HEAT.get())) ch |= Heat.approach(s, Heat.AMBIENT, rate);
-        if (!output.isEmpty() && output.has(ModComponents.HEAT.get())) ch |= Heat.approach(output, Heat.AMBIENT, rate);
-        if (ch) cachedPlans = null;
+    /**
+     * Hot items on a station cool lazily (see {@link Heat}); once a second they are told how fast this spot cools
+     * (an anvil draws heat out quicker), and plans are refreshed because they depend on the workpiece temperature.
+     */
+    private boolean coolTick() {
+        if ((level.getGameTime() + worldPosition.asLong()) % 20 != 0) return false;
+        boolean any = false, ch = false;
+        float rate = -1;
+        for (int i = -1; i < items.size(); i++) {
+            ItemStack s = i < 0 ? output : items.get(i);
+            if (s.isEmpty() || !s.has(ModComponents.HEAT.get())) continue;
+            if (rate < 0) rate = Heat.envRate(level, worldPosition, false) * (type == StationType.SMITHING_ANVIL || type == StationType.SMITH_VISE ? 1.6f : 1f);
+            ch |= Heat.setRate(s, rate);
+            any = true;
+        }
+        if (any) cachedPlans = null;
         return ch;
     }
 
@@ -999,6 +1011,10 @@ public class StationBlockEntity extends BlockEntity {
             ItemStack s = items.get(i);
             if (s.isEmpty()) { timers[i] = 0; continue; }
             ch |= Heat.approach(s, temperature, 7);
+            if (Heat.checkOverheat(s)) {
+                level.playSound(null, worldPosition, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.5f, 0.6f);
+                if (level instanceof ServerLevel sl) sl.sendParticles(ModParticles.SPARK.get(), worldPosition.getX() + 0.5, worldPosition.getY() + 1.0, worldPosition.getZ() + 0.5, 16, 0.2, 0.1, 0.2, 0.15);
+            }
             RecipeHolder<WorkingRecipe> h = RecipeIndex.singleInput(level.getRecipeManager(), StationType.FORGE, s);
             if (h != null && Heat.get(s) >= h.value().heat()) {
                 timers[i]++;
@@ -1212,6 +1228,7 @@ public class StationBlockEntity extends BlockEntity {
         }
         if (water > 0) {
             Heat.approach(s, Heat.AMBIENT, 45);
+            Heat.setRate(s, Heat.RATE_WATER);
             if (level instanceof ServerLevel sl && level.getGameTime() % 3 == 0) {
                 Vec3 c = surfaceCenter();
                 sl.sendParticles(ModParticles.STEAM.get(), c.x, c.y, c.z, 3, 0.15, 0.02, 0.15, 0.03);
@@ -1233,7 +1250,7 @@ public class StationBlockEntity extends BlockEntity {
                 if (level.random.nextInt(4) == 0) water--;
             }
         } else {
-            Heat.approach(s, Heat.AMBIENT, 2);
+            if ((level.getGameTime() + worldPosition.asLong()) % 20 == 0) Heat.setRate(s, Heat.envRate(level, worldPosition, false));
         }
         cachedPlans = null;
         return true;
@@ -1319,7 +1336,7 @@ public class StationBlockEntity extends BlockEntity {
     private boolean castTick() {
         if (metalCastTick()) return true;
         WorkingRecipe r = castingRecipe();
-        boolean ch = coolTick(2);
+        boolean ch = coolTick();
         if (r == null) {
             if (brew != 0) { brew = 0; ch = true; }
             return ch;

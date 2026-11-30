@@ -467,8 +467,8 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
         pose.translate(-0.5, 0, -0.5);
         int heat = Heat.get(s);
         int glow = Heat.glowColor(heat);
-        MultiBufferSource b = glow >= 0 ? TintedBuffers.tint(buf, glow, Heat.glowStrength(heat), true) : buf;
-        blocks.renderSingleBlock(st, pose, b, glow >= 0 ? 0xF000F0 : light, overlay, ModelData.EMPTY, null);
+        MultiBufferSource b = glow >= 0 ? TintedBuffers.tint(buf, glow, Heat.glowStrength(heat), Heat.emissive(heat)) : buf;
+        blocks.renderSingleBlock(st, pose, b, Heat.emissive(heat) ? 0xF000F0 : light, overlay, ModelData.EMPTY, null);
         if (crack > 0.05f) {
             int stage = Mth.clamp((int) (crack * 10f), 0, 9);
             VertexConsumer vc = new SheetedDecalTextureGenerator(buf.getBuffer(ModelBakery.DESTROY_TYPES.get(stage)), pose.last(), 1.0f);
@@ -480,8 +480,8 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
     private void renderStackGlow(ItemStack s, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buf, int light, int overlay, Level level, BlockPos pos) {
         int heat = Heat.get(s);
         int glow = Heat.glowColor(heat);
-        if (glow >= 0) {
-            items.renderStatic(s, ctx, 0xF000F0, overlay, pose, TintedBuffers.tint(buf, glow, Heat.glowStrength(heat), true), level, (int) pos.asLong());
+        if (Heat.emissive(heat)) {
+            items.renderStatic(s, ctx, 0xF000F0, overlay, pose, TintedBuffers.tint(buf, glow, Heat.glowStrength(heat) * 0.5f, true), level, (int) pos.asLong());
         } else {
             items.renderStatic(s, ctx, light, overlay, pose, buf, level, (int) pos.asLong());
         }

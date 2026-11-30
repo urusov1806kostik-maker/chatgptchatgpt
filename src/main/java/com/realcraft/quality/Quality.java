@@ -54,6 +54,8 @@ public enum Quality {
         public boolean clamped, helper;
         public float partsQuality = -1f;
         public int bonuses;
+        /** A workpiece was burnt in the forge (heated past its limit). */
+        public boolean overheated;
 
         public Quality compute() {
             float score = 1f;
@@ -73,6 +75,7 @@ public enum Quality {
             if (helper) score += 0.5f;
             if (partsQuality >= 0) score += (partsQuality - 1f) * 0.5f;
             score += bonuses * 0.25f;
+            if (overheated) score -= 1.1f;   // about one quality grade
             score -= (RCConfig.QUALITY_DIFFICULTY.get().floatValue() - 1f) * 0.5f;
             if (score < 0.5f) return LOW;
             if (score < 1.6f) return NORMAL;

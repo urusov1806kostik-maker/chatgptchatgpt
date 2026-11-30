@@ -55,10 +55,11 @@ public final class HandAnimations {
         ps.popPose();
     }
 
-    enum Pose { NONE, HOLD_WORKPIECE, BOTH_HOLD, KNEAD, CRANK, POUR, BOW, TONGS_CARRY }
+    enum Pose { NONE, HOLD_WORKPIECE, BOTH_HOLD, KNEAD, CRANK, POUR, BOW, TONGS_CARRY, CARRY }
 
     static Pose pose(AbstractClientPlayer p, ItemStack main) {
         Minecraft mc = Minecraft.getInstance();
+        if (com.realcraft.packaging.PackageRules.isHeavyLoad(main) && com.realcraft.RCConfig.HEAVY_CARRY.get()) return Pose.CARRY;
         if (ClientKeys.holding) return Pose.BOTH_HOLD;
         if (p.isUsingItem() && p.getUsedItemHand() == InteractionHand.MAIN_HAND) {
             ItemStack u = p.getUseItem();
@@ -78,8 +79,12 @@ public final class HandAnimations {
 
     @SubscribeEvent
     public static void hand(RenderHandEvent e) {
-        if (!RCConfig.HAND_ANIMATIONS.get() || e.getHand() != InteractionHand.MAIN_HAND) return;
         Minecraft mc = Minecraft.getInstance();
+        if (e.getHand() == InteractionHand.OFF_HAND && mc.player != null && com.realcraft.packaging.PackageRules.isHeavyLoad(mc.player.getMainHandItem())) {
+            e.setCanceled(true);   // both hands are busy carrying
+            return;
+        }
+        if (!RCConfig.HAND_ANIMATIONS.get() || e.getHand() != InteractionHand.MAIN_HAND) return;
         AbstractClientPlayer p = mc.player;
         if (p == null || p.isInvisible()) return;
         Pose pose = pose(p, e.getItemStack());
@@ -116,6 +121,21 @@ public final class HandAnimations {
             case BOW -> {
                 float draw = Math.min(1f, p.getTicksUsingItem() / 20f);
                 if (offFree) arm(ps, buf, light, off, -0.25f, 0.05f, 0.1f + draw * 0.2f, -5f, 40f);
+            }
+            case CARRY -> {
+                // a crate, barrel or bundle held in front with both arms
+                e.setCanceled(true);
+                float bob = Mth.sin(t * 0.25f) * 0.012f;
+                arm(ps, buf, light, main, -0.3f, -0.08f + bob, 0.05f, -5f, 38f);
+                arm(ps, buf, light, off, -0.3f, -0.08f + bob, 0.05f, -5f, 38f);
+                ps.pushPose();
+                ps.translate(0, -0.72 + bob, -1.25);
+                ps.mulPose(com.mojang.math.Axis.XP.rotationDegrees(14));
+                ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180));   // front (label) towards the player
+                ps.scale(0.5f, 0.5f, 0.5f);
+                ps.translate(-0.5, 0, -0.5);
+                PackageRenderer.drawItem(e.getItemStack(), ps, buf, light);
+                ps.popPose();
             }
             case TONGS_CARRY -> {
                 arm(ps, buf, light, off, -0.25f, -0.05f, -0.15f, -20f, 30f);

@@ -276,7 +276,7 @@ def generate(assets_root, vanilla_root):
         'dough': noise_tex((232, 206, 156), 7, seed=9), 'sack': weave('rope'), 'thread': weave('cloth', True),
         'cloth': weave('cloth'), 'leather': noise_tex((150, 86, 46), 10, seed=10), 'gem_diamond': facets('diamond'),
         'gem_emerald': facets('emerald'), 'batter': noise_tex((246, 238, 214), 5, seed=11), 'dark_wood': noise_tex((82, 58, 32), 10, 'v', seed=12),
-        'iron_hot': noise_tex((255, 140, 40), 14, 'h', 5, 13), 'gold_hot': noise_tex((255, 200, 70), 12, 'h', 5, 14),
+        'iron_hot': noise_tex((240, 222, 170), 12, 'h', 5, 13), 'gold_hot': noise_tex((250, 232, 150), 10, 'h', 5, 14),
         'glass_hot': noise_tex((255, 170, 60), 16, seed=15),
     }
     for k, v in mats.items():

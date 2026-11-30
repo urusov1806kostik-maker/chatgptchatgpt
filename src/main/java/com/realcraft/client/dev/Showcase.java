@@ -95,6 +95,21 @@ public final class Showcase {
                 Minecraft.getInstance().setScreen(null);
                 net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.realcraft.network.Payloads.OpenAccessories());
             }),
+            new Shot(1700, "27_packages_left", 7.0, -58.2, 13.0, 0f, 26f, null),
+            new Shot(1760, "28_packages_right", 22.0, -58.2, 13.0, 0f, 26f, null),
+            new Shot(1820, "29_packages_open", 9.0, -57.4, 14.0, 0f, 52f, () -> Minecraft.getInstance().player.getInventory().selected = 8),
+            new Shot(1880, "30_heat_colors", 32.8, -58.9, 14.9, 0f, 58f, null),
+            new Shot(1960, "31_cargo", 38.5, -57.8, 13.0, 0f, 34f, null),
+            new Shot(2030, "32_carry_third", 17.5, -60.0, 8.5, 180f, 8f, () -> {
+                Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+                Minecraft.getInstance().player.getInventory().selected = 4;
+            }),
+            new Shot(2090, "33_carry_first_label", 17.5, -60.0, 8.5, 0f, 12f, () -> {
+                Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                Minecraft.getInstance().player.getInventory().selected = 4;
+            }),
+            new Shot(2150, "34_thermometer_label", 6.5, -60.0, 2.0, 0f, 26f, () -> Minecraft.getInstance().player.getInventory().selected = 5),
+            new Shot(2210, "35_label_gui", 6.5, -60.0, 2.0, 0f, 42f, () -> com.realcraft.client.ClientAccess.openPackageLabel(O.offset(13, 0, 12))),
             new Shot(740, "11_book_anvil", 17.5, -56.0, -6.0, 0f, 24f, () -> Minecraft.getInstance().setScreen(new CraftsmansBookScreen("железная кирка"))));
 
     private static boolean worldRequested;
@@ -116,7 +131,13 @@ public final class Showcase {
         }
         if (mc.player == null || mc.getSingleplayerServer() == null) return;
         tick++;
-        if (tick >= 950 && tick <= 1000) mc.player.getAbilities().flying = true;   // hover for the high overview camera
+        if (tick >= 950 && tick <= 1000 || tick >= 1650 && tick <= 1985) mc.player.getAbilities().flying = true;   // hover for raised cameras
+        if (tick == 1650) server(l -> {
+            l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack().withSuppressedOutput(), "gamemode creative @a");
+            for (var sp : l.players()) { sp.getAbilities().flying = true; sp.onUpdateAbilities(); }
+        });
+        if (tick == 1990) server(l -> l.getServer().getCommands().performPrefixedCommand(l.getServer().createCommandSourceStack().withSuppressedOutput(), "gamemode survival @a"));
+        if (tick > 1600 && tick % 10 == 0) server(Showcase::keepHeatShow);
         if (tick == 40) server(Showcase::buildScene);
         if (tick > 60 && tick % 10 == 0) server(Showcase::keepExpansionBusy);
         if (tick == 950) server(l -> {   // back to flying for the expansion overview cameras
@@ -202,8 +223,8 @@ public final class Showcase {
     private static void buildScene(ServerLevel l) {
         var srv = l.getServer();
         for (String c : new String[]{"time set 6000", "weather clear", "gamerule doDaylightCycle false", "gamerule doMobSpawning false",
-                "gamerule doWeatherCycle false", "kill @e[type=!player]", "fill -3 -61 -6 40 -61 12 minecraft:spruce_planks",
-                "fill -3 -60 -6 40 -50 12 minecraft:air"}) {
+                "gamerule doWeatherCycle false", "kill @e[type=!player]", "fill -3 -61 -6 44 -61 22 minecraft:spruce_planks",
+                "fill -3 -60 -6 44 -50 22 minecraft:air"}) {
             srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack().withSuppressedOutput(), c);
         }
         for (var sp : l.players()) {
@@ -311,6 +332,7 @@ public final class Showcase {
         Heat.set(part, 900);
         tub.place(part, 1, -1, false);
         buildExpansion(l);
+        buildPackaging(l);
     }
 
     // ------------------------------------------------------------------------------------------ expansion row (z + 6)
@@ -496,6 +518,103 @@ public final class Showcase {
             sp.getInventory().setItem(1, customTool(ModItems.CUSTOM_PICKAXE.get(), "steel", 1, "crimson", -1, "leather", "brass", "amethyst"));
             sp.getInventory().setItem(2, sword);
             sp.getInventory().setItem(3, named("ladle"));
+        }
+    }
+
+    // ------------------------------------------------------------------------------------------ temperature & packaging row (z + 12)
+
+    private static BlockPos at3(int dx, int dy) { return O.offset(dx, dy, 12); }
+    private static final List<Integer> HEAT_SHOW = new ArrayList<>();
+    private static final int[] SHOW_TEMPS = {20, 160, 420, 720, 1150};
+
+    private static com.realcraft.packaging.PackageBlockEntity pack(ServerLevel l, com.realcraft.packaging.PackageType t, BlockPos p, int closeSteps, ItemStack... in) {
+        l.setBlock(p, ModBlocks.PACKAGES.get(t).get().defaultBlockState()
+                .setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.NORTH), 3);
+        var be = (com.realcraft.packaging.PackageBlockEntity) l.getBlockEntity(p);
+        for (ItemStack s : in) be.insert(s, false);
+        for (int i = 0; i < closeSteps; i++) be.stepClose();
+        return be;
+    }
+
+    static ItemStack packedItem(com.realcraft.packaging.PackageType t, String label, ItemStack... in) {
+        ItemStack st = new ItemStack(ModItems.PACKAGES.get(t).get());
+        st.set(net.minecraft.core.component.DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.fromItems(List.of(in)));
+        st.set(ModComponents.PACKAGE.get(), new com.realcraft.packaging.PackageInfo(true, label, "Мастер", "", "", false, -1));
+        st.set(net.minecraft.core.component.DataComponents.MAX_STACK_SIZE, 1);
+        return st;
+    }
+
+    static void buildPackaging(ServerLevel l) {
+        var T = com.realcraft.packaging.PackageType.class;
+        pack(l, com.realcraft.packaging.PackageType.PAPER_BAG, at3(0, 0), 3, new ItemStack(Items.SUGAR, 32));
+        pack(l, com.realcraft.packaging.PackageType.CLOTH_SACK, at3(2, 0), 0, new ItemStack(Items.WHEAT, 64), new ItemStack(Items.WHEAT, 64), new ItemStack(Items.WHEAT, 40));
+        pack(l, com.realcraft.packaging.PackageType.CLOTH_SACK, at3(3, 0), 3, new ItemStack(Items.POTATO, 64), new ItemStack(Items.POTATO, 64),
+                new ItemStack(Items.POTATO, 64), new ItemStack(Items.POTATO, 64), new ItemStack(Items.POTATO, 64), new ItemStack(Items.POTATO, 64));
+        var bag = pack(l, com.realcraft.packaging.PackageType.LEATHER_BAG, at3(5, 0), 2, new ItemStack(Items.DIAMOND, 5), new ItemStack(ModItems.STEEL_HAMMER.get()));
+        bag.setSeal("Мастер");
+        pack(l, com.realcraft.packaging.PackageType.CARDBOARD_BOX, at3(7, 0), 0, new ItemStack(Items.TORCH, 64), new ItemStack(Items.BREAD, 12),
+                new ItemStack(Items.REDSTONE, 30), new ItemStack(Items.BOOK, 3), new ItemStack(Items.APPLE, 9));
+        var box = pack(l, com.realcraft.packaging.PackageType.CARDBOARD_BOX, at3(9, 0), 3, new ItemStack(Items.IRON_PICKAXE), new ItemStack(Items.TORCH, 64));
+        box.setLabel("Инструменты", "Мастер", "Стив");
+        box.setSeal("Мастер");
+        pack(l, com.realcraft.packaging.PackageType.WOODEN_CRATE, at3(11, 0), 0, new ItemStack(Items.IRON_INGOT, 64), new ItemStack(Items.GOLD_INGOT, 40),
+                new ItemStack(Items.COAL, 64), new ItemStack(Items.COPPER_INGOT, 64), new ItemStack(Items.EMERALD, 12));
+        var crate = pack(l, com.realcraft.packaging.PackageType.WOODEN_CRATE, at3(13, 0), 4, new ItemStack(Items.COBBLESTONE, 64));
+        crate.setLabel("Камень", "Мастер", "Алекс");
+        var top = pack(l, com.realcraft.packaging.PackageType.WOODEN_CRATE, at3(13, 1), 2, new ItemStack(Items.OAK_LOG, 64));
+        top.toString();
+        pack(l, com.realcraft.packaging.PackageType.PACKING_BARREL, at3(15, 0), 3, new ItemStack(Items.COD, 64), new ItemStack(Items.SALMON, 32)).setLabel("Рыба", "", "");
+        pack(l, com.realcraft.packaging.PackageType.WICKER_BASKET, at3(17, 0), 0, new ItemStack(Items.APPLE, 16), new ItemStack(Items.CARROT, 16),
+                new ItemStack(Items.EGG, 12), new ItemStack(Items.SWEET_BERRIES, 20));
+        pack(l, com.realcraft.packaging.PackageType.CARDBOARD_BOX, at3(19, 0), 3, new ItemStack(Items.CAKE)).setGift(net.minecraft.world.item.DyeColor.RED.getId());
+        pack(l, com.realcraft.packaging.PackageType.PAPER_BAG, at3(20, 0), 3, new ItemStack(Items.COOKIE, 16)).setGift(net.minecraft.world.item.DyeColor.LIGHT_BLUE.getId());
+        pack(l, com.realcraft.packaging.PackageType.PLANK_BUNDLE, at3(22, 0), 2, new ItemStack(Items.OAK_PLANKS, 64), new ItemStack(Items.OAK_PLANKS, 64),
+                new ItemStack(Items.OAK_PLANKS, 64), new ItemStack(Items.OAK_PLANKS, 64));
+        pack(l, com.realcraft.packaging.PackageType.LOG_BUNDLE, at3(24, 0), 2, new ItemStack(Items.BIRCH_LOG, 64), new ItemStack(Items.BIRCH_LOG, 64),
+                new ItemStack(Items.BIRCH_LOG, 64), new ItemStack(Items.BIRCH_LOG, 64));
+        pack(l, com.realcraft.packaging.PackageType.INGOT_BUNDLE, at3(26, 0), 2, new ItemStack(Items.IRON_INGOT, 64), new ItemStack(Items.IRON_INGOT, 64),
+                new ItemStack(Items.IRON_INGOT, 64));
+        pack(l, com.realcraft.packaging.PackageType.CLOTH_ROLL, at3(28, 0), 2, new ItemStack(Items.RED_WOOL, 64), new ItemStack(Items.RED_WOOL, 64));
+
+        // metal at every temperature stage, lying on the floor
+        HEAT_SHOW.clear();
+        for (int i = 0; i < SHOW_TEMPS.length; i++) {
+            ItemStack ingot = new ItemStack(i % 2 == 0 ? Items.IRON_INGOT : ModItems.byName("steel_ingot"));
+            Heat.set(ingot, SHOW_TEMPS[i]);
+            var e = new net.minecraft.world.entity.item.ItemEntity(l, O.getX() + 31.0 + i * 0.9, O.getY() + 0.05, O.getZ() + 12.5, ingot, 0, 0, 0);
+            e.setNeverPickUp();
+            e.setUnlimitedLifetime();
+            e.setNoGravity(true);
+            l.addFreshEntity(e);
+            HEAT_SHOW.add(e.getId());
+        }
+
+        // a minecart on rails and a boat on a pond, each with a package on board
+        for (int dz = 9; dz <= 15; dz++) l.setBlock(O.offset(37, 0, dz), Blocks.RAIL.defaultBlockState(), 3);
+        var cart = new net.minecraft.world.entity.vehicle.Minecart(l, O.getX() + 37.5, O.getY(), O.getZ() + 12.5);
+        l.addFreshEntity(cart);
+        com.realcraft.packaging.PackageEvents.setCargo(cart, packedItem(com.realcraft.packaging.PackageType.WOODEN_CRATE, "Руда", new ItemStack(Items.RAW_IRON, 64)));
+        for (int dx = 39; dx <= 42; dx++) for (int dz = 10; dz <= 14; dz++) l.setBlock(O.offset(dx, -1, dz), Blocks.WATER.defaultBlockState(), 3);
+        var boat = new net.minecraft.world.entity.vehicle.Boat(l, O.getX() + 40.5, O.getY() - 0.45, O.getZ() + 12.5);
+        boat.setYRot(90);
+        l.addFreshEntity(boat);
+        com.realcraft.packaging.PackageEvents.setCargo(boat, packedItem(com.realcraft.packaging.PackageType.PACKING_BARREL, "", new ItemStack(Items.COD, 64)));
+
+        for (var sp : l.players()) {
+            sp.getInventory().setItem(4, packedItem(com.realcraft.packaging.PackageType.WOODEN_CRATE, "Слитки", new ItemStack(Items.IRON_INGOT, 64), new ItemStack(Items.GOLD_INGOT, 64)));
+            sp.getInventory().setItem(5, new ItemStack(ModItems.THERMOMETER.get()));
+            sp.getInventory().setItem(6, new ItemStack(ModItems.SHIPPING_LABEL.get(), 8));
+        }
+        if (T == null) throw new IllegalStateException();
+    }
+
+    /** Keeps the demo ingots at their temperature (they would cool down otherwise) and the forge hot. */
+    private static void keepHeatShow(ServerLevel l) {
+        for (int i = 0; i < HEAT_SHOW.size(); i++) {
+            if (!(l.getEntity(HEAT_SHOW.get(i)) instanceof net.minecraft.world.entity.item.ItemEntity e)) continue;
+            ItemStack s = e.getItem().copy();
+            Heat.set(s, SHOW_TEMPS[i]);
+            e.setItem(s);
         }
     }
 }

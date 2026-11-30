@@ -12,5 +12,10 @@ public final class ModAttachments {
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Accessories>> ACCESSORIES = REGISTER.register("accessories",
             () -> AttachmentType.builder((java.util.function.Supplier<Accessories>) Accessories::new).serialize(Accessories.CODEC).copyOnDeath().build());
 
+    /** A package loaded onto a boat or minecart as cargo. */
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<net.minecraft.world.item.ItemStack>> CARGO = REGISTER.register("cargo",
+            () -> AttachmentType.builder((java.util.function.Supplier<net.minecraft.world.item.ItemStack>) () -> net.minecraft.world.item.ItemStack.EMPTY)
+                    .serialize(net.minecraft.world.item.ItemStack.OPTIONAL_CODEC).build());
+
     private ModAttachments() {}
 }

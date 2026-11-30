@@ -24,6 +24,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void renderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerBlockEntityRenderer(ModBlockEntities.STATION.get(), StationRenderer::new);
+        e.registerBlockEntityRenderer(ModBlockEntities.PACKAGE.get(), PackageRenderer.Block::new);
         e.registerBlockEntityRenderer(ModBlockEntities.TRIP_HAMMER.get(), TripHammerRenderer::new);
         e.registerBlockEntityRenderer(ModBlockEntities.SMELTER.get(), SmelterRenderer::new);
         e.registerBlockEntityRenderer(ModBlockEntities.FAUCET.get(), FaucetRenderer::new);
@@ -63,6 +64,17 @@ public final class ClientSetup {
             @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() { return CustomToolRenderer.INSTANCE; }
         }, ModItems.CUSTOM_PICKAXE.get(), ModItems.CUSTOM_AXE.get(), ModItems.CUSTOM_SHOVEL.get(), ModItems.CUSTOM_HOE.get(), ModItems.CUSTOM_SWORD.get());
         e.registerItem(new PourAnimation(), ModItems.CLAY_JUG.get(), ModItems.LADLE.get());
+        e.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            private PackageRenderer.Item renderer;
+            @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer == null) renderer = new PackageRenderer.Item(net.minecraft.client.Minecraft.getInstance().getBlockEntityRenderDispatcher(),
+                        net.minecraft.client.Minecraft.getInstance().getEntityModels());
+                return renderer;
+            }
+            @Override public net.minecraft.client.model.HumanoidModel.ArmPose getArmPose(net.minecraft.world.entity.LivingEntity en, net.minecraft.world.InteractionHand hand, net.minecraft.world.item.ItemStack st) {
+                return com.realcraft.packaging.PackageRules.isHeavyLoad(st) ? net.minecraft.client.model.HumanoidModel.ArmPose.CROSSBOW_HOLD : null;
+            }
+        }, ModItems.PACKAGES.values().stream().map(d -> (Item) d.get()).toArray(Item[]::new));
     }
 
     @SubscribeEvent
@@ -82,7 +94,7 @@ public final class ClientSetup {
     public static void layers(EntityRenderersEvent.AddLayers e) {
         for (var skin : e.getSkins()) {
             var r = e.getSkin(skin);
-            if (r instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr) pr.addLayer(new AccessoryLayer(pr));
+            if (r instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr) { pr.addLayer(new AccessoryLayer(pr)); pr.addLayer(new CarryLayer(pr)); }
         }
     }
 
@@ -106,7 +118,10 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void itemColors(net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.Item e) {
+        e.register((s, tint) -> tint == 0 && s.has(com.realcraft.registry.ModComponents.HEAT.get()) ? 0xFF000000 | Heat.tint(Heat.get(s)) : -1,
+                heatTinted().toArray(Item[]::new));
         e.register((s, tint) -> tint == 1 ? 0xFF000000 | com.realcraft.item.PaintPotItem.color(s).getTextureDiffuseColor() : -1, ModItems.PAINT_POT.get());
+        e.register((s, tint) -> tint == 0 ? 0xFF000000 | com.realcraft.packaging.GiftPaperItem.color(s).getTextureDiffuseColor() : -1, ModItems.GIFT_PAPER.get());
         e.register((s, tint) -> tint == 1 ? 0xFF000000 | com.realcraft.liquid.Liquids.get(s).color() : -1, ModItems.CLAY_JUG.get());
         e.register((s, tint) -> tint == 1 ? 0xFF000000 | com.realcraft.liquid.LadleItem.color(s) : -1, ModItems.LADLE.get());
         e.register((s, tint) -> tint == 0 ? 0xFF000000 | s.getOrDefault(net.minecraft.core.component.DataComponents.DYED_COLOR,
@@ -131,7 +146,7 @@ public final class ClientSetup {
             ItemProperties.register(ModItems.SMITHING_TONGS.get(), RealCraft.id("loaded"), (stack, level, entity, seed) -> {
                 var held = TongsItem.getHeld(stack);
                 if (held.isEmpty()) return 0f;
-                return Heat.get(held) >= 400 ? 1f : 0.5f;
+                return Heat.get(held) >= Heat.GLOWING ? 1f : 0.5f;
             });
             Item[] glowing = {Items.IRON_INGOT, Items.GOLD_INGOT, Items.COPPER_INGOT, ModItems.IRON_PLATE.get(), ModItems.GOLD_PLATE.get(),
                     ModItems.IRON_SHEARS_BLADE.get(), ModItems.MOLTEN_GLASS.get()};
@@ -139,13 +154,22 @@ public final class ClientSetup {
             ItemProperties.register(ModItems.CLAY_JUG.get(), RealCraft.id("fill"), (st, l, en, sd) -> com.realcraft.liquid.Liquids.get(st).amount() / 1000f);
             ItemProperties.register(ModItems.LADLE.get(), RealCraft.id("fill"), (st, l, en, sd) -> com.realcraft.liquid.Liquids.get(st).amount() / 300f);
             for (String a : ModItems.ALLOYS) registerHot(ModItems.byName(a + "_ingot"));
-            for (String m : new String[]{"iron", "gold"}) for (String p : ModItems.PARTS) {
+            for (String m : new String[]{"iron", "gold", "bronze", "steel", "hardened_steel"}) for (String p : ModItems.PARTS) {
                 ModItems.ITEMS.getEntries().stream().filter(h -> h.getId().getPath().equals(m + "_" + p)).findFirst().ifPresent(h -> registerHot(h.get()));
             }
         });
     }
 
     private static void registerHot(Item item) {
-        ItemProperties.register(item, RealCraft.id("hot"), (stack, level, entity, seed) -> Heat.get(stack) >= 400 ? 1f : 0f);
+        ItemProperties.register(item, RealCraft.id("hot"), (stack, level, entity, seed) -> Heat.get(stack) >= Heat.GLOWING ? 1f : 0f);
+    }
+
+    /** Metals whose colour follows their temperature: warm reddish → dark red → bright orange → yellow-white. */
+    public static java.util.List<Item> heatTinted() {
+        java.util.List<Item> l = new java.util.ArrayList<>(java.util.List.of(Items.IRON_INGOT, Items.GOLD_INGOT, Items.COPPER_INGOT, Items.NETHERITE_INGOT,
+                Items.IRON_NUGGET, Items.GOLD_NUGGET, ModItems.IRON_PLATE.get(), ModItems.GOLD_PLATE.get(), ModItems.IRON_SHEARS_BLADE.get()));
+        for (String a : ModItems.ALLOYS) l.add(ModItems.byName(a + "_ingot"));
+        for (String m : new String[]{"iron", "gold", "bronze", "steel", "hardened_steel"}) for (String p : ModItems.PARTS) l.add(ModItems.byName(m + "_" + p));
+        return l;
     }
 }

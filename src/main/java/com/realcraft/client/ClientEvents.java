@@ -26,10 +26,14 @@ public final class ClientEvents {
         ItemStack s = e.getItemStack();
         if (s.has(ModComponents.HEAT.get())) {
             int h = Heat.get(s);
-            ChatFormatting c = h >= 900 ? ChatFormatting.YELLOW : h >= 600 ? ChatFormatting.GOLD : h >= Heat.HOT ? ChatFormatting.RED : ChatFormatting.DARK_RED;
-            e.getToolTip().add(1, Component.translatable("tooltip.realcraft.heat", h).withStyle(c));
+            Heat.Stage st = Heat.stage(h);
+            e.getToolTip().add(1, Component.translatable("tooltip.realcraft.heat_stage", h, Component.translatable(st.key()))
+                    .withStyle(net.minecraft.network.chat.Style.EMPTY.withColor(st.color)));
             if (h >= Heat.HOT) e.getToolTip().add(2, Component.translatable("tooltip.realcraft.hot_warning").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC));
         }
+        if (Heat.isOverheated(s)) e.getToolTip().add(1, Component.translatable("tooltip.realcraft.overheated").withStyle(ChatFormatting.DARK_RED));
+        else if (s.is(com.realcraft.registry.ModTags.HEATABLE) && e.getFlags().isAdvanced())
+            e.getToolTip().add(Component.translatable("tooltip.realcraft.burn_limit", Heat.burnTemp(s)).withStyle(ChatFormatting.DARK_GRAY));
         var q = com.realcraft.quality.Quality.of(s);
         if (s.has(ModComponents.QUALITY.get())) {
             if (!e.getToolTip().isEmpty()) e.getToolTip().set(0, e.getToolTip().get(0).copy().withStyle(q.color));
