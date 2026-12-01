@@ -474,6 +474,17 @@ LANG.update({
     'minigame.realcraft.miss': ('Miss', 'Мимо'),
     'minigame.realcraft.combo': ('Streak ×%s', 'Серия ×%s'),
     'minigame.realcraft.done': ('Done!', 'Готово!'),
+    'minigame.realcraft.points': ('Hit the weak spots!', 'Бейте по слабым точкам!'),
+    'minigame.realcraft.circle': ('Keep a steady pace!', 'Держите ровный темп!'),
+    'minigame.realcraft.trace': ('Stitch the seam!', 'Прошейте шов!'),
+    'minigame.realcraft.pressure': ('Press evenly!', 'Давите ровно!'),
+    'minigame.realcraft.hint.points': ('LMB when the ring closes on the white circle · Esc — stop', 'ЛКМ, когда кольцо сойдётся с белым кругом · Esc — выйти'),
+    'minigame.realcraft.hint.circle': ('Circle the mouse around the centre — the ring turns green at the right pace · Esc — stop',
+                                       'Крутите мышью вокруг центра — кольцо зелёное, когда темп верный · Esc — выйти'),
+    'minigame.realcraft.hint.trace': ('LMB on each stitch point in order · Esc — stop', 'ЛКМ по каждой точке шва по порядку · Esc — выйти'),
+    'minigame.realcraft.hint.pressure': ('Hold LMB / Space to press — keep the pointer in the green, don\'t overheat · Esc — stop',
+                                         'Держите ЛКМ / Пробел — давление в зелёной зоне, не перегрейте · Esc — выйти'),
+    'minigame.realcraft.summary': ('Accuracy %s%% · best streak %s', 'Точность %s%% · лучшая серия %s'),
 })
 for k, (e, r) in PKG_NAMES.items():
     LANG[f'block.realcraft.{k}'] = (e, r)

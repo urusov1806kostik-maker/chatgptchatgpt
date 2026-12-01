@@ -110,16 +110,22 @@ public final class Showcase {
             }),
             new Shot(2150, "34_thermometer_label", 6.5, -60.0, 2.0, 0f, 26f, () -> Minecraft.getInstance().player.getInventory().selected = 5),
             new Shot(2210, "35_label_gui", 6.5, -60.0, 2.0, 0f, 42f, () -> com.realcraft.client.ClientAccess.openPackageLabel(O.offset(13, 0, 12))),
-            new Shot(2270, "36_minigame_aim", 0.5, -60.0, 2.2, 0f, 30f, () -> Minecraft.getInstance().setScreen(new com.realcraft.client.MinigameScreen(
-                    O, com.realcraft.client.MinigameScreen.Mode.AIM, com.realcraft.station.WorkAction.CHOP, new ItemStack(Items.IRON_AXE), 99))),
-            new Shot(2330, "37_minigame_timing", 8.5, -60.0, 2.2, 0f, 30f, () -> Minecraft.getInstance().setScreen(new com.realcraft.client.MinigameScreen(
-                    O.offset(8, 0, 0), com.realcraft.client.MinigameScreen.Mode.TIMING, com.realcraft.station.WorkAction.HAMMER, new ItemStack(ModItems.IRON_HAMMER.get()), 99))),
-            new Shot(2390, "38_minigame_stroke", 2.5, -60.0, 2.2, 0f, 30f, () -> Minecraft.getInstance().setScreen(new com.realcraft.client.MinigameScreen(
-                    O.offset(2, 0, 0), com.realcraft.client.MinigameScreen.Mode.STROKE, com.realcraft.station.WorkAction.SAW, new ItemStack(ModItems.IRON_SAW.get()), 99))),
+            new Shot(2270, "36_minigame_aim", 0.5, -60.0, 2.2, 0f, 30f, () -> mini(O, "AIM", "CHOP", new ItemStack(Items.IRON_AXE))),
+            new Shot(2330, "37_minigame_timing", 8.5, -60.0, 2.2, 0f, 30f, () -> mini(O.offset(8, 0, 0), "TIMING", "HAMMER", new ItemStack(ModItems.IRON_HAMMER.get()))),
+            new Shot(2390, "38_minigame_stroke", 2.5, -60.0, 2.2, 0f, 30f, () -> mini(O.offset(2, 0, 0), "STROKE", "SAW", new ItemStack(ModItems.IRON_SAW.get()))),
+            new Shot(2500, "40_minigame_points", 12.5, -60.0, 2.2, 0f, 30f, () -> mini(O.offset(12, 0, 0), "POINTS", "CHISEL", new ItemStack(ModItems.IRON_CHISEL.get()))),
+            new Shot(2560, "41_minigame_circle", 16.5, -60.0, 2.2, 0f, 30f, () -> mini(O.offset(16, 0, 0), "CIRCLE", "GRIND", new ItemStack(ModItems.STONE_PESTLE.get()))),
+            new Shot(2620, "42_minigame_trace", 19.5, -60.0, 2.2, 0f, 30f, () -> mini(O.offset(19, 0, 0), "TRACE", "SEW", new ItemStack(ModItems.IRON_NEEDLE.get()))),
+            new Shot(2680, "43_minigame_pressure", 8.5, -60.0, 8.0, 0f, 30f, () -> mini(O.offset(8, 0, 6), "PRESSURE", "DRILL", new ItemStack(ModItems.IRON_DRILL.get()))),
             new Shot(2440, "39_book_fixed", 0.5, -60.0, 2.2, 0f, 30f, () -> Minecraft.getInstance().setScreen(new CraftsmansBookScreen("доски"))),
             new Shot(740, "11_book_anvil", 17.5, -56.0, -6.0, 0f, 24f, () -> Minecraft.getInstance().setScreen(new CraftsmansBookScreen("железная кирка"))));
 
     private static boolean worldRequested;
+
+    private static void mini(BlockPos pos, String mode, String action, ItemStack tool) {
+        Minecraft.getInstance().setScreen(new com.realcraft.client.MinigameScreen(pos, com.realcraft.client.MinigameScreen.Mode.valueOf(mode),
+                com.realcraft.station.WorkAction.valueOf(action), tool, 99).demo(7, 0.95f));
+    }
 
     @SubscribeEvent
     public static void onTick(ClientTickEvent.Post e) {
