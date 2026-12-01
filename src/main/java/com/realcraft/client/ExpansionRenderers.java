@@ -57,7 +57,7 @@ public final class ExpansionRenderers {
             float spin = t * be.getSpeed() * 1.5f;
             float strike = t - be.strikeTime;
             float down = strike < 4 ? strike / 4f : strike < 12 ? 1f - (strike - 4) / 8f : 0f;
-            VertexConsumer vc = buf.getBuffer(RenderType.cutout());
+            VertexConsumer vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet());
             var iron = sp("block/iron_block");
             var dark = sp("block/anvil");
             ps.pushPose();
@@ -127,7 +127,7 @@ public final class ExpansionRenderers {
             Direction f = be.getBlockState().getValue(KineticBlocks.FACING);
             float t = be.getLevel().getGameTime() + pt;
             float move = (t * Math.abs(be.getSpeed()) / 16f * 0.05f) % 0.25f;
-            VertexConsumer vc = buf.getBuffer(RenderType.cutout());
+            VertexConsumer vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet());
             ps.pushPose();
             facing(ps, f);
             var mark = sp("block/gray_wool");
@@ -158,7 +158,7 @@ public final class ExpansionRenderers {
             float fill = m.amount() / (float) CrucibleBlockEntity.CAPACITY;
             float y = 2 / 16f + fill * 8 / 16f;
             if (!m.isEmpty())
-                RenderUtil.box(buf.getBuffer(RenderType.translucent()), ps.last(), 4 / 16f, 2 / 16f, 4 / 16f, 12 / 16f, y, 12 / 16f, RenderUtil.molten(), m.color(), 245, 0xF000F0, 1);
+                RenderUtil.box(buf.getBuffer(net.minecraft.client.renderer.Sheets.translucentCullBlockSheet()), ps.last(), 4 / 16f, 2 / 16f, 4 / 16f, 12 / 16f, y, 12 / 16f, RenderUtil.molten(), m.color(), 245, 0xF000F0, 1);
             float t = be.getLevel() == null ? 0 : be.getLevel().getGameTime() + pt;
             for (int i = 0; i < 2; i++) {
                 ItemStack s = be.getSlot(i);
@@ -185,7 +185,7 @@ public final class ExpansionRenderers {
             be.shownLevel += (target - be.shownLevel) * 0.08f;
             if (be.shownLevel < 0.01f || l.isEmpty()) return;
             float y = 1 / 16f + be.shownLevel * 9 / 16f;
-            RenderUtil.box(buf.getBuffer(RenderType.translucent()), ps.last(), 5.2f / 16, 1 / 16f, 5.2f / 16, 10.8f / 16, y, 10.8f / 16,
+            RenderUtil.box(buf.getBuffer(net.minecraft.client.renderer.Sheets.translucentCullBlockSheet()), ps.last(), 5.2f / 16, 1 / 16f, 5.2f / 16, 10.8f / 16, y, 10.8f / 16,
                     sp("block/water_still"), l.color(), 220, l.glows() ? 0xF000F0 : light, 1);
         }
     }
@@ -197,7 +197,7 @@ public final class ExpansionRenderers {
         @Override
         public void render(SharpeningWheel.BE be, float pt, PoseStack ps, MultiBufferSource buf, int light, int ov) {
             float spin = Mth.lerp(pt, be.spinO, be.spin);
-            VertexConsumer vc = buf.getBuffer(RenderType.cutout());
+            VertexConsumer vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet());
             ps.pushPose();
             facing(ps, be.getBlockState().getValue(HorizontalDirectionalBlock.FACING));
             ps.translate(0.5, 0.62, 0.5);
@@ -281,7 +281,7 @@ public final class ExpansionRenderers {
             if (target.isAir()) return;
             var br = Minecraft.getInstance().getBlockRenderer();
             TextureAtlasSprite tex = br.getBlockModel(target).getParticleIcon(ModelData.EMPTY);
-            VertexConsumer vc = buf.getBuffer(RenderType.cutout());
+            VertexConsumer vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet());
             float p = be.progress();
             int step = Math.round(p * be.kind().steps);
             float t = be.getLevel() == null ? 0 : be.getLevel().getGameTime() + pt;

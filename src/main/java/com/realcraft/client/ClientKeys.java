@@ -19,9 +19,9 @@ import org.lwjgl.glfw.GLFW;
 @EventBusSubscriber(modid = RealCraft.MODID, value = Dist.CLIENT)
 public final class ClientKeys {
     public static final String CAT = "key.categories.realcraft";
-    public static final KeyMapping ACCESSORIES = new KeyMapping("key.realcraft.accessories", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, CAT);
-    public static final KeyMapping RADIAL = new KeyMapping("key.realcraft.radial", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CAT);
-    public static final KeyMapping HOLD = new KeyMapping("key.realcraft.hold", KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, CAT);
+    public static final KeyMapping ACCESSORIES = new KeyMapping("key.realcraft.accessories", KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.ALT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, CAT);
+    public static final KeyMapping RADIAL = new KeyMapping("key.realcraft.radial", KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.ALT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_R, CAT);
+    public static final KeyMapping HOLD = new KeyMapping("key.realcraft.hold", KeyConflictContext.IN_GAME, net.neoforged.neoforge.client.settings.KeyModifier.ALT, InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, CAT);
 
     private ClientKeys() {}
 

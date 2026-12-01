@@ -54,7 +54,7 @@ public class CustomToolRenderer extends BlockEntityWithoutLevelRenderer {
         CustomTools.Type type = CustomToolItems.typeOf(stack.getItem());
         if (type == null) return;
         ToolParts p = CustomTools.parts(stack);
-        VertexConsumer vc = ItemRenderer.getFoilBufferDirect(buf, RenderType.cutout(), true, stack.hasFoil());
+        VertexConsumer vc = ItemRenderer.getFoilBufferDirect(buf, net.minecraft.client.renderer.Sheets.cutoutBlockSheet(), true, stack.hasFoil());
         TextureAtlasSprite head = sp(ToolMaterial.get(p.head()).sprite());
         int hc = p.handleColor() < 0 ? 0xFFFFFF : p.handleColor();
         boolean sword = type == CustomTools.Type.SWORD;

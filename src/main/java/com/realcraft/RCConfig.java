@@ -18,6 +18,8 @@ public final class RCConfig {
     // Temperature & Packaging
     public static final ModConfigSpec.BooleanValue ENV_COOLING, OVERHEATING, HEAT_PARTICLES, PACKAGING, HEAVY_CARRY, CARGO;
     public static final ModConfigSpec.DoubleValue COOLING_SPEED;
+    // compatibility with shaders and visual mods
+    public static final ModConfigSpec.BooleanValue EXTRA_RENDERING, HEAT_GLOW;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -72,6 +74,11 @@ public final class RCConfig {
         OVERHEATING = b.comment("Metal heated past its limit (e.g. iron > 1300°C, gold > 1080°C) burns and forges into lower quality.")
                 .define("overheating", true);
         HEAT_PARTICLES = b.comment("Smoke, sparks and steam from hot items in the world and in hands.").define("heatParticles", true);
+        b.pop();
+        b.push("compatibility");
+        EXTRA_RENDERING = b.comment("Client: belt/jewellery/carried crate on the player model, cargo on boats and minecarts, smoke from held hot metal.",
+                "Turn off if a shader pack or a visual mod draws players or vehicles wrongly.").define("extraRendering", true);
+        HEAT_GLOW = b.comment("Client: hot metal on stations glows with its temperature colour. Turn off if it looks wrong with shaders.").define("heatGlow", true);
         b.pop();
         b.push("packaging");
         PACKAGING = b.comment("Physical packaging: bags, sacks, boxes, crates, barrels, baskets, bundles and rolls.").define("packaging", true);

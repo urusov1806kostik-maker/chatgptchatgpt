@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/urusov1806kostik-maker/chatgptchatgpt/issues
 
 [[mods]]
 modId="realcraft"
-version="1.4.0"
+version="1.4.1"
 displayName="RealCraft - Physical Crafting"
 logoFile="realcraft_logo.png"
 authors="RealCraft"

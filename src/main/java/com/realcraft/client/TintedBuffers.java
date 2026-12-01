@@ -8,6 +8,7 @@ public final class TintedBuffers {
     private TintedBuffers() {}
 
     public static MultiBufferSource tint(MultiBufferSource src, int rgb, float strength, boolean fullBright) {
+        if (!com.realcraft.RCConfig.HEAT_GLOW.get()) return src;
         float r = ((rgb >> 16) & 255) / 255f, g = ((rgb >> 8) & 255) / 255f, b = (rgb & 255) / 255f;
         return rt -> new Tinted(src.getBuffer(rt), r, g, b, strength, fullBright);
     }

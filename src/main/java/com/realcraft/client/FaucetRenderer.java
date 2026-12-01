@@ -29,7 +29,7 @@ public class FaucetRenderer implements BlockEntityRenderer<FaucetBlockEntity> {
         if (be.getLevel().getBlockEntity(be.getBlockPos().below()) instanceof StationBlockEntity t) bottom = -1f + t.type.surface + 0.02f;
         float time = be.getLevel().getGameTime() + partial;
         float w = 1.6f / 16f + Mth.sin(time * 0.7f) * 0.15f / 16f;
-        RenderUtil.box(buf.getBuffer(RenderType.translucent()), pose.last(), cx - w, bottom, cz - w, cx + w, 6.5f / 16f, cz + w,
+        RenderUtil.box(buf.getBuffer(net.minecraft.client.renderer.Sheets.translucentCullBlockSheet()), pose.last(), cx - w, bottom, cz - w, cx + w, 6.5f / 16f, cz + w,
                 RenderUtil.molten(), color, 240, 0xF000F0, 4);
     }
 

@@ -41,7 +41,7 @@ public final class HeatClient {
         Minecraft mc = Minecraft.getInstance();
         Heat.clientClock(mc.level == null ? 0 : mc.level.getGameTime());
         if (mc.level == null || mc.player == null || mc.isPaused()) return;
-        if (RCConfig.HEAT_PARTICLES.get()) for (Player p : mc.level.players()) handParticles(mc, p);
+        if (RCConfig.HEAT_PARTICLES.get() && RCConfig.EXTRA_RENDERING.get()) for (Player p : mc.level.players()) handParticles(mc, p);
         if (mc.level.getGameTime() % 4 == 0 && holdingThermometer(mc.player)) {
             Component c = reading(mc, false);
             if (c != null) mc.gui.setOverlayMessage(c, false);

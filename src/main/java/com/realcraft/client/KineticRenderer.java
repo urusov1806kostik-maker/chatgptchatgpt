@@ -46,7 +46,7 @@ public class KineticRenderer<T extends KineticBlockEntity> implements BlockEntit
         BlockState st = be.getBlockState();
         float t = be.getLevel().getGameTime() + partial;
         float ang = be.angle(t);
-        VertexConsumer vc = buf.getBuffer(RenderType.cutout());
+        VertexConsumer vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet());
         var log = sprite("minecraft", "block/stripped_oak_log");
         var planks = sprite("minecraft", "block/oak_planks");
         var iron = sprite("minecraft", "block/iron_block");
@@ -131,7 +131,7 @@ public class KineticRenderer<T extends KineticBlockEntity> implements BlockEntit
         var leather = sprite("minecraft", "block/brown_wool");
         BlockPos d = other.subtract(be.getBlockPos());
         Direction.Axis a = be.getBlockState().getValue(KineticBlocks.AXIS);
-        VertexConsumer vc = buf.getBuffer(RenderType.cutout());
+        VertexConsumer vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet());
         // two straight runs offset perpendicular to both the axis and the belt direction
         float dx = d.getX(), dy = d.getY(), dz = d.getZ();
         float len = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);

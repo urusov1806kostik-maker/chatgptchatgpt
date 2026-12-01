@@ -30,8 +30,8 @@ public class AccessoryLayer extends RenderLayer<AbstractClientPlayer, PlayerMode
     @Override
     public void render(PoseStack ps, MultiBufferSource buf, int light, AbstractClientPlayer pl, float limb, float limbAmt, float pt, float age, float yaw, float pitch) {
         Accessories a = Accessories.get(pl);
-        if (pl.isInvisible()) return;
-        VertexConsumer vc = buf.getBuffer(RenderType.cutout());
+        if (pl.isInvisible() || !com.realcraft.RCConfig.EXTRA_RENDERING.get()) return;
+        VertexConsumer vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet());
         var leather = KineticRenderer.sprite("minecraft", "block/brown_terracotta");
         var gold = KineticRenderer.sprite("minecraft", "block/gold_block");
         var white = KineticRenderer.sprite("minecraft", "block/white_concrete");

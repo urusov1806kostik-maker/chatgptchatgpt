@@ -43,7 +43,7 @@ public class SmelterRenderer implements BlockEntityRenderer<SmelterBlockEntity> 
             Metal m = Metal.get(e.getKey());
             float h = (top - base) * e.getValue() / SmelterBlockEntity.CAPACITY;
             if (h <= 0.001f) continue;
-            RenderUtil.box(buf.getBuffer(RenderType.translucent()), pose.last(), 3 / 16f, y, 3 / 16f, 13 / 16f, y + h, 13 / 16f,
+            RenderUtil.box(buf.getBuffer(net.minecraft.client.renderer.Sheets.translucentCullBlockSheet()), pose.last(), 3 / 16f, y, 3 / 16f, 13 / 16f, y + h, 13 / 16f,
                     RenderUtil.molten(), m == null ? 0xFF8800 : m.liquidColor(), 245, 0xF000F0, 1);
             y += h;
         }

@@ -34,7 +34,7 @@ public final class CargoClient {
 
     @SubscribeEvent
     public static void render(RenderLevelStageEvent e) {
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || CARGO.isEmpty()) return;
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || CARGO.isEmpty() || !com.realcraft.RCConfig.EXTRA_RENDERING.get()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
@@ -66,6 +66,6 @@ public final class CargoClient {
             PackageRenderer.drawItem(en.getValue(), ps, buf, light);
             ps.popPose();
         }
-        buf.endBatch();
+        // no endBatch here: flushing the shared buffer mid-frame breaks shaders and other mods; the level renderer flushes it
     }
 }

@@ -80,7 +80,7 @@ public final class HandAnimations {
     @SubscribeEvent
     public static void hand(RenderHandEvent e) {
         Minecraft mc = Minecraft.getInstance();
-        if (e.getHand() == InteractionHand.OFF_HAND && mc.player != null && com.realcraft.packaging.PackageRules.isHeavyLoad(mc.player.getMainHandItem())) {
+        if (e.getHand() == InteractionHand.OFF_HAND && RCConfig.HAND_ANIMATIONS.get() && mc.player != null && com.realcraft.packaging.PackageRules.isHeavyLoad(mc.player.getMainHandItem())) {
             e.setCanceled(true);   // both hands are busy carrying
             return;
         }

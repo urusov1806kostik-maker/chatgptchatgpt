@@ -144,7 +144,7 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
             int col = m == null ? 0xFF8800 : RenderUtil.lerp(m.liquidColor(), m.solidColor(), cool);
             float y0 = type.surface + 0.012f;
             float yTop = y0 + 0.01f + fill * 0.05f;
-            RenderUtil.box(buf.getBuffer(RenderType.translucent()), pose.last(), -0.2f, y0, -0.12f, 0.2f, yTop, 0.12f,
+            RenderUtil.box(buf.getBuffer(net.minecraft.client.renderer.Sheets.translucentCullBlockSheet()), pose.last(), -0.2f, y0, -0.12f, 0.2f, yTop, 0.12f,
                     RenderUtil.molten(), col, 235, cool < 0.8f ? 0xF000F0 : light, 1 | 4);
         }
 
@@ -257,7 +257,7 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
 
     /** Vise jaws close as the handle is turned; the handle bar rotates. */
     private void renderVise(StationBlockEntity be, PoseStack pose, MultiBufferSource buf, int light, float partial, float time) {
-        var vc = buf.getBuffer(RenderType.cutout());
+        var vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet());
         boolean smith = be.type == StationType.SMITH_VISE;
         var jaw = KineticRenderer.sprite("minecraft", smith ? "block/anvil" : "block/oak_planks");
         var steel = KineticRenderer.sprite("minecraft", "block/iron_block");
@@ -275,7 +275,7 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
 
     /** Bronze or steel corner fittings show a station's upgrade tier. */
     private void renderFittings(StationBlockEntity be, PoseStack pose, MultiBufferSource buf, int light) {
-        var vc = buf.getBuffer(RenderType.cutout());
+        var vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet());
         var s = KineticRenderer.sprite(RealCraft.MODID, be.getTier() >= 2 ? "block/steel_block" : "block/bronze_block");
         float y = be.type.surface;
         for (int sx = -1; sx <= 1; sx += 2) for (int sz = -1; sz <= 1; sz += 2)
@@ -411,7 +411,7 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
         float cool = be.castCoolFraction();
         int col = m == null ? 0xFF8800 : RenderUtil.lerp(m.liquidColor(), m.solidColor(), cool);
         float half = 0.26f * (0.5f + 0.5f * fill);
-        RenderUtil.box(buf.getBuffer(RenderType.translucent()), pose.last(), -half, -0.226f, -half * 0.8f, half, -0.214f + fill * 0.01f, half * 0.8f,
+        RenderUtil.box(buf.getBuffer(net.minecraft.client.renderer.Sheets.translucentCullBlockSheet()), pose.last(), -half, -0.226f, -half * 0.8f, half, -0.214f + fill * 0.01f, half * 0.8f,
                 RenderUtil.molten(), col, 240, cool < 0.8f ? 0xF000F0 : light, 1);
     }
 
@@ -494,7 +494,7 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
         pose.translate(0, dy, 0);
         pose.mulPose(Axis.YP.rotationDegrees(rotY));
         pose.translate(-0.5, 0, -0.5);
-        blocks.getModelRenderer().renderModel(pose.last(), buf.getBuffer(RenderType.cutout()), null, model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, RenderType.cutout());
+        blocks.getModelRenderer().renderModel(pose.last(), buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet()), null, model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, RenderType.cutout());
         pose.popPose();
     }
 
@@ -506,13 +506,13 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
         pose.mulPose(Axis.XP.rotationDegrees(spin));
         pose.scale(0.6f, 0.6f, 0.6f);
         pose.translate(-0.5, -0.5, -0.5);
-        blocks.getModelRenderer().renderModel(pose.last(), buf.getBuffer(RenderType.cutout()), null, model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, RenderType.cutout());
+        blocks.getModelRenderer().renderModel(pose.last(), buf.getBuffer(net.minecraft.client.renderer.Sheets.cutoutBlockSheet()), null, model, 1f, 1f, 1f, light, overlay, ModelData.EMPTY, RenderType.cutout());
         pose.popPose();
     }
 
     private void renderWater(PoseStack pose, MultiBufferSource buf, int light, int level, float time, boolean boiling) {
         TextureAtlasSprite sp = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ResourceLocation.withDefaultNamespace("block/water_still"));
-        VertexConsumer vc = buf.getBuffer(RenderType.translucent());
+        VertexConsumer vc = buf.getBuffer(net.minecraft.client.renderer.Sheets.translucentCullBlockSheet());
         float y = 0.3125f + level * 0.11f + (boiling ? Mth.sin(time * 0.9f) * 0.004f : 0f);
         float a = 0.8125f / 2f - 0.5f + 0.5f; // inner half-size
         float min = -0.375f, max = 0.375f;
@@ -520,10 +520,10 @@ public class StationRenderer implements BlockEntityRenderer<StationBlockEntity> 
         int r = 0x3F, g = 0x76, b = 0xE4;
         if (boiling) { r = 0x8A; g = 0xA8; b = 0xE8; }
         float u0 = sp.getU0(), u1 = sp.getU1(), v0 = sp.getV0(), v1 = sp.getV1();
-        vc.addVertex(m, min, y, min).setColor(r, g, b, 200).setUv(u0, v0).setLight(light).setNormal(pose.last(), 0, 1, 0);
-        vc.addVertex(m, min, y, max).setColor(r, g, b, 200).setUv(u0, v1).setLight(light).setNormal(pose.last(), 0, 1, 0);
-        vc.addVertex(m, max, y, max).setColor(r, g, b, 200).setUv(u1, v1).setLight(light).setNormal(pose.last(), 0, 1, 0);
-        vc.addVertex(m, max, y, min).setColor(r, g, b, 200).setUv(u1, v0).setLight(light).setNormal(pose.last(), 0, 1, 0);
+        vc.addVertex(m, min, y, min).setColor(r, g, b, 200).setUv(u0, v0).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose.last(), 0, 1, 0);
+        vc.addVertex(m, min, y, max).setColor(r, g, b, 200).setUv(u0, v1).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose.last(), 0, 1, 0);
+        vc.addVertex(m, max, y, max).setColor(r, g, b, 200).setUv(u1, v1).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose.last(), 0, 1, 0);
+        vc.addVertex(m, max, y, min).setColor(r, g, b, 200).setUv(u1, v0).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY).setLight(light).setNormal(pose.last(), 0, 1, 0);
     }
 
     private void renderBottle(StationBlockEntity be, ItemStack s, int slot, PoseStack pose, MultiBufferSource buf, int light, int overlay, Level level) {

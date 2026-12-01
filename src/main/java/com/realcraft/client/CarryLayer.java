@@ -17,7 +17,7 @@ public class CarryLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Ab
 
     @Override
     public void render(PoseStack ps, MultiBufferSource buf, int light, AbstractClientPlayer pl, float limb, float limbAmt, float pt, float age, float yaw, float pitch) {
-        if (!RCConfig.HEAVY_CARRY.get() || pl.isInvisible()) return;
+        if (!RCConfig.HEAVY_CARRY.get() || !RCConfig.EXTRA_RENDERING.get() || pl.isInvisible()) return;
         ItemStack s = pl.getMainHandItem();
         if (!PackageRules.isHeavyLoad(s)) s = pl.getOffhandItem();
         if (!PackageRules.isHeavyLoad(s)) return;
