@@ -13,7 +13,7 @@ public final class RCConfig {
     // Advanced Crafting Expansion — every system can be switched off
     public static final ModConfigSpec.BooleanValue QUALITY, STATION_WEAR, DISASSEMBLY, SHARPENING, PHYSICAL_REPAIR, LADLE, ALLOYS, BLUEPRINTS,
             BELT, LIQUIDS, DRYING, PAINTING, ENGRAVING, VISES, MACHINES, JEWELRY, CUSTOM_TOOLS, COOP, PHYSICAL_BUILDING, SNEAK_INSTANT_BUILD,
-            HAND_ANIMATIONS;
+            HAND_ANIMATIONS, MINIGAMES;
     public static final ModConfigSpec.DoubleValue QUALITY_DIFFICULTY, JEWELRY_EFFECTS, FAST_BUILD, MACHINE_SPEED;
     // Temperature & Packaging
     public static final ModConfigSpec.BooleanValue ENV_COOLING, OVERHEATING, HEAT_PARTICLES, PACKAGING, HEAVY_CARRY, CARGO;
@@ -60,6 +60,8 @@ public final class RCConfig {
         SNEAK_INSTANT_BUILD = b.comment("Sneak while placing to skip physical assembly.").define("sneakInstantBuild", true);
         FAST_BUILD = b.comment("Physical building speed multiplier.").defineInRange("fastBuild", 1.0, 0.25, 10.0);
         HAND_ANIMATIONS = b.comment("Client: render both hands during crafting actions.").define("handAnimations", true);
+        MINIGAMES = b.comment("LMB with a tool on a station opens a skill mini-game (aim the axe, time the hammer, follow the saw).",
+                "Better accuracy = stronger strokes and better quality. Holding RMB still works as before.").define("minigames", true);
         b.pop();
         b.push("heat");
         HOT_ITEMS_BURN = b.comment("Hot metal in your inventory burns you unless you hold smithing tongs.")

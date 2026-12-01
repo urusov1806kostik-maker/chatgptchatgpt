@@ -33,6 +33,7 @@ public final class ModNetwork {
         r.playToServer(com.realcraft.packaging.PackagePayloads.Label.TYPE, com.realcraft.packaging.PackagePayloads.Label.CODEC, com.realcraft.packaging.PackageEvents::onLabel);
         r.playToClient(com.realcraft.packaging.PackagePayloads.Cargo.TYPE, com.realcraft.packaging.PackagePayloads.Cargo.CODEC,
                 (p, c) -> c.enqueueWork(() -> com.realcraft.client.CargoClient.set(p.entityId(), p.stack())));
+        r.playToServer(Payloads.MinigameStroke.TYPE, Payloads.MinigameStroke.CODEC, (p, c) -> c.enqueueWork(() -> minigame((ServerPlayer) c.player(), p)));
         r.playToServer(Payloads.SignBlueprint.TYPE, Payloads.SignBlueprint.CODEC, (p, c) -> c.enqueueWork(() -> sign((ServerPlayer) c.player(), p)));
     }
 
@@ -79,6 +80,13 @@ public final class ModNetwork {
             var d = e.design().sanitized();
             if (!d.isBlank()) be.setPendingEngraving(d);
         }
+    }
+
+    static void minigame(ServerPlayer p, Payloads.MinigameStroke m) {
+        if (!RCConfig.MINIGAMES.get() || p.distanceToSqr(m.pos().getCenter()) > 36) return;
+        if (!(p.level().getBlockEntity(m.pos()) instanceof com.realcraft.station.StationBlockEntity be)) return;
+        float acc = Float.isFinite(m.accuracy()) ? m.accuracy() : 0f;
+        be.applyMinigameStroke(p, p.getMainHandItem(), acc);
     }
 
     static void sign(ServerPlayer p, Payloads.SignBlueprint s) {

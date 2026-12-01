@@ -211,13 +211,18 @@ public class CraftsmansBookScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         time += partial;
-        renderBackground(g, mx, my, partial);
-        g.blit(TEX, left, top, 0, 0, W, H, 512, 256);
-        drawTabs(g, mx, my);
-        super.render(g, mx, my, partial);
+        super.render(g, mx, my, partial);   // background (blur) + book page + widgets, in that order
         drawList(g, mx, my);
         if (selected != null) drawRecipe(g, selected, mx, my);
         else g.drawString(font, Component.translatable("book.realcraft.nothing"), left + 165, top + 20, 0x5a4632, false);
+    }
+
+    /** Vanilla blurs the world here; the book must be drawn after the blur, never under it. */
+    @Override
+    public void renderBackground(GuiGraphics g, int mx, int my, float partial) {
+        super.renderBackground(g, mx, my, partial);
+        g.blit(TEX, left, top, 0, 0, W, H, 512, 256);
+        drawTabs(g, mx, my);
     }
 
     private void drawTabs(GuiGraphics g, int mx, int my) {

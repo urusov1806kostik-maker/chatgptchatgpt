@@ -737,7 +737,9 @@ public class StationBlockEntity extends BlockEntity {
         long now = level.getGameTime();
         long dt = now - lastStrokeTime;
         strokes++;
-        if (continuous || player == null || (dt >= 6 && dt <= 24)) goodStrokes++;
+        if (minigameGood != null) { if (minigameGood) goodStrokes++; }
+        else if (continuous || player == null || (dt >= 6 && dt <= 24)) goodStrokes++;
+        minigameGood = null;
         lastStrokeTime = now;
         lastToolEfficiency = plan.tool() == null ? 1f : Tools.efficiency(tool);
         float eff = (plan.tool() == null ? 1f : Tools.efficiency(tool)) * power * com.realcraft.RCConfig.WORK_SPEED.get().floatValue();
@@ -759,6 +761,20 @@ public class StationBlockEntity extends BlockEntity {
     }
 
     private float lastToolEfficiency = 1f;
+    /** Set for one stroke by the mini-game: whether it was an accurate hit (counts towards quality like good rhythm). */
+    private Boolean minigameGood;
+
+    /**
+     * A stroke from the skill mini-game. accuracy 0..1 (sent by the client, clamped): a perfect hit works twice as hard as
+     * a plain click, a miss only a quarter, and accurate hits count as well-made strokes for the quality.
+     */
+    public boolean applyMinigameStroke(Player player, ItemStack tool, float accuracy) {
+        float a = net.minecraft.util.Mth.clamp(accuracy, 0f, 1f);
+        minigameGood = a >= 0.7f;
+        boolean ok = applyWork(player, tool, 0.25f + 1.75f * a * a, false);
+        minigameGood = null;
+        return ok;
+    }
 
     private void complete(WorkPlan plan, @Nullable Player player, int heat) {
         ItemStack res = plan.result().copy();

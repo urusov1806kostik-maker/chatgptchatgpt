@@ -46,5 +46,13 @@ public final class Payloads {
         public InteractionHand hand() { return offhand ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND; }
     }
 
+    /** Client → server: one stroke of the skill mini-game on the station at pos, with the hit accuracy 0..1. */
+    public record MinigameStroke(net.minecraft.core.BlockPos pos, float accuracy) implements CustomPacketPayload {
+        public static final Type<MinigameStroke> TYPE = new Type<>(RealCraft.id("minigame_stroke"));
+        public static final StreamCodec<ByteBuf, MinigameStroke> CODEC = StreamCodec.composite(net.minecraft.core.BlockPos.STREAM_CODEC, MinigameStroke::pos,
+                ByteBufCodecs.FLOAT, MinigameStroke::accuracy, MinigameStroke::new);
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     @SuppressWarnings("unused") private static RegistryFriendlyByteBuf x() { return null; }
 }

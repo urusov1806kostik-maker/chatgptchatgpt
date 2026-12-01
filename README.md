@@ -4,7 +4,7 @@
 Брёвна раскалывают на пне, металл греют в горне, носят клещами, куют на наковальне и остужают в воде, тесто месят и пекут,
 глину крутят на гончарном круге, зелья варят на алхимическом столе. Всё видно в 3D, анимировано и синхронизировано для всех игроков.
 
-Готовый мод: [`dist/realcraft-1.3.0.jar`](dist/realcraft-1.3.0.jar) — положить в папку `mods` (NeoForge 21.1.x). JEI — необязательно.
+Готовый мод: [`dist/realcraft-1.3.1.jar`](dist/realcraft-1.3.1.jar) — положить в папку `mods` (NeoForge 21.1.x). JEI — необязательно.
 
 ![Кузница](docs/screenshots/realcraft_09_forge_label.png)
 ![Все станции](docs/screenshots/realcraft_01_overview.png)
@@ -14,6 +14,20 @@
 | ![](docs/screenshots/realcraft_02_wood.png) | ![](docs/screenshots/realcraft_03_smithing.png) |
 | ![](docs/screenshots/realcraft_04_kitchen.png) | ![](docs/screenshots/realcraft_05_textile_pottery.png) |
 | ![](docs/screenshots/realcraft_06_alchemy_mechanisms.png) | ![](docs/screenshots/realcraft_11_book_anvil.png) |
+
+## Новое в 1.3.1 — мини-игры мастерства
+
+ЛКМ инструментом по станции открывает мини-игру (отключается в конфиге `minigames`, удержание ПКМ работает как раньше):
+* **Прицел** — рубка, раскалывание, зубило, резьба, сверло: инструмент идёт за мышью, но рука покачивается; наведите лезвие в центр и бейте.
+* **Тайминг** — молот, сборка, соединение: бейте, когда метка в зелёной зоне (с каждой серией метка быстрее).
+* **Ритм** — пила, рубанок, нож, игла, скалка, пестик, кисть: ведите инструмент мышью за зелёной направляющей.
+
+Точный удар делает вдвое больше работы, промах — четверть; точные удары повышают качество изделия. Лучший инструмент меньше качается
+и даёт шире зелёную зону. Исправлен блюр поверх Книги ремесленника.
+
+| | |
+|---|---|
+| ![](docs/screenshots/realcraft_36_minigame_aim.png) | ![](docs/screenshots/realcraft_37_minigame_timing.png) |
 
 ## Новое в 1.3 — Temperature & Packaging
 
@@ -191,7 +205,7 @@ weave, spin, sew, shape, paint, assemble, bind, knap, press, heat, cook, brew, c
 
 ```bash
 ./gradlew build                 # jar в build/libs
-./gradlew runGameTestServer     # 51 автотест механик (все проходят)
+./gradlew runGameTestServer     # 52 автотеста механик (все проходят)
 ./gradlew runShowcase           # dev-клиент: строит сцену со всеми станциями и делает скриншоты в run/screenshots
 python3 tools/gen_all.py <распакованный client jar> [assets index]   # перегенерировать текстуры/модели/рецепты/локализацию
 ```

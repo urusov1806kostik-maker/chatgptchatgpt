@@ -229,4 +229,23 @@ public class TemperaturePackagingTests {
             h.succeed();
         });
     }
+
+    @GameTest(template = T)
+    public static void minigameAccuracyDrivesWork(GameTestHelper h) {
+        var a = (com.realcraft.station.StationBlockEntity) placeStation(h, com.realcraft.station.StationType.CHOPPING_STUMP, new BlockPos(1, 1, 1));
+        var b = (com.realcraft.station.StationBlockEntity) placeStation(h, com.realcraft.station.StationType.CHOPPING_STUMP, new BlockPos(4, 1, 4));
+        a.place(new ItemStack(Items.OAK_LOG), 1, -1, false);
+        b.place(new ItemStack(Items.OAK_LOG), 1, -1, false);
+        Player p1 = h.makeMockPlayer(GameType.SURVIVAL), p2 = h.makeMockPlayer(GameType.SURVIVAL);
+        check(h, a.applyMinigameStroke(p1, new ItemStack(Items.IRON_AXE), 1f), "perfect stroke refused");
+        check(h, b.applyMinigameStroke(p2, new ItemStack(Items.IRON_AXE), 0f), "missed stroke refused");
+        check(h, a.getProgress() > b.getProgress() * 4, "a perfect hit must do much more work: " + a.getProgress() + " vs " + b.getProgress());
+        h.succeed();
+    }
+
+    private static net.minecraft.world.level.block.entity.BlockEntity placeStation(GameTestHelper h, com.realcraft.station.StationType t, BlockPos rel) {
+        h.setBlock(rel.below(), Blocks.STONE);
+        h.setBlock(rel, ModBlocks.station(t));
+        return h.getBlockEntity(rel);
+    }
 }

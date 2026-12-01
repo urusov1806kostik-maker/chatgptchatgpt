@@ -459,6 +459,22 @@ LANG = {
     'gui.realcraft.package_label.from': ('Sender: %s', 'Отправитель: %s'),
     'gui.realcraft.package_label.stick': ('Stick on', 'Наклеить'),
 }
+LANG.update({
+    'minigame.realcraft.title': ('Craftsmanship', 'Мастерство'),
+    'minigame.realcraft.aim': ('Aim at the centre and strike!', 'Наведите в центр и бейте!'),
+    'minigame.realcraft.timing': ('Strike in the green zone!', 'Бейте в зелёной зоне!'),
+    'minigame.realcraft.stroke': ('Follow the guide!', 'Ведите за направляющей!'),
+    'minigame.realcraft.hint.aim': ('Move the mouse — the tool sways in your hand · LMB / Space — strike · Esc — stop',
+                                    'Мышь — ведите инструмент (рука покачивается) · ЛКМ / Пробел — удар · Esc — выйти'),
+    'minigame.realcraft.hint.timing': ('LMB / Space when the marker is in the green · Esc — stop', 'ЛКМ / Пробел, когда метка в зелёной зоне · Esc — выйти'),
+    'minigame.realcraft.hint.stroke': ('Move the mouse left and right with the green guide · Esc — stop', 'Ведите мышью влево-вправо вместе с зелёной меткой · Esc — выйти'),
+    'minigame.realcraft.perfect': ('Perfect!', 'Идеально!'),
+    'minigame.realcraft.good': ('Good', 'Хорошо'),
+    'minigame.realcraft.ok': ('Off target', 'Неточно'),
+    'minigame.realcraft.miss': ('Miss', 'Мимо'),
+    'minigame.realcraft.combo': ('Streak ×%s', 'Серия ×%s'),
+    'minigame.realcraft.done': ('Done!', 'Готово!'),
+})
 for k, (e, r) in PKG_NAMES.items():
     LANG[f'block.realcraft.{k}'] = (e, r)
     LANG[f'item.realcraft.{k}'] = (e, r)
